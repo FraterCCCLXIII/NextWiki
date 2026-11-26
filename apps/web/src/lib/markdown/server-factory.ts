@@ -13,6 +13,7 @@ import rehypeHighlight from "rehype-highlight";
 import rehypeSlug from "rehype-slug";
 import { customPlugins } from "./plugins";
 import { markdownOptions } from "./core/config";
+import { wikiSanitizePlugins } from "./core/sanitize";
 import { logger } from "@repo/logger";
 
 /**
@@ -31,6 +32,8 @@ export const serverRemarkPlugins: PluggableList = [
  * Base rehype plugins for server-side use
  */
 export const baseRehypePlugins: PluggableList = [
+  // Parse and sanitize raw HTML before anything else adds attributes.
+  ...wikiSanitizePlugins,
   rehypeSlug, // Add IDs to headings for anchor links and TOC
   rehypeHighlight,
   // Add other base rehype plugins here
