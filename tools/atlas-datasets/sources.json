@@ -1,0 +1,169 @@
+{
+  "$comment": "Where the archaeological site inventories behind the atlas actually live, and what a script can legitimately fetch. Status values: open = bulk download works without credentials; partial = some data downloadable, the rest needs an account or agreement; blocked = no public bulk route; offline = endpoint currently not serving.",
+  "sources": [
+    {
+      "id": "pleiades",
+      "name": "Pleiades gazetteer of ancient places",
+      "publisher": "ISAW (NYU) and the Ancient World Mapping Center (UNC)",
+      "licence": "CC BY 3.0",
+      "landing": "https://pleiades.stoa.org/downloads",
+      "status": "open",
+      "records": 41480,
+      "method": "direct",
+      "files": [
+        {
+          "url": "https://atlantides.org/downloads/pleiades/dumps/pleiades-places-latest.csv.gz",
+          "name": "pleiades-places-latest.csv.gz",
+          "note": "One row per place: title, description, date range, representative point columns."
+        },
+        {
+          "url": "https://atlantides.org/downloads/pleiades/dumps/pleiades-locations-latest.csv.gz",
+          "name": "pleiades-locations-latest.csv.gz",
+          "note": "Geometries and accuracy for every location attached to a place. Largest of the three."
+        },
+        {
+          "url": "https://atlantides.org/downloads/pleiades/dumps/pleiades-names-latest.csv.gz",
+          "name": "pleiades-names-latest.csv.gz",
+          "note": "Attested names, language, and date ranges per name."
+        }
+      ],
+      "alternatives": [
+        "Full JSON dump, 136 MB compressed: https://atlantides.org/downloads/pleiades/json/pleiades-places-latest.json.gz",
+        "Numbered release 4.1, DOI 10.5281/zenodo.15540082 (Zenodo) or github.com/isawnyu/pleiades.datasets/releases"
+      ],
+      "caveat": "Places are conceptual gazetteer entries, not site descriptions: no building lists, and coverage thins east of Iran."
+    },
+    {
+      "id": "eamena",
+      "name": "EAMENA published datasets",
+      "publisher": "Endangered Archaeology in the Middle East and North Africa (Oxford, Leicester, Durham)",
+      "licence": "CC BY 4.0 per record",
+      "landing": "https://zenodo.org/communities/eamena",
+      "status": "partial",
+      "records": 21,
+      "method": "zenodo-community",
+      "community": "eamena",
+      "caveat": "These are the subsets EAMENA chose to publish, not the database. The live database (database.eamena.org) refuses anonymous export — its API answers 302 to a login — and its public access mode withholds coordinates by policy, because publishing precise locations of unexcavated sites encourages looting."
+    },
+    {
+      "id": "eamena-data",
+      "name": "EAMENA data repository (GitHub)",
+      "publisher": "EAMENA project",
+      "licence": "no licence file in the repository; the datasets it publishes carry CC BY 4.0",
+      "landing": "https://github.com/eamena-project/eamena-data",
+      "status": "open",
+      "method": "github-archive",
+      "repo": "eamena-project/eamena-data",
+      "branch": "main",
+      "size": "31.7 MB",
+      "caveat": "Working data and reference lists used to build the Zenodo releases: published_data, reference_data, working_data. It is the project's own mirror, not a superset of the live database."
+    },
+    {
+      "id": "eamena-database",
+      "name": "EAMENA live database (Arches)",
+      "publisher": "EAMENA",
+      "licence": "registration and user agreement",
+      "landing": "https://database.eamena.org/",
+      "status": "blocked",
+      "method": "probe",
+      "probe": "https://database.eamena.org/api/search/export_results?format=geojson&total=1",
+      "route": "Register for Research Access, then use the citation plugin: it exports a search as GeoJSON to Zenodo. No anonymous bulk download exists."
+    },
+    {
+      "id": "caal",
+      "name": "Central Asian Archaeological Landscapes",
+      "publisher": "UCL Institute of Archaeology with regional partners",
+      "licence": "mixed; core data open access, archives rights-dependent",
+      "landing": "https://uclcaal.org/database/",
+      "status": "offline",
+      "records": 79596,
+      "method": "probe",
+      "probe": "https://data.uclcaal.org/en/",
+      "route": "The Arches v7 instance at data.uclcaal.org is not serving (every path returns 404, including /api/ and /en/). If it returns, search-result export is the route: Arches exports CSV, SHP, Excel and GeoJSON when the administrator enables it.",
+      "alternatives": [
+        "UCL Research Data Repository (figshare API) holds individual monument records — PDFs, photographs, field documentation — rather than a site table. Search: api.figshare.com/v2/articles/search with search_for='Central Asian Archaeological Landscapes'.",
+        "The scanned archive (277,593 files, 12 TB) is not publicly downloadable in bulk."
+      ]
+    },
+    {
+      "id": "caal-figshare",
+      "name": "CAAL monument records on UCL's figshare",
+      "publisher": "UCL Institute of Archaeology",
+      "licence": "per record",
+      "landing": "https://rdr.ucl.ac.uk/",
+      "status": "partial",
+      "method": "documented-only",
+      "records": 22,
+      "route": "Search api.figshare.com/v2/articles/search for 'Central Asian Archaeological Landscapes'. Returns 22 items: datasets, posters and per-monument documentation, not a coordinate table. Harvestable one by one if the Arches instance stays down."
+    },
+    {
+      "id": "chronocarto",
+      "name": "Chronocarto map of Ball's Afghan gazetteer",
+      "publisher": "AOROC / Chronocarto",
+      "licence": "not stated",
+      "landing": "https://www.chronocarto.eu/projet/afghanistan/",
+      "status": "blocked",
+      "method": "documented-only",
+      "records": 2500,
+      "route": "Web map only: no GeoJSON, KML, WFS or WMS endpoint on the page. Fetching would mean scraping rendered tiles."
+    },
+    {
+      "id": "ahmp",
+      "name": "Afghan Heritage Mapping Partnership GIS",
+      "publisher": "University of Chicago Center for Cultural Heritage Preservation",
+      "licence": "not published",
+      "landing": "https://cultureheritage.center.uchicago.edu/satellite-site-mapping/",
+      "status": "blocked",
+      "method": "documented-only",
+      "route": "Built with and held by the Afghan Institute of Archaeology in Kabul. No download."
+    },
+    {
+      "id": "ball-gazetteer",
+      "name": "Archaeological Gazetteer of Afghanistan (2nd ed., 2019)",
+      "publisher": "Warwick Ball",
+      "licence": "copyright, print",
+      "landing": "https://www.chronocarto.eu/projet/afghanistan/",
+      "status": "blocked",
+      "method": "documented-only",
+      "records": 2500,
+      "route": "Published as a book. Entries can be cited, not bulk-extracted."
+    },
+    {
+      "id": "dafa",
+      "name": "Carte archéologique de l'Afghanistan",
+      "publisher": "Délégation Archéologique Française en Afghanistan",
+      "licence": "not published as data",
+      "landing": "https://www.dafa-afgh.org/",
+      "status": "blocked",
+      "records": 5000,
+      "method": "probe",
+      "probe": "https://www.dafa-afgh.org/",
+      "route": "No public dataset. The DAFA's own account is that the archaeological map can only be used under protocols precisely because illegal excavation is widespread. Point data for ~2,500 sites is published in print as Ball's Archaeological Gazetteer of Afghanistan (2nd ed. 2019).",
+      "alternatives": [
+        "Chronocarto publishes a simplified online map of Ball's 2,500 gazetteer entries, but exposes no GeoJSON/WFS endpoint — it is a web map only."
+      ]
+    },
+    {
+      "id": "doam",
+      "name": "Afghan Institute of Archaeology / DoAM inventory",
+      "publisher": "Department of Archaeology and Museums, Kabul, with the Afghan Heritage Mapping Partnership (Chicago)",
+      "licence": "not public",
+      "landing": "https://cultureheritage.center.uchicago.edu/satellite-site-mapping/",
+      "status": "blocked",
+      "method": "probe",
+      "probe": "https://cultureheritage.center.uchicago.edu/satellite-site-mapping/",
+      "route": "Held in-country at the Institute of Archaeology GIS laboratory. No download anywhere."
+    },
+    {
+      "id": "kp-directorate",
+      "name": "Khyber Pakhtunkhwa Directorate of Archaeology and Museums",
+      "publisher": "Government of Khyber Pakhtunkhwa",
+      "licence": "not published as data",
+      "landing": "https://kparchaeology.gkp.pk/",
+      "status": "blocked",
+      "method": "probe",
+      "probe": "https://kparchaeology.gkp.pk/",
+      "route": "Site lists appear as web pages and PDFs, not as a dataset. No API or bulk export."
+    }
+  ]
+}

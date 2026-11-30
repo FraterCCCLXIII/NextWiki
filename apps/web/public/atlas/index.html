@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ancient World Atlas — cities, Gandhāra & Bactria</title>
+    <meta
+      name="description"
+      content="An interactive map of the cities of the ancient world, with the sites of Gandhāra and Bactria and the known buildings inside them."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#map">Skip to the map</a>
+
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="#top">
+          <span class="brand-text">
+            Ancient World Atlas
+            <small>Cities · Gandhāra · Bactria</small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Sections">
+          <a href="#map">Map</a>
+          <a href="#places">Gazetteer</a>
+          <a href="#method">Method</a>
+        </nav>
+        <div class="stats" role="list">
+          <div role="listitem"><strong data-stat="places">0</strong><span>places</span></div>
+          <div role="listitem"><strong data-stat="buildings">0</strong><span>buildings</span></div>
+          <div role="listitem"><strong data-stat="focus">0</strong><span>in the focus regions</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="atlas" id="map" aria-label="Ancient world map">
+        <div class="board" id="board">
+          <div class="board-head">
+            <div class="focus-buttons" id="focus-buttons" role="group" aria-label="Jump to a region"></div>
+            <div class="zoom-buttons" role="group" aria-label="Zoom">
+              <button class="icon-btn" type="button" id="zoom-out" aria-label="Zoom out">−</button>
+              <button class="icon-btn" type="button" id="zoom-in" aria-label="Zoom in">+</button>
+              <button class="text-btn" type="button" id="zoom-world">Whole world</button>
+            </div>
+          </div>
+
+          <div class="map-wrap" id="map-wrap">
+            <canvas id="gazetteer" aria-hidden="true"></canvas>
+            <svg
+              id="map-svg"
+              viewBox="0 0 360 180"
+              preserveAspectRatio="xMidYMid meet"
+              role="application"
+              tabindex="0"
+              aria-label="Map of the ancient world. Drag to pan, scroll to zoom, select a marker to read about the place."
+            >
+              <defs>
+                <radialGradient id="sea-glow" cx="50%" cy="42%" r="72%">
+                  <stop offset="0%" stop-color="#1c1c1c" />
+                  <stop offset="100%" stop-color="#0d0d0d" />
+                </radialGradient>
+                <filter id="marker-glow" x="-120%" y="-120%" width="340%" height="340%">
+                  <feGaussianBlur stdDeviation="0.35" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <rect x="-1000" y="-1000" width="3000" height="3000" fill="url(#sea-glow)" />
+              <g id="world">
+                <g id="graticule" aria-hidden="true"></g>
+                <g id="land" aria-hidden="true"></g>
+                <g id="kingdoms" aria-hidden="true"></g>
+                <g id="realm-labels" aria-hidden="true"></g>
+                <g id="regions" aria-hidden="true"></g>
+                <g id="hydro" aria-hidden="true"></g>
+                <g id="routes" aria-hidden="true"></g>
+                <g id="city-plan" aria-hidden="true" hidden></g>
+                <g id="markers"></g>
+                <g id="labels" aria-hidden="true"></g>
+              </g>
+            </svg>
+
+            <div class="map-tip" id="tip" hidden></div>
+            <div class="board-foot">
+              <p class="map-hint" id="map-hint">Drag to pan · scroll or pinch to zoom · double-click, + / − and 0 to reset · select a marker</p>
+              <div class="legend" aria-hidden="true">
+                <span class="key key-gandhara"></span> Gandhāra
+                <span class="key key-bactria"></span> Bactria
+                <span class="key key-world"></span> Ancient cities
+                <span class="key key-route"></span> Roads
+                <span class="legend-note" id="route-note"></span>
+                <span class="legend-note">Numbers: days on foot / riding</span>
+                <span class="legend-note" id="gaz-note">Gazetteer: loading…</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="detail" id="detail" aria-label="Place details" hidden>
+            <button class="detail-close" id="detail-close" type="button" aria-label="Close details">✕</button>
+            <div id="detail-body"></div>
+          </aside>
+        </div>
+
+        <aside class="side" aria-label="Filters and gazetteer">
+          <div class="side-block">
+            <label class="field">
+              <span>Search</span>
+              <input id="q" type="search" placeholder="Taxila, Balkh, stupa, Hadda…" autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="side-block">
+            <div class="side-head">
+              <h2>Regions</h2>
+              <button class="link-btn" id="all-regions" type="button">Show all</button>
+            </div>
+            <div class="chips" id="group-chips" role="group" aria-label="Filter by region"></div>
+          </div>
+
+          <div class="side-block">
+            <div class="side-head">
+              <h2>Date</h2>
+              <span class="year-badge" id="year-label">100 CE</span>
+            </div>
+            <input id="year" type="range" min="-9000" max="1600" step="5" value="100" aria-label="Year" />
+            <div class="era-row">
+              <span id="era-label">Kushan</span>
+              <label class="check">
+                <input id="use-time" type="checkbox" />
+                <span>Filter places by date</span>
+              </label>
+            </div>
+            <p class="fine" id="time-note">Kingdoms are drawn for this year. Places are filtered only when the box is ticked.</p>
+          </div>
+
+          <div class="side-block">
+            <h2>Layers</h2>
+            <div class="layers">
+              <label class="check"><input type="checkbox" data-layer="kingdoms" checked /><span>Kingdoms</span></label>
+              <label class="check"><input type="checkbox" data-layer="rounded" /><span>Rounded territory corners</span></label>
+              <label class="check"><input type="checkbox" data-layer="cultures" checked /><span>Culture areas</span></label>
+              <label class="check"><input type="checkbox" data-layer="rivers" checked /><span>Rivers &amp; lakes</span></label>
+              <label class="check"><input type="checkbox" data-layer="regions" checked /><span>Region extents</span></label>
+              <label class="check"><input type="checkbox" data-layer="routes" checked /><span>Roads &amp; routes</span></label>
+              <label class="check"><input type="checkbox" data-layer="legs" checked /><span>Travel times</span></label>
+              <label class="check"><input type="checkbox" data-layer="gazetteer" checked /><span>Gazetteer dots</span></label>
+              <label class="check"><input type="checkbox" data-layer="plan" checked /><span>Sirkap city plan</span></label>
+              <label class="check"><input type="checkbox" data-layer="labels" checked /><span>Labels</span></label>
+              <label class="check"><input type="checkbox" data-layer="counts" /><span>Building counts</span></label>
+            </div>
+          </div>
+
+          <div class="side-block">
+            <div class="side-head">
+              <h2>Kingdoms</h2>
+              <span class="count" id="realm-count">0 realms</span>
+            </div>
+            <p class="fine" id="realm-year">Divided as of 100 CE.</p>
+            <ol class="realms" id="realms"></ol>
+          </div>
+
+          <div class="side-block list-block" id="places">
+            <div class="side-head">
+              <h2>Gazetteer</h2>
+              <span class="count" id="result-count">0 places</span>
+            </div>
+            <ol class="results" id="results"></ol>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section wrap" id="method">
+        <header class="sec-head">
+          <p class="eyebrow">Method</p>
+          <h2>How this map is built</h2>
+          <p class="lede">
+            Every point, date and building comes from the data files, and the political layer from
+            <code>data/kingdoms.js</code>. Nothing is drawn from a tile server: the coastline, rivers
+            and lakes are a vendored Natural Earth extract, so the atlas works offline and shows the
+            ancient world rather than the modern one.
+          </p>
+        </header>
+
+        <div class="method-grid">
+          <div>
+            <h3>Reading the map</h3>
+            <ul class="notes">
+              <li><strong>Points are site centroids.</strong> A city that moved, like Taxila's three cities, appears as separate points.</li>
+              <li><strong>Dates are approximate</strong> and mark the span a place was lived in, not the first and last sherd.</li>
+              <li><strong>Buildings are the recorded ones.</strong> A short list means the site is little excavated or little published — not that little stood there.</li>
+              <li><strong>Region outlines</strong> are a reading aid for the two focus regions, not borders and not one period's extent.</li>
+              <li><strong>Kingdoms are sketches.</strong> Each coloured extent approximates who held a region during the slider's year; frontiers were zones of tribute and garrison, not surveyed lines, and the sources disagree about most of them.</li>
+              <li><strong>Politics, leagues, tribes and cultures are separate claims.</strong> A solid fill is a state; a short-dashed fill is a set of city-states with no single government; a long-dashed fill is a tribe or confederation with no state to point to — the Sarmatians, the Picts, the Qedar; a dotted fill with an italic name is an archaeological culture — Bactria–Margiana, the Indus cities, the Scythian steppe — which was never a polity. Untick <em>Culture areas</em> to leave the layer strictly political.</li>
+              <li><strong>Gazetteer dots are not atlas entries.</strong> The small teal and copper points are 47,243 records from two open inventories — Pleiades (34,932 places, CC BY 3.0) and EAMENA’s published datasets (12,311 heritage places, CC BY 4.0) — drawn where the source places them, rounded to about 110 m for Pleiades and 11 m for EAMENA. They carry a name, a date range and a type at most: no buildings, no description. Only the larger markers are the atlas’s own curated sites, and only those open an entry.</li>
+              <li><strong>Travel times are arithmetic, not anecdote.</strong> Each number is one leg between waypoints, measured straight-line and divided by 30 km a day on foot or 45 km riding, with a night's rest at the end of each stage. Read them as a floor: loads, passes, seasons and tolls all added days, and couriers on relay horses went several times faster.</li>
+              <li><strong>Routes are corridors, not alignments.</strong> Each line joins documented waypoints in the order travellers used them; the actual track shifted with water, politics and season, and most Silk Road traffic moved in short hops between neighbouring oases rather than end to end.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Extending the atlas</h3>
+            <p class="fine">
+              Add a place to <code>data/cities-afro-eurasia.js</code>,
+              <code>data/cities-asia-europe.js</code> or <code>data/gandhara-bactria.js</code>.
+              Each entry carries its own buildings; nothing else needs changing.
+            </p>
+            <pre class="schema"><code>{
+  id: "bactra",
+  name: "Bactra (Balkh)",
+  group: "bactria",        // sidebar filter
+  kind: "capital",         // marker shape
+  lat: 36.758, lon: 66.898,
+  from: -700, to: 800,     // negative years are BCE
+  polity: "Achaemenid",
+  modern: "Balkh, Afghanistan",
+  summary: "…",
+  buildings: [
+    B("Bala Hissar", "citadel", -500, "…")
+  ],
+  wiki: "Balkh"
+}</code></pre>
+          </div>
+          <div>
+            <h3>Sources</h3>
+            <ol class="sources" id="sources-list"></ol>
+            <p class="fine">
+              Basemap: Natural Earth 1:50m land, rivers and lakes via world-atlas 2.0.2, rebuilt
+              with <code>tools/build-atlas-geo.mjs</code>. Natural Earth is public domain.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p>Ancient World Atlas — cities and monuments from the Indus to the Atlantic.</p>
+        <p class="fine">Approximate dates and coordinates; for orientation, not for citation.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
