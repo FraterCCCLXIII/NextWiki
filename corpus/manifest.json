@@ -1,0 +1,1614 @@
+{
+  "generatedAt": "2026-11-16T21:07:13.371Z",
+  "sources": {
+    "perseus": {
+      "repository": "https://github.com/PerseusDL/canonical-greekLit",
+      "license": "CC BY-SA 4.0"
+    },
+    "first1kgreek": {
+      "repository": "https://github.com/OpenGreekAndLatin/First1KGreek",
+      "license": "CC BY-SA 4.0"
+    },
+    "archive": {
+      "repository": "https://archive.org",
+      "license": "public domain translations, OCR"
+    },
+    "format": "Plain text extracted from TEI XML, one line per verse line, notes and apparatus removed. OCR extras cleaned as described per entry."
+  },
+  "totals": {
+    "works": 74,
+    "greek": 74,
+    "english": 71,
+    "greekLines": 120273,
+    "englishLines": 45781,
+    "bytes": 12331465,
+    "extras": 4,
+    "extrasLines": 27884,
+    "extrasWords": 230114,
+    "extrasBytes": 1557198
+  },
+  "works": [
+    {
+      "slug": "aeschylus-suppliants",
+      "title": "Suppliants",
+      "author": "Aeschylus",
+      "urn": "tlg0085.tlg001",
+      "ctsTitle": "Supplices",
+      "greek": {
+        "file": "aeschylus-suppliants.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0085/tlg001/tlg0085.tlg001.perseus-grc2.xml",
+        "lines": 1308,
+        "words": 5214,
+        "bytes": 65350
+      },
+      "english": {
+        "file": "aeschylus-suppliants.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0085/tlg001/tlg0085.tlg001.perseus-eng2.xml",
+        "lines": 639,
+        "words": 8710,
+        "bytes": 48242
+      }
+    },
+    {
+      "slug": "aeschylus-persians",
+      "title": "Persians",
+      "author": "Aeschylus",
+      "urn": "tlg0085.tlg002",
+      "ctsTitle": "Persians",
+      "greek": {
+        "file": "aeschylus-persians.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0085/tlg002/tlg0085.tlg002.perseus-grc2.xml",
+        "lines": 1275,
+        "words": 5433,
+        "bytes": 68319
+      },
+      "english": {
+        "file": "aeschylus-persians.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0085/tlg002/tlg0085.tlg002.perseus-eng2.xml",
+        "lines": 601,
+        "words": 9155,
+        "bytes": 50991
+      }
+    },
+    {
+      "slug": "aeschylus-prometheus-bound",
+      "title": "Prometheus Bound",
+      "author": "Aeschylus",
+      "urn": "tlg0085.tlg003",
+      "ctsTitle": "Prometheus Bound",
+      "greek": {
+        "file": "aeschylus-prometheus-bound.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0085/tlg003/tlg0085.tlg003.perseus-grc2.xml",
+        "lines": 1315,
+        "words": 6162,
+        "bytes": 76820
+      },
+      "english": {
+        "file": "aeschylus-prometheus-bound.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0085/tlg003/tlg0085.tlg003.perseus-eng2.xml",
+        "lines": 628,
+        "words": 9741,
+        "bytes": 53418
+      }
+    },
+    {
+      "slug": "aeschylus-seven-against-thebes",
+      "title": "Seven Against Thebes",
+      "author": "Aeschylus",
+      "urn": "tlg0085.tlg004",
+      "ctsTitle": "Seven Against Thebes",
+      "greek": {
+        "file": "aeschylus-seven-against-thebes.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0085/tlg004/tlg0085.tlg004.perseus-grc2.xml",
+        "lines": 1261,
+        "words": 5352,
+        "bytes": 68127
+      },
+      "english": {
+        "file": "aeschylus-seven-against-thebes.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0085/tlg004/tlg0085.tlg004.perseus-eng2.xml",
+        "lines": 591,
+        "words": 9175,
+        "bytes": 51183
+      }
+    },
+    {
+      "slug": "aeschylus-agamemnon",
+      "title": "Agamemnon",
+      "author": "Aeschylus",
+      "urn": "tlg0085.tlg005",
+      "ctsTitle": "Agamemnon",
+      "greek": {
+        "file": "aeschylus-agamemnon.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0085/tlg005/tlg0085.tlg005.perseus-grc2.xml",
+        "lines": 1881,
+        "words": 8489,
+        "bytes": 107195
+      },
+      "english": {
+        "file": "aeschylus-agamemnon.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0085/tlg005/tlg0085.tlg005.perseus-eng3.xml",
+        "lines": 800,
+        "words": 14459,
+        "bytes": 79186
+      }
+    },
+    {
+      "slug": "aeschylus-libation-bearers",
+      "title": "Libation Bearers",
+      "author": "Aeschylus",
+      "urn": "tlg0085.tlg006",
+      "ctsTitle": "Libation Bearers",
+      "greek": {
+        "file": "aeschylus-libation-bearers.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0085/tlg006/tlg0085.tlg006.perseus-grc2.xml",
+        "lines": 1302,
+        "words": 5692,
+        "bytes": 71352
+      },
+      "english": {
+        "file": "aeschylus-libation-bearers.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0085/tlg006/tlg0085.tlg006.perseus-eng2.xml",
+        "lines": 640,
+        "words": 9867,
+        "bytes": 52701
+      }
+    },
+    {
+      "slug": "aeschylus-eumenides",
+      "title": "Eumenides",
+      "author": "Aeschylus",
+      "urn": "tlg0085.tlg007",
+      "ctsTitle": "Eumenides",
+      "greek": {
+        "file": "aeschylus-eumenides.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0085/tlg007/tlg0085.tlg007.perseus-grc2.xml",
+        "lines": 1229,
+        "words": 5515,
+        "bytes": 68489
+      },
+      "english": {
+        "file": "aeschylus-eumenides.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0085/tlg007/tlg0085.tlg007.perseus-eng2.xml",
+        "lines": 588,
+        "words": 9041,
+        "bytes": 49290
+      }
+    },
+    {
+      "slug": "sophocles-trachiniae",
+      "title": "Women of Trachis",
+      "author": "Sophocles",
+      "urn": "tlg0011.tlg001",
+      "ctsTitle": "Trachiniae",
+      "greek": {
+        "file": "sophocles-trachiniae.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg001/tlg0011.tlg001.perseus-grc2.xml",
+        "lines": 1517,
+        "words": 7569,
+        "bytes": 90454
+      },
+      "english": {
+        "file": "sophocles-trachiniae.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg001/tlg0011.tlg001.perseus-eng3.xml",
+        "lines": 781,
+        "words": 12020,
+        "bytes": 63919
+      }
+    },
+    {
+      "slug": "sophocles-antigone",
+      "title": "Antigone",
+      "author": "Sophocles",
+      "urn": "tlg0011.tlg002",
+      "ctsTitle": "Antigone",
+      "greek": {
+        "file": "sophocles-antigone.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg002/tlg0011.tlg002.perseus-grc2.xml",
+        "lines": 1556,
+        "words": 7659,
+        "bytes": 92016
+      },
+      "english": {
+        "file": "sophocles-antigone.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg002/tlg0011.tlg002.perseus-eng2.xml",
+        "lines": 1608,
+        "words": 12305,
+        "bytes": 65519
+      }
+    },
+    {
+      "slug": "sophocles-ajax",
+      "title": "Ajax",
+      "author": "Sophocles",
+      "urn": "tlg0011.tlg003",
+      "ctsTitle": "Ajax",
+      "greek": {
+        "file": "sophocles-ajax.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg003/tlg0011.tlg003.perseus-grc2.xml",
+        "lines": 1686,
+        "words": 8232,
+        "bytes": 98620
+      },
+      "english": {
+        "file": "sophocles-ajax.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg003/tlg0011.tlg003.perseus-eng2.xml",
+        "lines": 1558,
+        "words": 13459,
+        "bytes": 71451
+      }
+    },
+    {
+      "slug": "sophocles-oedipus-tyrannus",
+      "title": "Oedipus the King",
+      "author": "Sophocles",
+      "urn": "tlg0011.tlg004",
+      "ctsTitle": "Oedipus Tyrannus",
+      "greek": {
+        "file": "sophocles-oedipus-tyrannus.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg004/tlg0011.tlg004.perseus-grc2.xml",
+        "lines": 1939,
+        "words": 9750,
+        "bytes": 113053
+      },
+      "english": {
+        "file": "sophocles-oedipus-tyrannus.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg004/tlg0011.tlg004.perseus-eng2.xml",
+        "lines": 1212,
+        "words": 14265,
+        "bytes": 74879
+      }
+    },
+    {
+      "slug": "sophocles-electra",
+      "title": "Electra",
+      "author": "Sophocles",
+      "urn": "tlg0011.tlg005",
+      "ctsTitle": "Electra",
+      "greek": {
+        "file": "sophocles-electra.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg005/tlg0011.tlg005.perseus-grc2.xml",
+        "lines": 1907,
+        "words": 9125,
+        "bytes": 108022
+      },
+      "english": {
+        "file": "sophocles-electra.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg005/tlg0011.tlg005.perseus-eng2.xml",
+        "lines": 1209,
+        "words": 13712,
+        "bytes": 74230
+      }
+    },
+    {
+      "slug": "sophocles-philoctetes",
+      "title": "Philoctetes",
+      "author": "Sophocles",
+      "urn": "tlg0011.tlg006",
+      "ctsTitle": "Philoctetes",
+      "greek": {
+        "file": "sophocles-philoctetes.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg006/tlg0011.tlg006.perseus-grc2.xml",
+        "lines": 1879,
+        "words": 9244,
+        "bytes": 108520
+      },
+      "english": {
+        "file": "sophocles-philoctetes.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg006/tlg0011.tlg006.perseus-eng2.xml",
+        "lines": 1057,
+        "words": 13938,
+        "bytes": 75081
+      }
+    },
+    {
+      "slug": "sophocles-oedipus-colonus",
+      "title": "Oedipus at Colonus",
+      "author": "Sophocles",
+      "urn": "tlg0011.tlg007",
+      "ctsTitle": "Oedipus at Colonus",
+      "greek": {
+        "file": "sophocles-oedipus-colonus.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg007/tlg0011.tlg007.perseus-grc2.xml",
+        "lines": 2355,
+        "words": 10946,
+        "bytes": 127293
+      },
+      "english": {
+        "file": "sophocles-oedipus-colonus.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0011/tlg007/tlg0011.tlg007.perseus-eng2.xml",
+        "lines": 1385,
+        "words": 16067,
+        "bytes": 85328
+      }
+    },
+    {
+      "slug": "euripides-cyclops",
+      "title": "Cyclops",
+      "author": "Euripides",
+      "urn": "tlg0006.tlg001",
+      "ctsTitle": "Cyclops",
+      "greek": {
+        "file": "euripides-cyclops.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg001/tlg0006.tlg001.perseus-grc2.xml",
+        "lines": 1442,
+        "words": 4405,
+        "bytes": 53719
+      },
+      "english": {
+        "file": "euripides-cyclops.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg001/tlg0006.tlg001.perseus-eng2.xml",
+        "lines": 621,
+        "words": 6709,
+        "bytes": 36236
+      }
+    },
+    {
+      "slug": "euripides-alcestis",
+      "title": "Alcestis",
+      "author": "Euripides",
+      "urn": "tlg0006.tlg002",
+      "ctsTitle": "Alcestis",
+      "greek": {
+        "file": "euripides-alcestis.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg002/tlg0006.tlg002.perseus-grc2.xml",
+        "lines": 1494,
+        "words": 6925,
+        "bytes": 83174
+      },
+      "english": {
+        "file": "euripides-alcestis.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg002/tlg0006.tlg002.perseus-eng2.xml",
+        "lines": 836,
+        "words": 10627,
+        "bytes": 55873
+      }
+    },
+    {
+      "slug": "euripides-medea",
+      "title": "Medea",
+      "author": "Euripides",
+      "urn": "tlg0006.tlg003",
+      "ctsTitle": "Medea",
+      "greek": {
+        "file": "euripides-medea.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg003/tlg0006.tlg003.perseus-grc2.xml",
+        "lines": 1659,
+        "words": 8278,
+        "bytes": 100347
+      },
+      "english": {
+        "file": "euripides-medea.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg003/tlg0006.tlg003.perseus-eng2.xml",
+        "lines": 761,
+        "words": 13174,
+        "bytes": 69380
+      }
+    },
+    {
+      "slug": "euripides-heracleidae",
+      "title": "Children of Heracles",
+      "author": "Euripides",
+      "urn": "tlg0006.tlg004",
+      "ctsTitle": "Heracleidae",
+      "greek": {
+        "file": "euripides-heracleidae.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg004/tlg0006.tlg004.perseus-grc2.xml",
+        "lines": 1267,
+        "words": 6484,
+        "bytes": 76866
+      },
+      "english": {
+        "file": "euripides-heracleidae.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg004/tlg0006.tlg004.perseus-eng2.xml",
+        "lines": 595,
+        "words": 9889,
+        "bytes": 53019
+      }
+    },
+    {
+      "slug": "euripides-hippolytus",
+      "title": "Hippolytus",
+      "author": "Euripides",
+      "urn": "tlg0006.tlg005",
+      "ctsTitle": "Hippolytus",
+      "greek": {
+        "file": "euripides-hippolytus.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg005/tlg0006.tlg005.perseus-grc2.xml",
+        "lines": 1758,
+        "words": 8560,
+        "bytes": 102523
+      },
+      "english": {
+        "file": "euripides-hippolytus.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg005/tlg0006.tlg005.perseus-eng2.xml",
+        "lines": 862,
+        "words": 12513,
+        "bytes": 67681
+      }
+    },
+    {
+      "slug": "euripides-andromache",
+      "title": "Andromache",
+      "author": "Euripides",
+      "urn": "tlg0006.tlg006",
+      "ctsTitle": "Andromache",
+      "greek": {
+        "file": "euripides-andromache.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg006/tlg0006.tlg006.perseus-grc2.xml",
+        "lines": 1497,
+        "words": 7610,
+        "bytes": 91968
+      },
+      "english": {
+        "file": "euripides-andromache.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg006/tlg0006.tlg006.perseus-eng2.xml",
+        "lines": 649,
+        "words": 11714,
+        "bytes": 63200
+      }
+    },
+    {
+      "slug": "euripides-hecuba",
+      "title": "Hecuba",
+      "author": "Euripides",
+      "urn": "tlg0006.tlg007",
+      "ctsTitle": "Hecuba",
+      "greek": {
+        "file": "euripides-hecuba.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg007/tlg0006.tlg007.perseus-grc2.xml",
+        "lines": 1540,
+        "words": 7603,
+        "bytes": 90747
+      },
+      "english": {
+        "file": "euripides-hecuba.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg007/tlg0006.tlg007.perseus-eng2.xml",
+        "lines": 781,
+        "words": 11626,
+        "bytes": 61952
+      }
+    },
+    {
+      "slug": "euripides-suppliants",
+      "title": "Suppliants",
+      "author": "Euripides",
+      "urn": "tlg0006.tlg008",
+      "ctsTitle": "Suppliants",
+      "greek": {
+        "file": "euripides-suppliants.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg008/tlg0006.tlg008.perseus-grc2.xml",
+        "lines": 1503,
+        "words": 7420,
+        "bytes": 89069
+      },
+      "english": {
+        "file": "euripides-suppliants.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg008/tlg0006.tlg008.perseus-eng2.xml",
+        "lines": 748,
+        "words": 11348,
+        "bytes": 61778
+      }
+    },
+    {
+      "slug": "euripides-heracles",
+      "title": "Heracles",
+      "author": "Euripides",
+      "urn": "tlg0006.tlg009",
+      "ctsTitle": "Heracles",
+      "greek": {
+        "file": "euripides-heracles.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg009/tlg0006.tlg009.perseus-grc2.xml",
+        "lines": 1749,
+        "words": 8276,
+        "bytes": 99681
+      },
+      "english": {
+        "file": "euripides-heracles.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg009/tlg0006.tlg009.perseus-eng2.xml",
+        "lines": 856,
+        "words": 13025,
+        "bytes": 69744
+      }
+    },
+    {
+      "slug": "euripides-ion",
+      "title": "Ion",
+      "author": "Euripides",
+      "urn": "tlg0006.tlg010",
+      "ctsTitle": "Ion",
+      "greek": {
+        "file": "euripides-ion.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg010/tlg0006.tlg010.perseus-grc2.xml",
+        "lines": 2249,
+        "words": 9900,
+        "bytes": 116620
+      },
+      "english": {
+        "file": "euripides-ion.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg010/tlg0006.tlg010.perseus-eng2.xml",
+        "lines": 1371,
+        "words": 15484,
+        "bytes": 82908
+      }
+    },
+    {
+      "slug": "euripides-trojan-women",
+      "title": "Trojan Women",
+      "author": "Euripides",
+      "urn": "tlg0006.tlg011",
+      "ctsTitle": "The Trojan Women",
+      "greek": {
+        "file": "euripides-trojan-women.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg011/tlg0006.tlg011.perseus-grc2.xml",
+        "lines": 1578,
+        "words": 7465,
+        "bytes": 90135
+      },
+      "english": {
+        "file": "euripides-trojan-women.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg011/tlg0006.tlg011.perseus-eng2.xml",
+        "lines": 688,
+        "words": 11737,
+        "bytes": 63204
+      }
+    },
+    {
+      "slug": "euripides-electra",
+      "title": "Electra",
+      "author": "Euripides",
+      "urn": "tlg0006.tlg012",
+      "ctsTitle": "Electra",
+      "greek": {
+        "file": "euripides-electra.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg012/tlg0006.tlg012.perseus-grc2.xml",
+        "lines": 1741,
+        "words": 8153,
+        "bytes": 97688
+      },
+      "english": {
+        "file": "euripides-electra.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg012/tlg0006.tlg012.perseus-eng2.xml",
+        "lines": 951,
+        "words": 12283,
+        "bytes": 65515
+      }
+    },
+    {
+      "slug": "euripides-iphigenia-tauris",
+      "title": "Iphigenia in Tauris",
+      "author": "Euripides",
+      "urn": "tlg0006.tlg013",
+      "ctsTitle": "Iphigenia in Tauris",
+      "greek": {
+        "file": "euripides-iphigenia-tauris.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg013/tlg0006.tlg013.perseus-grc2.xml",
+        "lines": 1905,
+        "words": 8904,
+        "bytes": 107227
+      },
+      "english": {
+        "file": "euripides-iphigenia-tauris.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg013/tlg0006.tlg013.perseus-eng2.xml",
+        "lines": 1072,
+        "words": 12953,
+        "bytes": 69571
+      }
+    },
+    {
+      "slug": "euripides-helen",
+      "title": "Helen",
+      "author": "Euripides",
+      "urn": "tlg0006.tlg014",
+      "ctsTitle": "Helen",
+      "greek": {
+        "file": "euripides-helen.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg014/tlg0006.tlg014.perseus-grc2.xml",
+        "lines": 2218,
+        "words": 10473,
+        "bytes": 124096
+      },
+      "english": {
+        "file": "euripides-helen.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg014/tlg0006.tlg014.perseus-eng2.xml",
+        "lines": 1250,
+        "words": 15872,
+        "bytes": 84001
+      }
+    },
+    {
+      "slug": "euripides-phoenissae",
+      "title": "Phoenician Women",
+      "author": "Euripides",
+      "urn": "tlg0006.tlg015",
+      "ctsTitle": "Phoenissae",
+      "greek": {
+        "file": "euripides-phoenissae.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg015/tlg0006.tlg015.perseus-grc2.xml",
+        "lines": 2233,
+        "words": 10374,
+        "bytes": 127436
+      },
+      "english": {
+        "file": "euripides-phoenissae.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg015/tlg0006.tlg015.perseus-eng2.xml",
+        "lines": 1167,
+        "words": 15357,
+        "bytes": 83175
+      }
+    },
+    {
+      "slug": "euripides-orestes",
+      "title": "Orestes",
+      "author": "Euripides",
+      "urn": "tlg0006.tlg016",
+      "ctsTitle": "Orestes",
+      "greek": {
+        "file": "euripides-orestes.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg016/tlg0006.tlg016.perseus-grc2.xml",
+        "lines": 2293,
+        "words": 10652,
+        "bytes": 127843
+      },
+      "english": {
+        "file": "euripides-orestes.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg016/tlg0006.tlg016.perseus-eng2.xml",
+        "lines": 1384,
+        "words": 15718,
+        "bytes": 84563
+      }
+    },
+    {
+      "slug": "euripides-bacchae",
+      "title": "Bacchae",
+      "author": "Euripides",
+      "urn": "tlg0006.tlg017",
+      "ctsTitle": "Bacchae",
+      "greek": {
+        "file": "euripides-bacchae.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg017/tlg0006.tlg017.perseus-grc2.xml",
+        "lines": 1736,
+        "words": 7993,
+        "bytes": 96574
+      },
+      "english": {
+        "file": "euripides-bacchae.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg017/tlg0006.tlg017.perseus-eng2.xml",
+        "lines": 918,
+        "words": 11616,
+        "bytes": 63534
+      }
+    },
+    {
+      "slug": "euripides-iphigenia-aulis",
+      "title": "Iphigenia in Aulis",
+      "author": "Euripides",
+      "urn": "tlg0006.tlg018",
+      "ctsTitle": "Iphigenia in Aulis",
+      "greek": {
+        "file": "euripides-iphigenia-aulis.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg018/tlg0006.tlg018.perseus-grc2.xml",
+        "lines": 2093,
+        "words": 9909,
+        "bytes": 120205
+      },
+      "english": {
+        "file": "euripides-iphigenia-aulis.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg018/tlg0006.tlg018.perseus-eng2.xml",
+        "lines": 1140,
+        "words": 15009,
+        "bytes": 82068
+      }
+    },
+    {
+      "slug": "euripides-rhesus",
+      "title": "Rhesus",
+      "author": "Euripides",
+      "urn": "tlg0006.tlg019",
+      "ctsTitle": "Rhesus",
+      "greek": {
+        "file": "euripides-rhesus.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg019/tlg0006.tlg019.perseus-grc2.xml",
+        "lines": 1212,
+        "words": 5710,
+        "bytes": 69291
+      },
+      "english": {
+        "file": "euripides-rhesus.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg019/tlg0006.tlg019.perseus-eng3.xml",
+        "lines": 602,
+        "words": 8934,
+        "bytes": 47214
+      }
+    },
+    {
+      "slug": "homer-iliad",
+      "title": "Iliad",
+      "author": "Homer",
+      "urn": "tlg0012.tlg001",
+      "ctsTitle": "Iliad",
+      "greek": {
+        "file": "homer-iliad.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml",
+        "lines": 15687,
+        "words": 111895,
+        "bytes": 1343170
+      },
+      "english": {
+        "file": "homer-iliad.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-eng3.xml",
+        "lines": 1794,
+        "words": 173542,
+        "bytes": 945782
+      }
+    },
+    {
+      "slug": "homer-odyssey",
+      "title": "Odyssey",
+      "author": "Homer",
+      "urn": "tlg0012.tlg002",
+      "ctsTitle": "Odyssey",
+      "greek": {
+        "file": "homer-odyssey.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg002/tlg0012.tlg002.perseus-grc2.xml",
+        "lines": 12222,
+        "words": 87181,
+        "bytes": 1043285
+      },
+      "english": {
+        "file": "homer-odyssey.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg002/tlg0012.tlg002.perseus-eng3.xml",
+        "lines": 10332,
+        "words": 130567,
+        "bytes": 701226
+      }
+    },
+    {
+      "slug": "hesiod-theogony",
+      "title": "Theogony",
+      "author": "Hesiod",
+      "urn": "tlg0020.tlg001",
+      "ctsTitle": "Theogony",
+      "greek": {
+        "file": "hesiod-theogony.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0020/tlg001/tlg0020.tlg001.perseus-grc2.xml",
+        "lines": 1042,
+        "words": 7039,
+        "bytes": 88520
+      },
+      "english": {
+        "file": "hesiod-theogony.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0020/tlg001/tlg0020.tlg001.perseus-eng2.xml",
+        "lines": 1087,
+        "words": 9796,
+        "bytes": 55093
+      }
+    },
+    {
+      "slug": "hesiod-works-and-days",
+      "title": "Works and Days",
+      "author": "Hesiod",
+      "urn": "tlg0020.tlg002",
+      "ctsTitle": "Works and Days",
+      "greek": {
+        "file": "hesiod-works-and-days.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0020/tlg002/tlg0020.tlg002.perseus-grc2.xml",
+        "lines": 831,
+        "words": 5856,
+        "bytes": 71650
+      },
+      "english": {
+        "file": "hesiod-works-and-days.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0020/tlg002/tlg0020.tlg002.perseus-eng2.xml",
+        "lines": 238,
+        "words": 8640,
+        "bytes": 45805
+      }
+    },
+    {
+      "slug": "hesiod-shield",
+      "title": "Shield of Heracles",
+      "author": "Hesiod",
+      "urn": "tlg0020.tlg003",
+      "ctsTitle": "Shield of Heracles",
+      "greek": {
+        "file": "hesiod-shield.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0020/tlg003/tlg0020.tlg003.perseus-grc2.xml",
+        "lines": 479,
+        "words": 3298,
+        "bytes": 40945
+      },
+      "english": {
+        "file": "hesiod-shield.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0020/tlg003/tlg0020.tlg003.perseus-eng2.xml",
+        "lines": 129,
+        "words": 4648,
+        "bytes": 25816
+      }
+    },
+    {
+      "slug": "apollonius-argonautica",
+      "title": "Argonautica",
+      "author": "Apollonius of Rhodes",
+      "urn": "tlg0001.tlg001",
+      "ctsTitle": "Argonautica",
+      "greek": {
+        "file": "apollonius-argonautica.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0001/tlg001/tlg0001.tlg001.perseus-grc2.xml",
+        "lines": 10028,
+        "words": 38853,
+        "bytes": 494651
+      },
+      "english": null
+    },
+    {
+      "slug": "nonnus-dionysiaca",
+      "title": "Dionysiaca",
+      "author": "Nonnus of Panopolis",
+      "urn": "tlg2045.tlg001",
+      "ctsTitle": "Dionysiaca",
+      "greek": {
+        "file": "nonnus-dionysiaca.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg2045/tlg001/tlg2045.tlg001.perseus-grc2.xml",
+        "lines": 21375,
+        "words": 127589,
+        "bytes": 1800979
+      },
+      "english": null
+    },
+    {
+      "slug": "tryphiodorus-sack-of-ilion",
+      "title": "Sack of Ilion",
+      "author": "Tryphiodorus",
+      "urn": "tlg0647.tlg001",
+      "ctsTitle": "The Taking of Ilios",
+      "greek": {
+        "file": "tryphiodorus-sack-of-ilion.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0647/tlg001/tlg0647.tlg001.perseus-grc2.xml",
+        "lines": 691,
+        "words": 4230,
+        "bytes": 57954
+      },
+      "english": null
+    },
+    {
+      "slug": "homeric-hymn-demeter",
+      "title": "Homeric Hymn to Demeter",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg002",
+      "ctsTitle": "Hymn 2 to Demeter",
+      "greek": {
+        "file": "homeric-hymn-demeter.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg002/tlg0013.tlg002.perseus-grc2.xml",
+        "lines": 499,
+        "words": 3374,
+        "bytes": 42331
+      },
+      "english": {
+        "file": "homeric-hymn-demeter.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg002/tlg0013.tlg002.perseus-eng2.xml",
+        "lines": 372,
+        "words": 5078,
+        "bytes": 27767
+      }
+    },
+    {
+      "slug": "homeric-hymn-1",
+      "title": "Homeric Hymn 1 to Dionysus",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg001",
+      "ctsTitle": "Hymn 1 to Dionysus",
+      "greek": {
+        "file": "homeric-hymn-1.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg001/tlg0013.tlg001.perseus-grc2.xml",
+        "lines": 21,
+        "words": 144,
+        "bytes": 1778
+      },
+      "english": {
+        "file": "homeric-hymn-1.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg001/tlg0013.tlg001.perseus-eng2.xml",
+        "lines": 14,
+        "words": 204,
+        "bytes": 1124
+      }
+    },
+    {
+      "slug": "homeric-hymn-3",
+      "title": "Homeric Hymn 3 to Apollo",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg003",
+      "ctsTitle": "Hymn 3 to Delian and Pythian Apollo",
+      "greek": {
+        "file": "homeric-hymn-3.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg003/tlg0013.tlg003.perseus-grc2.xml",
+        "lines": 549,
+        "words": 3812,
+        "bytes": 46881
+      },
+      "english": {
+        "file": "homeric-hymn-3.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg003/tlg0013.tlg003.perseus-eng2.xml",
+        "lines": 402,
+        "words": 5391,
+        "bytes": 29252
+      }
+    },
+    {
+      "slug": "homeric-hymn-4",
+      "title": "Homeric Hymn 4 to Hermes",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg004",
+      "ctsTitle": "Hymn 4 to Hermes",
+      "greek": {
+        "file": "homeric-hymn-4.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg004/tlg0013.tlg004.perseus-grc2.xml",
+        "lines": 586,
+        "words": 4031,
+        "bytes": 50446
+      },
+      "english": {
+        "file": "homeric-hymn-4.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg004/tlg0013.tlg004.perseus-eng2.xml",
+        "lines": 432,
+        "words": 5975,
+        "bytes": 32331
+      }
+    },
+    {
+      "slug": "homeric-hymn-5",
+      "title": "Homeric Hymn 5 to Aphrodite",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg005",
+      "ctsTitle": "Hymn 5 to Aphrodite",
+      "greek": {
+        "file": "homeric-hymn-5.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg005/tlg0013.tlg005.perseus-grc2.xml",
+        "lines": 293,
+        "words": 2047,
+        "bytes": 24969
+      },
+      "english": {
+        "file": "homeric-hymn-5.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg005/tlg0013.tlg005.perseus-eng2.xml",
+        "lines": 206,
+        "words": 2915,
+        "bytes": 15729
+      }
+    },
+    {
+      "slug": "homeric-hymn-6",
+      "title": "Homeric Hymn 6 to Aphrodite",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg006",
+      "ctsTitle": "Hymn 6 to Aphrodite",
+      "greek": {
+        "file": "homeric-hymn-6.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg006/tlg0013.tlg006.perseus-grc2.xml",
+        "lines": 21,
+        "words": 131,
+        "bytes": 1785
+      },
+      "english": {
+        "file": "homeric-hymn-6.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg006/tlg0013.tlg006.perseus-eng2.xml",
+        "lines": 16,
+        "words": 192,
+        "bytes": 1108
+      }
+    },
+    {
+      "slug": "homeric-hymn-7",
+      "title": "Homeric Hymn 7 to Dionysus",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg007",
+      "ctsTitle": "Hymn 7 to Dionysus",
+      "greek": {
+        "file": "homeric-hymn-7.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg007/tlg0013.tlg007.perseus-grc2.xml",
+        "lines": 59,
+        "words": 425,
+        "bytes": 5220
+      },
+      "english": {
+        "file": "homeric-hymn-7.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg007/tlg0013.tlg007.perseus-eng2.xml",
+        "lines": 57,
+        "words": 616,
+        "bytes": 3296
+      }
+    },
+    {
+      "slug": "homeric-hymn-8",
+      "title": "Homeric Hymn 8 to Ares",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg008",
+      "ctsTitle": "Hymn 8 to Ares",
+      "greek": {
+        "file": "homeric-hymn-8.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg008/tlg0013.tlg008.perseus-grc2.xml",
+        "lines": 17,
+        "words": 101,
+        "bytes": 1466
+      },
+      "english": {
+        "file": "homeric-hymn-8.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg008/tlg0013.tlg008.perseus-eng2.xml",
+        "lines": 14,
+        "words": 165,
+        "bytes": 986
+      }
+    },
+    {
+      "slug": "homeric-hymn-9",
+      "title": "Homeric Hymn 9 to Artemis",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg009",
+      "ctsTitle": "Hymn 9 to Artemis",
+      "greek": {
+        "file": "homeric-hymn-9.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg009/tlg0013.tlg009.perseus-grc2.xml",
+        "lines": 9,
+        "words": 57,
+        "bytes": 760
+      },
+      "english": {
+        "file": "homeric-hymn-9.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg009/tlg0013.tlg009.perseus-eng2.xml",
+        "lines": 7,
+        "words": 94,
+        "bytes": 515
+      }
+    },
+    {
+      "slug": "homeric-hymn-10",
+      "title": "Homeric Hymn 10 to Aphrodite",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg010",
+      "ctsTitle": "Hymn 10 to Aphrodite",
+      "greek": {
+        "file": "homeric-hymn-10.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg010/tlg0013.tlg010.perseus-grc2.xml",
+        "lines": 6,
+        "words": 39,
+        "bytes": 515
+      },
+      "english": {
+        "file": "homeric-hymn-10.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg010/tlg0013.tlg010.perseus-eng2.xml",
+        "lines": 5,
+        "words": 54,
+        "bytes": 298
+      }
+    },
+    {
+      "slug": "homeric-hymn-11",
+      "title": "Homeric Hymn 11 to Athena",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg011",
+      "ctsTitle": "Hymn 11 To Athena",
+      "greek": {
+        "file": "homeric-hymn-11.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg011/tlg0013.tlg011.perseus-grc2.xml",
+        "lines": 5,
+        "words": 35,
+        "bytes": 407
+      },
+      "english": {
+        "file": "homeric-hymn-11.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg011/tlg0013.tlg011.perseus-eng2.xml",
+        "lines": 4,
+        "words": 57,
+        "bytes": 284
+      }
+    },
+    {
+      "slug": "homeric-hymn-12",
+      "title": "Homeric Hymn 12 to Hera",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg012",
+      "ctsTitle": "Hymn 12 to Hera",
+      "greek": {
+        "file": "homeric-hymn-12.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg012/tlg0013.tlg012.perseus-grc2.xml",
+        "lines": 5,
+        "words": 28,
+        "bytes": 402
+      },
+      "english": {
+        "file": "homeric-hymn-12.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg012/tlg0013.tlg012.perseus-eng2.xml",
+        "lines": 4,
+        "words": 48,
+        "bytes": 281
+      }
+    },
+    {
+      "slug": "homeric-hymn-13",
+      "title": "Homeric Hymn 13 to Demeter",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg013",
+      "ctsTitle": "Hymn 13 to Demeter",
+      "greek": {
+        "file": "homeric-hymn-13.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg013/tlg0013.tlg013.perseus-grc2.xml",
+        "lines": 3,
+        "words": 21,
+        "bytes": 282
+      },
+      "english": {
+        "file": "homeric-hymn-13.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg013/tlg0013.tlg013.perseus-eng2.xml",
+        "lines": 2,
+        "words": 27,
+        "bytes": 156
+      }
+    },
+    {
+      "slug": "homeric-hymn-14",
+      "title": "Homeric Hymn 14 to the Mother of the Gods",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg014",
+      "ctsTitle": "Hymn 14 to the Mother of the Gods",
+      "greek": {
+        "file": "homeric-hymn-14.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg014/tlg0013.tlg014.perseus-grc2.xml",
+        "lines": 6,
+        "words": 46,
+        "bytes": 507
+      },
+      "english": {
+        "file": "homeric-hymn-14.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg014/tlg0013.tlg014.perseus-eng2.xml",
+        "lines": 5,
+        "words": 61,
+        "bytes": 329
+      }
+    },
+    {
+      "slug": "homeric-hymn-15",
+      "title": "Homeric Hymn 15 to Heracles",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg015",
+      "ctsTitle": "Hymn 15 To Heracles",
+      "greek": {
+        "file": "homeric-hymn-15.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg015/tlg0013.tlg015.perseus-grc2.xml",
+        "lines": 9,
+        "words": 61,
+        "bytes": 792
+      },
+      "english": {
+        "file": "homeric-hymn-15.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg015/tlg0013.tlg015.perseus-eng2.xml",
+        "lines": 7,
+        "words": 94,
+        "bytes": 504
+      }
+    },
+    {
+      "slug": "homeric-hymn-16",
+      "title": "Homeric Hymn 16 to Asclepius",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg016",
+      "ctsTitle": "Hymn 16 To Asclepius",
+      "greek": {
+        "file": "homeric-hymn-16.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg016/tlg0013.tlg016.perseus-grc2.xml",
+        "lines": 6,
+        "words": 33,
+        "bytes": 421
+      },
+      "english": {
+        "file": "homeric-hymn-16.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg016/tlg0013.tlg016.perseus-eng2.xml",
+        "lines": 4,
+        "words": 50,
+        "bytes": 249
+      }
+    },
+    {
+      "slug": "homeric-hymn-17",
+      "title": "Homeric Hymn 17 to the Dioscuri",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg017",
+      "ctsTitle": "Hymn 17 To the Dioscuri",
+      "greek": {
+        "file": "homeric-hymn-17.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg017/tlg0013.tlg017.perseus-grc2.xml",
+        "lines": 5,
+        "words": 27,
+        "bytes": 411
+      },
+      "english": {
+        "file": "homeric-hymn-17.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg017/tlg0013.tlg017.perseus-eng2.xml",
+        "lines": 4,
+        "words": 44,
+        "bytes": 278
+      }
+    },
+    {
+      "slug": "homeric-hymn-18",
+      "title": "Homeric Hymn 18 to Hermes",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg018",
+      "ctsTitle": "Hymn 18 to Hermes",
+      "greek": {
+        "file": "homeric-hymn-18.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg018/tlg0013.tlg018.perseus-grc2.xml",
+        "lines": 12,
+        "words": 76,
+        "bytes": 1035
+      },
+      "english": {
+        "file": "homeric-hymn-18.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg018/tlg0013.tlg018.perseus-eng2.xml",
+        "lines": 3,
+        "words": 123,
+        "bytes": 657
+      }
+    },
+    {
+      "slug": "homeric-hymn-19",
+      "title": "Homeric Hymn 19 to Pan",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg019",
+      "ctsTitle": "Hymn 19 to Pan",
+      "greek": {
+        "file": "homeric-hymn-19.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg019/tlg0013.tlg019.perseus-grc2.xml",
+        "lines": 49,
+        "words": 336,
+        "bytes": 4285
+      },
+      "english": {
+        "file": "homeric-hymn-19.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg019/tlg0013.tlg019.perseus-eng2.xml",
+        "lines": 11,
+        "words": 499,
+        "bytes": 2723
+      }
+    },
+    {
+      "slug": "homeric-hymn-20",
+      "title": "Homeric Hymn 20 to Hephaestus",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg020",
+      "ctsTitle": "Hymn 20 To Hephaestus",
+      "greek": {
+        "file": "homeric-hymn-20.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg020/tlg0013.tlg020.perseus-grc2.xml",
+        "lines": 8,
+        "words": 51,
+        "bytes": 678
+      },
+      "english": {
+        "file": "homeric-hymn-20.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg020/tlg0013.tlg020.perseus-eng2.xml",
+        "lines": 6,
+        "words": 68,
+        "bytes": 424
+      }
+    },
+    {
+      "slug": "homeric-hymn-21",
+      "title": "Homeric Hymn 21 to Apollo",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg021",
+      "ctsTitle": "Hymn 21 To Apollo",
+      "greek": {
+        "file": "homeric-hymn-21.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg021/tlg0013.tlg021.perseus-grc2.xml",
+        "lines": 5,
+        "words": 38,
+        "bytes": 438
+      },
+      "english": {
+        "file": "homeric-hymn-21.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg021/tlg0013.tlg021.perseus-eng2.xml",
+        "lines": 4,
+        "words": 56,
+        "bytes": 300
+      }
+    },
+    {
+      "slug": "homeric-hymn-22",
+      "title": "Homeric Hymn 22 to Poseidon",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg022",
+      "ctsTitle": "Hymn 22 To Poseidon",
+      "greek": {
+        "file": "homeric-hymn-22.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg022/tlg0013.tlg022.perseus-grc2.xml",
+        "lines": 7,
+        "words": 42,
+        "bytes": 569
+      },
+      "english": {
+        "file": "homeric-hymn-22.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg022/tlg0013.tlg022.perseus-eng2.xml",
+        "lines": 4,
+        "words": 74,
+        "bytes": 381
+      }
+    },
+    {
+      "slug": "homeric-hymn-23",
+      "title": "Homeric Hymn 23 to Zeus",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg023",
+      "ctsTitle": "Hymn 23 to Zeus",
+      "greek": {
+        "file": "homeric-hymn-23.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg023/tlg0013.tlg023.perseus-grc2.xml",
+        "lines": 4,
+        "words": 22,
+        "bytes": 331
+      },
+      "english": {
+        "file": "homeric-hymn-23.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg023/tlg0013.tlg023.perseus-eng2.xml",
+        "lines": 3,
+        "words": 41,
+        "bytes": 238
+      }
+    },
+    {
+      "slug": "homeric-hymn-24",
+      "title": "Homeric Hymn 24 to Hestia",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg024",
+      "ctsTitle": "Hymn 24 To Hestia",
+      "greek": {
+        "file": "homeric-hymn-24.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg024/tlg0013.tlg024.perseus-grc2.xml",
+        "lines": 5,
+        "words": 33,
+        "bytes": 427
+      },
+      "english": {
+        "file": "homeric-hymn-24.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg024/tlg0013.tlg024.perseus-eng2.xml",
+        "lines": 4,
+        "words": 46,
+        "bytes": 256
+      }
+    },
+    {
+      "slug": "homeric-hymn-25",
+      "title": "Homeric Hymn 25 to the Muses and Apollo",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg025",
+      "ctsTitle": "Hymn 25 To the Muses and Apollo",
+      "greek": {
+        "file": "homeric-hymn-25.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg025/tlg0013.tlg025.perseus-grc2.xml",
+        "lines": 7,
+        "words": 51,
+        "bytes": 601
+      },
+      "english": {
+        "file": "homeric-hymn-25.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg025/tlg0013.tlg025.perseus-eng2.xml",
+        "lines": 5,
+        "words": 67,
+        "bytes": 342
+      }
+    },
+    {
+      "slug": "homeric-hymn-26",
+      "title": "Homeric Hymn 26 to Dionysus",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg026",
+      "ctsTitle": "Hymn 26 To Dionysus",
+      "greek": {
+        "file": "homeric-hymn-26.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg026/tlg0013.tlg026.perseus-grc2.xml",
+        "lines": 13,
+        "words": 89,
+        "bytes": 1126
+      },
+      "english": {
+        "file": "homeric-hymn-26.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg026/tlg0013.tlg026.perseus-eng2.xml",
+        "lines": 3,
+        "words": 138,
+        "bytes": 785
+      }
+    },
+    {
+      "slug": "homeric-hymn-27",
+      "title": "Homeric Hymn 27 to Artemis",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg027",
+      "ctsTitle": "Hymn 27 to Artemis",
+      "greek": {
+        "file": "homeric-hymn-27.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg027/tlg0013.tlg027.perseus-grc2.xml",
+        "lines": 22,
+        "words": 132,
+        "bytes": 1800
+      },
+      "english": {
+        "file": "homeric-hymn-27.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg027/tlg0013.tlg027.perseus-eng2.xml",
+        "lines": 5,
+        "words": 205,
+        "bytes": 1145
+      }
+    },
+    {
+      "slug": "homeric-hymn-28",
+      "title": "Homeric Hymn 28 to Athena",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg028",
+      "ctsTitle": "Hymn 28 to Athena",
+      "greek": {
+        "file": "homeric-hymn-28.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg028/tlg0013.tlg028.perseus-grc2.xml",
+        "lines": 18,
+        "words": 111,
+        "bytes": 1541
+      },
+      "english": {
+        "file": "homeric-hymn-28.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg028/tlg0013.tlg028.perseus-eng2.xml",
+        "lines": 4,
+        "words": 154,
+        "bytes": 902
+      }
+    },
+    {
+      "slug": "homeric-hymn-29",
+      "title": "Homeric Hymn 29 to Hestia",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg029",
+      "ctsTitle": "Hymn 29 to Hestia",
+      "greek": {
+        "file": "homeric-hymn-29.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg029/tlg0013.tlg029.perseus-grc2.xml",
+        "lines": 14,
+        "words": 96,
+        "bytes": 1185
+      },
+      "english": {
+        "file": "homeric-hymn-29.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg029/tlg0013.tlg029.perseus-eng2.xml",
+        "lines": 5,
+        "words": 140,
+        "bytes": 771
+      }
+    },
+    {
+      "slug": "homeric-hymn-30",
+      "title": "Homeric Hymn 30 to Earth",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg030",
+      "ctsTitle": "Hymn 30 to Earth",
+      "greek": {
+        "file": "homeric-hymn-30.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg030/tlg0013.tlg030.perseus-grc2.xml",
+        "lines": 19,
+        "words": 133,
+        "bytes": 1672
+      },
+      "english": {
+        "file": "homeric-hymn-30.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg030/tlg0013.tlg030.perseus-eng2.xml",
+        "lines": 14,
+        "words": 202,
+        "bytes": 1078
+      }
+    },
+    {
+      "slug": "homeric-hymn-31",
+      "title": "Homeric Hymn 31 to Helios",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg031",
+      "ctsTitle": "Hymn 31 to Helios",
+      "greek": {
+        "file": "homeric-hymn-31.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg031/tlg0013.tlg031.perseus-grc2.xml",
+        "lines": 20,
+        "words": 131,
+        "bytes": 1725
+      },
+      "english": {
+        "file": "homeric-hymn-31.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg031/tlg0013.tlg031.perseus-eng2.xml",
+        "lines": 6,
+        "words": 187,
+        "bytes": 1095
+      }
+    },
+    {
+      "slug": "homeric-hymn-32",
+      "title": "Homeric Hymn 32 to Selene",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg032",
+      "ctsTitle": "Hymn 32 To Selene",
+      "greek": {
+        "file": "homeric-hymn-32.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg032/tlg0013.tlg032.perseus-grc2.xml",
+        "lines": 20,
+        "words": 123,
+        "bytes": 1715
+      },
+      "english": {
+        "file": "homeric-hymn-32.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg032/tlg0013.tlg032.perseus-eng2.xml",
+        "lines": 16,
+        "words": 179,
+        "bytes": 1050
+      }
+    },
+    {
+      "slug": "homeric-hymn-33",
+      "title": "Homeric Hymn 33 to the Dioscuri",
+      "author": "Homeric Hymns",
+      "urn": "tlg0013.tlg033",
+      "ctsTitle": "Hymn 33 To the Dioscuri",
+      "greek": {
+        "file": "homeric-hymn-33.grc.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg033/tlg0013.tlg033.perseus-grc2.xml",
+        "lines": 19,
+        "words": 116,
+        "bytes": 1608
+      },
+      "english": {
+        "file": "homeric-hymn-33.eng.txt",
+        "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0013/tlg033/tlg0013.tlg033.perseus-eng2.xml",
+        "lines": 4,
+        "words": 175,
+        "bytes": 973
+      }
+    }
+  ],
+  "extras": [
+    {
+      "slug": "sibylline-oracles",
+      "title": "Sibylline Oracles",
+      "author": "Jewish and Christian authors (as the Sibyls)",
+      "language": "eng",
+      "source": "https://archive.org/download/sibyllineoracles00unse/sibyllineoracles00unse_djvu.txt",
+      "note": "Terry, trans., 1899 (2nd ed.). OCR of the scanned book, public domain; cover plates, running heads and page numbers stripped.",
+      "lines": 8749,
+      "words": 69715,
+      "bytes": 396400
+    },
+    {
+      "slug": "apollonius-argonautica",
+      "title": "Argonautica",
+      "author": "Apollonius of Rhodes",
+      "language": "eng",
+      "source": "https://archive.org/download/argonautica00apoluoft/argonautica00apoluoft_djvu.txt",
+      "note": "Seaton, trans., 1912. OCR of a bilingual scan, public domain: facing Greek, front matter, running heads and page numbers removed.",
+      "lines": 16124,
+      "words": 119331,
+      "bytes": 662054
+    },
+    {
+      "slug": "orphic-hymnoi",
+      "title": "Orphic Hymns",
+      "author": "Orpheus (attributed)",
+      "language": "grc",
+      "source": "https://el.wikisource.org/wiki/Ορφικοί_ύμνοι",
+      "note": "Greek text of the 87 hymns from the index page and its subpages on Greek Wikisource; page order preserved.",
+      "lines": 1370,
+      "words": 7086,
+      "bytes": 101744
+    },
+    {
+      "slug": "sibylline-oracles",
+      "title": "Sibylline Oracles (Greek)",
+      "author": "Jewish and Christian authors (as the Sibyls)",
+      "language": "grc",
+      "source": "https://el.wikisource.org/wiki/Χρησμοί_Σιβυλλιακοί",
+      "note": "Greek text of the 14 books and the doubtful fragments, one subpage per book on Greek Wikisource; verse numbers remain inline as published.",
+      "lines": 1641,
+      "words": 33982,
+      "bytes": 397000
+    }
+  ]
+}

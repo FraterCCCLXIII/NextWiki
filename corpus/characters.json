@@ -1,0 +1,1486 @@
+[
+  {
+    "slug": "aeschylus-persians",
+    "title": "Persians",
+    "author": "Aeschylus",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Χορός",
+        "speeches": 100
+      },
+      {
+        "name": "Ἄτοσσα",
+        "speeches": 36
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 16
+      },
+      {
+        "name": "Εἴδωλον Δαρείου",
+        "speeches": 1
+      },
+      {
+        "name": "Δαρεῖος",
+        "speeches": 20
+      },
+      {
+        "name": "Ξέρξης",
+        "speeches": 38
+      }
+    ]
+  },
+  {
+    "slug": "aeschylus-seven-against-thebes",
+    "title": "Seven Against Thebes",
+    "author": "Aeschylus",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Ἐτεοκλής",
+        "speeches": 35
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 13
+      },
+      {
+        "name": "Χορός",
+        "speeches": 75
+      },
+      {
+        "name": "Ἡμιχόριον Α",
+        "speeches": 2
+      },
+      {
+        "name": "Ἡμιχόριον Β",
+        "speeches": 2
+      },
+      {
+        "name": "Ἀντιγόνη",
+        "speeches": 32
+      },
+      {
+        "name": "Ἰσμήνη",
+        "speeches": 25
+      },
+      {
+        "name": "Κῆρυξ",
+        "speeches": 7
+      }
+    ]
+  },
+  {
+    "slug": "aeschylus-suppliants",
+    "title": "Suppliants",
+    "author": "Aeschylus",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Χορός",
+        "speeches": 129
+      },
+      {
+        "name": "Δαναός",
+        "speeches": 20
+      },
+      {
+        "name": "Βασιλεύς",
+        "speeches": 56
+      },
+      {
+        "name": "βασιλεύς",
+        "speeches": 1
+      },
+      {
+        "name": "Κῆρυξ",
+        "speeches": 18
+      },
+      {
+        "name": "Χορός Δαναΐδων",
+        "speeches": 2
+      },
+      {
+        "name": "Χορὸς Θεραπαινῶν",
+        "speeches": 2
+      },
+      {
+        "name": "Δαναΐς",
+        "speeches": 4
+      },
+      {
+        "name": "Θεράπαινα",
+        "speeches": 4
+      }
+    ]
+  },
+  {
+    "slug": "aeschylus-agamemnon",
+    "title": "Agamemnon",
+    "author": "Aeschylus",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Φύλαξ",
+        "speeches": 1
+      },
+      {
+        "name": "Χορός",
+        "speeches": 126
+      },
+      {
+        "name": "Κλυταιμήστρα",
+        "speeches": 36
+      },
+      {
+        "name": "Κῆρυξ",
+        "speeches": 14
+      },
+      {
+        "name": "Ἀγαμέμνων",
+        "speeches": 11
+      },
+      {
+        "name": "Κασάνδρα",
+        "speeches": 37
+      },
+      {
+        "name": "Αἴγισθος",
+        "speeches": 10
+      }
+    ]
+  },
+  {
+    "slug": "aeschylus-libation-bearers",
+    "title": "Libation Bearers",
+    "author": "Aeschylus",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Ὀρέστης",
+        "speeches": 58
+      },
+      {
+        "name": "Χορός",
+        "speeches": 95
+      },
+      {
+        "name": "Ἠλέκτρα",
+        "speeches": 42
+      },
+      {
+        "name": "Οἰκέτης",
+        "speeches": 3
+      },
+      {
+        "name": "Κλυταιμνήστρα",
+        "speeches": 18
+      },
+      {
+        "name": "Τροφός",
+        "speeches": 7
+      },
+      {
+        "name": "Αἴγισθος",
+        "speeches": 3
+      },
+      {
+        "name": "Πυλάδης",
+        "speeches": 1
+      }
+    ]
+  },
+  {
+    "slug": "aeschylus-eumenides",
+    "title": "Eumenides",
+    "author": "Aeschylus",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Πυθιάς",
+        "speeches": 2
+      },
+      {
+        "name": "Ἀπόλλων",
+        "speeches": 25
+      },
+      {
+        "name": "Ὀρέστης",
+        "speeches": 18
+      },
+      {
+        "name": "Κλυταιμήστρας Εἴδωλον",
+        "speeches": 6
+      },
+      {
+        "name": "Χορός",
+        "speeches": 98
+      },
+      {
+        "name": "Ἀθηνᾶ",
+        "speeches": 35
+      },
+      {
+        "name": "Προπομποί",
+        "speeches": 4
+      }
+    ]
+  },
+  {
+    "slug": "aeschylus-prometheus-bound",
+    "title": "Prometheus Bound",
+    "author": "Aeschylus",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Κράτος",
+        "speeches": 17
+      },
+      {
+        "name": "Ἥφαιστος",
+        "speeches": 16
+      },
+      {
+        "name": "Προμηθεύς",
+        "speeches": 86
+      },
+      {
+        "name": "Χορός",
+        "speeches": 46
+      },
+      {
+        "name": "Ὠκεανός",
+        "speeches": 10
+      },
+      {
+        "name": "Ἰώ",
+        "speeches": 28
+      },
+      {
+        "name": "Ἑρμῆς",
+        "speeches": 16
+      }
+    ]
+  },
+  {
+    "slug": "sophocles-ajax",
+    "title": "Ajax",
+    "author": "Sophocles",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Ἀθήνα",
+        "speeches": 28
+      },
+      {
+        "name": "Ὀδυσσεύς",
+        "speeches": 36
+      },
+      {
+        "name": "Αἴας",
+        "speeches": 42
+      },
+      {
+        "name": "Χορός",
+        "speeches": 72
+      },
+      {
+        "name": "Τέκμησσα",
+        "speeches": 50
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 9
+      },
+      {
+        "name": "Ἡμιχόριον 1",
+        "speeches": 4
+      },
+      {
+        "name": "Ἡμιχόριον 2",
+        "speeches": 3
+      },
+      {
+        "name": "Τεῦκρος",
+        "speeches": 32
+      },
+      {
+        "name": "Μενέλαος",
+        "speeches": 16
+      },
+      {
+        "name": "Ἀγαμέμνων",
+        "speeches": 18
+      }
+    ]
+  },
+  {
+    "slug": "sophocles-antigone",
+    "title": "Antigone",
+    "author": "Sophocles",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Ἀντιγόνη",
+        "speeches": 45
+      },
+      {
+        "name": "Ἰσμήνη",
+        "speeches": 27
+      },
+      {
+        "name": "Χορός",
+        "speeches": 70
+      },
+      {
+        "name": "Κρέων",
+        "speeches": 94
+      },
+      {
+        "name": "Φύλαξ",
+        "speeches": 16
+      },
+      {
+        "name": "Αἵμων",
+        "speeches": 18
+      },
+      {
+        "name": "Τειρεσίας",
+        "speeches": 14
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 9
+      },
+      {
+        "name": "Εὐρυδίκη",
+        "speeches": 1
+      },
+      {
+        "name": "Ἐξάγγελος",
+        "speeches": 5
+      }
+    ]
+  },
+  {
+    "slug": "sophocles-trachiniae",
+    "title": "Women of Trachis",
+    "author": "Sophocles",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Δηιάνειρα",
+        "speeches": 56
+      },
+      {
+        "name": "Θεράπαινα",
+        "speeches": 1
+      },
+      {
+        "name": "Ὕλλος",
+        "speeches": 53
+      },
+      {
+        "name": "Χορός",
+        "speeches": 48
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 22
+      },
+      {
+        "name": "Λίχας",
+        "speeches": 31
+      },
+      {
+        "name": "Ἡμιχόριον 1",
+        "speeches": 1
+      },
+      {
+        "name": "Ἡμιχόριον 2",
+        "speeches": 1
+      },
+      {
+        "name": "Ἡμιχόριον",
+        "speeches": 1
+      },
+      {
+        "name": "Τροφός",
+        "speeches": 12
+      },
+      {
+        "name": "Πρέσβυς",
+        "speeches": 4
+      },
+      {
+        "name": "Ἡρακλῆς",
+        "speeches": 43
+      }
+    ]
+  },
+  {
+    "slug": "sophocles-oedipus-tyrannus",
+    "title": "Oedipus the King",
+    "author": "Sophocles",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Οἰδίπους",
+        "speeches": 195
+      },
+      {
+        "name": "Ἱερεύς",
+        "speeches": 4
+      },
+      {
+        "name": "Κρέων",
+        "speeches": 57
+      },
+      {
+        "name": "Χορός",
+        "speeches": 61
+      },
+      {
+        "name": "Τειρεσίας",
+        "speeches": 27
+      },
+      {
+        "name": "Ἰοκάστη",
+        "speeches": 45
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 40
+      },
+      {
+        "name": "Θεράπων",
+        "speeches": 25
+      },
+      {
+        "name": "Ἐξάγγελος",
+        "speeches": 4
+      }
+    ]
+  },
+  {
+    "slug": "sophocles-electra",
+    "title": "Electra",
+    "author": "Sophocles",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Παιδαγωγός",
+        "speeches": 19
+      },
+      {
+        "name": "Ὀρέστης",
+        "speeches": 77
+      },
+      {
+        "name": "Ἠλέκτρα",
+        "speeches": 171
+      },
+      {
+        "name": "Χορός",
+        "speeches": 60
+      },
+      {
+        "name": "Χρυσόθεμις",
+        "speeches": 53
+      },
+      {
+        "name": "Κλυταιμνήστρα",
+        "speeches": 24
+      },
+      {
+        "name": "Αἴγισθος",
+        "speeches": 17
+      }
+    ]
+  },
+  {
+    "slug": "sophocles-philoctetes",
+    "title": "Philoctetes",
+    "author": "Sophocles",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Ὀδυσσεύς",
+        "speeches": 56
+      },
+      {
+        "name": "Νεοπτόλεμος",
+        "speeches": 163
+      },
+      {
+        "name": "Χορός",
+        "speeches": 41
+      },
+      {
+        "name": "Φιλοκτήτης",
+        "speeches": 139
+      },
+      {
+        "name": "Ἔμπορος",
+        "speeches": 13
+      },
+      {
+        "name": "Ἡρακλῆς",
+        "speeches": 2
+      }
+    ]
+  },
+  {
+    "slug": "sophocles-oedipus-colonus",
+    "title": "Oedipus at Colonus",
+    "author": "Sophocles",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Οἰδίπους",
+        "speeches": 197
+      },
+      {
+        "name": "Ἀντιγόνη",
+        "speeches": 74
+      },
+      {
+        "name": "Ξένος",
+        "speeches": 13
+      },
+      {
+        "name": "Χορός",
+        "speeches": 120
+      },
+      {
+        "name": "Ἰσμήνη",
+        "speeches": 36
+      },
+      {
+        "name": "Θησεύς",
+        "speeches": 54
+      },
+      {
+        "name": "Κρέων",
+        "speeches": 34
+      },
+      {
+        "name": "Πολυνείκης",
+        "speeches": 13
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 5
+      }
+    ]
+  },
+  {
+    "slug": "euripides-cyclops",
+    "title": "Cyclops",
+    "author": "Euripides",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Σιληνός",
+        "speeches": 59
+      },
+      {
+        "name": "Χορός",
+        "speeches": 53
+      },
+      {
+        "name": "Ὀδυσσεύς",
+        "speeches": 78
+      },
+      {
+        "name": "Κύκλωψ",
+        "speeches": 61
+      },
+      {
+        "name": "Ημιχ. Χορός",
+        "speeches": 1
+      },
+      {
+        "name": "Χορὸς α",
+        "speeches": 1
+      },
+      {
+        "name": "Χορὸς β",
+        "speeches": 1
+      },
+      {
+        "name": "Χορὸς γ",
+        "speeches": 1
+      },
+      {
+        "name": "Χορὸς δ",
+        "speeches": 1
+      }
+    ]
+  },
+  {
+    "slug": "euripides-alcestis",
+    "title": "Alcestis",
+    "author": "Euripides",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Ἀπόλλων",
+        "speeches": 15
+      },
+      {
+        "name": "Θάνατος",
+        "speeches": 15
+      },
+      {
+        "name": "Χορός",
+        "speeches": 66
+      },
+      {
+        "name": "Θεράπαινα",
+        "speeches": 7
+      },
+      {
+        "name": "Ἄλκηστις",
+        "speeches": 17
+      },
+      {
+        "name": "Ἄδμητος",
+        "speeches": 101
+      },
+      {
+        "name": "Παῖς",
+        "speeches": 2
+      },
+      {
+        "name": "Ἡρακλῆς",
+        "speeches": 75
+      },
+      {
+        "name": "Φέρης",
+        "speeches": 13
+      },
+      {
+        "name": "Θεράπων",
+        "speeches": 12
+      }
+    ]
+  },
+  {
+    "slug": "euripides-medea",
+    "title": "Medea",
+    "author": "Euripides",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Τροφός",
+        "speeches": 14
+      },
+      {
+        "name": "Παιδαγωγός",
+        "speeches": 14
+      },
+      {
+        "name": "Μήδεια",
+        "speeches": 94
+      },
+      {
+        "name": "Χορός",
+        "speeches": 42
+      },
+      {
+        "name": "Κρέων",
+        "speeches": 12
+      },
+      {
+        "name": "Ἰάσων",
+        "speeches": 39
+      },
+      {
+        "name": "Αἰγεύς",
+        "speeches": 28
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 4
+      },
+      {
+        "name": "Παῖδες",
+        "speeches": 3
+      }
+    ]
+  },
+  {
+    "slug": "euripides-heracleidae",
+    "title": "Children of Heracles",
+    "author": "Euripides",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Ἰόλαος",
+        "speeches": 55
+      },
+      {
+        "name": "Κῆρυξ",
+        "speeches": 20
+      },
+      {
+        "name": "Χορός",
+        "speeches": 47
+      },
+      {
+        "name": "Δημοφῶν",
+        "speeches": 19
+      },
+      {
+        "name": "Μακαρία",
+        "speeches": 7
+      },
+      {
+        "name": "Θεράπων",
+        "speeches": 35
+      },
+      {
+        "name": "Ἀλκμήνη",
+        "speeches": 26
+      },
+      {
+        "name": "Ἐυρυσθεύς",
+        "speeches": 2
+      },
+      {
+        "name": "Ἡμιχόριον",
+        "speeches": 1
+      }
+    ]
+  },
+  {
+    "slug": "euripides-hippolytus",
+    "title": "Hippolytus",
+    "author": "Euripides",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Ἀφροδίτη",
+        "speeches": 1
+      },
+      {
+        "name": "Ἱππόλυτος",
+        "speeches": 56
+      },
+      {
+        "name": "Χορὸς Κυνηγῶν",
+        "speeches": 3
+      },
+      {
+        "name": "Θεράπων",
+        "speeches": 11
+      },
+      {
+        "name": "Χορός",
+        "speeches": 62
+      },
+      {
+        "name": "Τροφός",
+        "speeches": 54
+      },
+      {
+        "name": "Φαίδρα",
+        "speeches": 50
+      },
+      {
+        "name": "Θησεύς",
+        "speeches": 44
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 6
+      },
+      {
+        "name": "Ἄρτεμις",
+        "speeches": 12
+      }
+    ]
+  },
+  {
+    "slug": "euripides-andromache",
+    "title": "Andromache",
+    "author": "Euripides",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Ἀνδρομάχη",
+        "speeches": 42
+      },
+      {
+        "name": "Θεράπαινα",
+        "speeches": 8
+      },
+      {
+        "name": "θεράπαινα",
+        "speeches": 1
+      },
+      {
+        "name": "Χορός",
+        "speeches": 49
+      },
+      {
+        "name": "Ἑρμιόνη",
+        "speeches": 34
+      },
+      {
+        "name": "Μενέλαος",
+        "speeches": 17
+      },
+      {
+        "name": "Παῖς",
+        "speeches": 6
+      },
+      {
+        "name": "Πηλεύς",
+        "speeches": 29
+      },
+      {
+        "name": "Τροφός",
+        "speeches": 8
+      },
+      {
+        "name": "Ὀρέστης",
+        "speeches": 14
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 4
+      },
+      {
+        "name": "Θέτις",
+        "speeches": 1
+      }
+    ]
+  },
+  {
+    "slug": "euripides-hecuba",
+    "title": "Hecuba",
+    "author": "Euripides",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Πολυδώρου εἴδωλον",
+        "speeches": 1
+      },
+      {
+        "name": "Ἑκάβη",
+        "speeches": 100
+      },
+      {
+        "name": "Χορός",
+        "speeches": 37
+      },
+      {
+        "name": "Πολυξένη",
+        "speeches": 17
+      },
+      {
+        "name": "Ὀδυσσεύς",
+        "speeches": 13
+      },
+      {
+        "name": "Ταλθύβιος",
+        "speeches": 5
+      },
+      {
+        "name": "Θεράπαινα",
+        "speeches": 8
+      },
+      {
+        "name": "Ἀγαμέμνων",
+        "speeches": 36
+      },
+      {
+        "name": "Πολυμήστωρ",
+        "speeches": 45
+      }
+    ]
+  },
+  {
+    "slug": "euripides-suppliants",
+    "title": "Suppliants",
+    "author": "Euripides",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Αἴθρα",
+        "speeches": 10
+      },
+      {
+        "name": "Χορός",
+        "speeches": 60
+      },
+      {
+        "name": "Θησεύς",
+        "speeches": 61
+      },
+      {
+        "name": "Ἄδραστος",
+        "speeches": 61
+      },
+      {
+        "name": "Κῆρυξ",
+        "speeches": 11
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 13
+      },
+      {
+        "name": "Εὐάδνη",
+        "speeches": 13
+      },
+      {
+        "name": "Ἶφις",
+        "speeches": 14
+      },
+      {
+        "name": "Παῖδες",
+        "speeches": 10
+      },
+      {
+        "name": "Ἀθήνα",
+        "speeches": 1
+      }
+    ]
+  },
+  {
+    "slug": "euripides-heracles",
+    "title": "Heracles",
+    "author": "Euripides",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Ἀμφιτρύων",
+        "speeches": 78
+      },
+      {
+        "name": "Μεγάρα",
+        "speeches": 25
+      },
+      {
+        "name": "Χορός",
+        "speeches": 61
+      },
+      {
+        "name": "Λύκος",
+        "speeches": 12
+      },
+      {
+        "name": "Ἡρακλῆς",
+        "speeches": 75
+      },
+      {
+        "name": "Ἶρις",
+        "speeches": 3
+      },
+      {
+        "name": "Λύσσα",
+        "speeches": 3
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 6
+      },
+      {
+        "name": "Θησεύς",
+        "speeches": 36
+      }
+    ]
+  },
+  {
+    "slug": "euripides-ion",
+    "title": "Ion",
+    "author": "Euripides",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Ἑρμῆς",
+        "speeches": 1
+      },
+      {
+        "name": "Ἴων",
+        "speeches": 184
+      },
+      {
+        "name": "Χορός",
+        "speeches": 51
+      },
+      {
+        "name": "Κρέουσα",
+        "speeches": 185
+      },
+      {
+        "name": "Ξοῦθος",
+        "speeches": 46
+      },
+      {
+        "name": "Πρεσβύτης",
+        "speeches": 67
+      },
+      {
+        "name": "Θεράπων",
+        "speeches": 5
+      },
+      {
+        "name": "Προφῆτις",
+        "speeches": 18
+      },
+      {
+        "name": "Ἀθήνα",
+        "speeches": 4
+      }
+    ]
+  },
+  {
+    "slug": "euripides-trojan-women",
+    "title": "Trojan Women",
+    "author": "Euripides",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Ποσειδῶν",
+        "speeches": 11
+      },
+      {
+        "name": "Ἀθήνα",
+        "speeches": 10
+      },
+      {
+        "name": "Ἑκάβη",
+        "speeches": 79
+      },
+      {
+        "name": "Ἡμιχόριον Α",
+        "speeches": 3
+      },
+      {
+        "name": "Ἡμιχόριον Β",
+        "speeches": 3
+      },
+      {
+        "name": "Χορός",
+        "speeches": 47
+      },
+      {
+        "name": "Ταλθύβιος",
+        "speeches": 28
+      },
+      {
+        "name": "Κασάνδρα",
+        "speeches": 4
+      },
+      {
+        "name": "Ἀνδρομάχη",
+        "speeches": 31
+      },
+      {
+        "name": "Μενέλαος",
+        "speeches": 9
+      },
+      {
+        "name": "Ἑλένη",
+        "speeches": 4
+      }
+    ]
+  },
+  {
+    "slug": "euripides-electra",
+    "title": "Electra",
+    "author": "Euripides",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Αὐτουργός",
+        "speeches": 11
+      },
+      {
+        "name": "Ἠλέκτρα",
+        "speeches": 142
+      },
+      {
+        "name": "Ὀρέστης",
+        "speeches": 101
+      },
+      {
+        "name": "Χορός",
+        "speeches": 43
+      },
+      {
+        "name": "Πρέσβυς",
+        "speeches": 46
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 4
+      },
+      {
+        "name": "Κλυταιμήστρα",
+        "speeches": 16
+      },
+      {
+        "name": "Διόσκουροι",
+        "speeches": 9
+      }
+    ]
+  },
+  {
+    "slug": "euripides-iphigenia-tauris",
+    "title": "Iphigenia in Tauris",
+    "author": "Euripides",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Ἰφιγένεια",
+        "speeches": 168
+      },
+      {
+        "name": "Ὀρέστης",
+        "speeches": 115
+      },
+      {
+        "name": "Πυλάδης",
+        "speeches": 22
+      },
+      {
+        "name": "Χορός",
+        "speeches": 30
+      },
+      {
+        "name": "Βουκόλος",
+        "speeches": 8
+      },
+      {
+        "name": "Θόας",
+        "speeches": 51
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 11
+      },
+      {
+        "name": "Ἀθήνα",
+        "speeches": 2
+      }
+    ]
+  },
+  {
+    "slug": "euripides-helen",
+    "title": "Helen",
+    "author": "Euripides",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Ἑλένη",
+        "speeches": 176
+      },
+      {
+        "name": "Τεῦκρος",
+        "speeches": 32
+      },
+      {
+        "name": "Χορός",
+        "speeches": 35
+      },
+      {
+        "name": "Μενελέως",
+        "speeches": 130
+      },
+      {
+        "name": "Γραῦς",
+        "speeches": 18
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 15
+      },
+      {
+        "name": "Θεονόη",
+        "speeches": 2
+      },
+      {
+        "name": "Θεοκλύμενος",
+        "speeches": 70
+      },
+      {
+        "name": "Θεράπων",
+        "speeches": 12
+      },
+      {
+        "name": "Διόσκοροι",
+        "speeches": 1
+      }
+    ]
+  },
+  {
+    "slug": "euripides-phoenissae",
+    "title": "Phoenician Women",
+    "author": "Euripides",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Ἰοκάστη",
+        "speeches": 48
+      },
+      {
+        "name": "Παιδαγωγός",
+        "speeches": 17
+      },
+      {
+        "name": "Ἀντιγόνη",
+        "speeches": 69
+      },
+      {
+        "name": "Χορός",
+        "speeches": 35
+      },
+      {
+        "name": "Πολυνείκης",
+        "speeches": 51
+      },
+      {
+        "name": "Ἐτεοκλῆς",
+        "speeches": 50
+      },
+      {
+        "name": "Κρέων",
+        "speeches": 80
+      },
+      {
+        "name": "Τειρεσίας",
+        "speeches": 20
+      },
+      {
+        "name": "Μενοικεύς",
+        "speeches": 8
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 18
+      },
+      {
+        "name": "Οἰδίπους",
+        "speeches": 27
+      }
+    ]
+  },
+  {
+    "slug": "euripides-orestes",
+    "title": "Orestes",
+    "author": "Euripides",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Ἠλέκτρα",
+        "speeches": 88
+      },
+      {
+        "name": "Ἑλένη",
+        "speeches": 15
+      },
+      {
+        "name": "Χορός",
+        "speeches": 46
+      },
+      {
+        "name": "Ὀρέστης",
+        "speeches": 188
+      },
+      {
+        "name": "Μενέλαος",
+        "speeches": 77
+      },
+      {
+        "name": "Τυνδάρεως",
+        "speeches": 8
+      },
+      {
+        "name": "Πυλάδης",
+        "speeches": 71
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 3
+      },
+      {
+        "name": "Ἡμίχορος Α",
+        "speeches": 4
+      },
+      {
+        "name": "Ἡμίχορος Β",
+        "speeches": 2
+      },
+      {
+        "name": "Ἑρμιόνη",
+        "speeches": 8
+      },
+      {
+        "name": "Φρύξ",
+        "speeches": 18
+      },
+      {
+        "name": "Ἀπόλλων",
+        "speeches": 3
+      }
+    ]
+  },
+  {
+    "slug": "euripides-bacchae",
+    "title": "Bacchae",
+    "author": "Euripides",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Διόνυσος",
+        "speeches": 88
+      },
+      {
+        "name": "Χορός",
+        "speeches": 54
+      },
+      {
+        "name": "Τειρεσίας",
+        "speeches": 9
+      },
+      {
+        "name": "Κάδμος",
+        "speeches": 40
+      },
+      {
+        "name": "Πενθεύς",
+        "speeches": 76
+      },
+      {
+        "name": "Θεράπων",
+        "speeches": 1
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 3
+      },
+      {
+        "name": "Ἄγγελος Β",
+        "speeches": 6
+      },
+      {
+        "name": "Ἀγαύη",
+        "speeches": 48
+      }
+    ]
+  },
+  {
+    "slug": "euripides-iphigenia-aulis",
+    "title": "Iphigenia in Aulis",
+    "author": "Euripides",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Ἀγαμέμνων",
+        "speeches": 95
+      },
+      {
+        "name": "Πρεσβύτης",
+        "speeches": 40
+      },
+      {
+        "name": "Χορός",
+        "speeches": 35
+      },
+      {
+        "name": "Μενέλαος",
+        "speeches": 30
+      },
+      {
+        "name": "Αγγελος Α",
+        "speeches": 1
+      },
+      {
+        "name": "Χορὸς ἀνδρῶν Ἀργείων",
+        "speeches": 1
+      },
+      {
+        "name": "Κλυταιμήστρα",
+        "speeches": 120
+      },
+      {
+        "name": "Ἰφιγένεια",
+        "speeches": 50
+      },
+      {
+        "name": "Ἀχιλλεύς",
+        "speeches": 50
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 3
+      }
+    ]
+  },
+  {
+    "slug": "euripides-rhesus",
+    "title": "Rhesus",
+    "author": "Euripides",
+    "source": "perseus-grc2 (Greek)",
+    "cast": [
+      {
+        "name": "Χορός",
+        "speeches": 55
+      },
+      {
+        "name": "Ἕκτωρ",
+        "speeches": 55
+      },
+      {
+        "name": "Αἰνείας",
+        "speeches": 6
+      },
+      {
+        "name": "Δόλων",
+        "speeches": 16
+      },
+      {
+        "name": "Ἄγγελος Ποιμήν",
+        "speeches": 1
+      },
+      {
+        "name": "Ἄγγελος",
+        "speeches": 6
+      },
+      {
+        "name": "Ῥῆσος",
+        "speeches": 10
+      },
+      {
+        "name": "Ὀδυσσεύς",
+        "speeches": 18
+      },
+      {
+        "name": "Διομήδης",
+        "speeches": 12
+      },
+      {
+        "name": "Ἀθήνα",
+        "speeches": 8
+      },
+      {
+        "name": "Ἀλέξανδρος",
+        "speeches": 3
+      },
+      {
+        "name": "Ἡνίοχος",
+        "speeches": 12
+      },
+      {
+        "name": "Μοῦσα",
+        "speeches": 5
+      }
+    ]
+  }
+]

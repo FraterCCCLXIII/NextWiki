@@ -1,0 +1,1778 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Greek Tragedy and Epic — A Chronological List</title>
+    <meta
+      name="description"
+      content="Every Greek tragedy and epic known by title, from Homer to Nonnus, with what survives and what is only a name."
+    />
+    <style>
+      :root {
+        --paper: #f7f3ea;
+        --paper-deep: #efe8da;
+        --ink: #221d1a;
+        --ink-soft: #5f574e;
+        --rule: #d9cfbe;
+        --rule-soft: #e7dfd1;
+        --wine: #7c2f26;
+        --wine-soft: #a8554a;
+        --gold: #9a7b3f;
+        --max: 60rem;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+          "Times New Roman", serif;
+        font-size: 18px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      /* ---------- masthead ---------- */
+
+      header.masthead {
+        border-bottom: 1px solid var(--rule);
+        background: linear-gradient(180deg, var(--paper-deep), var(--paper));
+        padding: 3.5rem 0 2.25rem;
+      }
+
+      .eyebrow {
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 0.7rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--wine);
+        margin: 0 0 1rem;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5.2vw, 3.4rem);
+        line-height: 1.08;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        margin: 0 0 0.85rem;
+      }
+
+      h1 em {
+        font-style: italic;
+        color: var(--wine);
+      }
+
+      .standfirst {
+        font-size: 1.1rem;
+        color: var(--ink-soft);
+        max-width: 44rem;
+        margin: 0;
+      }
+
+      .meta {
+        margin-top: 1.6rem;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.4rem;
+      }
+
+      .meta span::before {
+        content: "";
+        display: inline-block;
+        width: 0.4rem;
+        height: 0.4rem;
+        margin-right: 0.5rem;
+        border-radius: 50%;
+        background: var(--gold);
+        vertical-align: 0.15em;
+      }
+
+      /* ---------- contents ---------- */
+
+      nav.contents {
+        border-bottom: 1px solid var(--rule);
+        background: var(--paper);
+        padding: 1.15rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(6px);
+        background: color-mix(in srgb, var(--paper) 92%, transparent);
+      }
+
+      nav.contents ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.35rem;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 0.8rem;
+      }
+
+      nav.contents a {
+        color: var(--ink-soft);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        padding-bottom: 2px;
+      }
+
+      nav.contents a:hover,
+      nav.contents a:focus-visible {
+        color: var(--wine);
+        border-bottom-color: var(--wine-soft);
+        outline: none;
+      }
+
+      /* ---------- sections ---------- */
+
+      main {
+        padding: 1rem 0 4rem;
+      }
+
+      section {
+        padding-top: 2.75rem;
+        scroll-margin-top: 4.5rem;
+      }
+
+      h2 {
+        font-size: 1.55rem;
+        font-weight: 600;
+        line-height: 1.2;
+        margin: 0 0 0.4rem;
+        letter-spacing: -0.01em;
+      }
+
+      h2 .num {
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        color: var(--wine);
+        display: block;
+        margin-bottom: 0.45rem;
+      }
+
+      h3 {
+        font-size: 1.02rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        margin: 2.1rem 0 0.55rem;
+        color: var(--ink);
+      }
+
+      h3 .date {
+        font-weight: 400;
+        font-style: italic;
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+      }
+
+      p {
+        margin: 0 0 1rem;
+      }
+
+      .lede {
+        color: var(--ink-soft);
+        max-width: 46rem;
+      }
+
+      .note {
+        font-size: 0.92rem;
+        color: var(--ink-soft);
+        border-left: 2px solid var(--rule);
+        padding-left: 0.9rem;
+        margin: 0.9rem 0 0.5rem;
+      }
+
+      /* ---------- tables ---------- */
+
+      .table-scroll {
+        overflow-x: auto;
+        margin: 0.85rem 0 0.35rem;
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        background: #fbf8f1;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.93rem;
+        min-width: 32rem;
+      }
+
+      thead th {
+        text-align: left;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        font-weight: 600;
+        padding: 0.7rem 0.85rem;
+        border-bottom: 1px solid var(--rule);
+        background: var(--paper-deep);
+        white-space: nowrap;
+      }
+
+      tbody td {
+        padding: 0.62rem 0.85rem;
+        border-bottom: 1px solid var(--rule-soft);
+        vertical-align: top;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      tbody tr:hover {
+        background: #f2ece0;
+      }
+
+      td:first-child {
+        font-feature-settings: "liga" 1;
+      }
+
+      .title-cell {
+        font-style: italic;
+      }
+
+      .num-cell {
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        color: var(--ink-soft);
+      }
+
+      .muted {
+        color: var(--ink-soft);
+      }
+
+      /* status marks */
+
+      .st {
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 0.95rem;
+        display: inline-block;
+        min-width: 1.1rem;
+        text-align: center;
+      }
+
+      .st.full {
+        color: #2f6b46;
+      }
+
+      .st.frag {
+        color: var(--gold);
+      }
+
+      .st.name {
+        color: #9b9189;
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.75rem;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+        background: var(--paper-deep);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        padding: 0.75rem 1rem;
+        margin: 1.25rem 0 0;
+      }
+
+      .legend b {
+        font-weight: 600;
+        color: var(--ink);
+        margin-right: 0.35rem;
+      }
+
+      /* ---------- closing ---------- */
+
+      .caveats {
+        margin-top: 2.75rem;
+        border-top: 1px solid var(--rule);
+        padding-top: 2.25rem;
+      }
+
+      ul.plain {
+        list-style: none;
+        margin: 0 0 1.25rem;
+        padding: 0;
+      }
+
+      ul.plain li {
+        position: relative;
+        padding-left: 1.35rem;
+        margin-bottom: 0.7rem;
+      }
+
+      ul.plain li::before {
+        content: "—";
+        position: absolute;
+        left: 0;
+        color: var(--wine-soft);
+      }
+
+      .sources {
+        background: var(--paper-deep);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        padding: 1.1rem 1.25rem;
+        font-size: 0.92rem;
+      }
+
+      .sources p:last-child {
+        margin-bottom: 0;
+      }
+
+      footer {
+        border-top: 1px solid var(--rule);
+        padding: 1.75rem 0 3rem;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+        justify-content: space-between;
+      }
+
+      a {
+        color: var(--wine);
+        text-decoration-color: var(--rule);
+        text-underline-offset: 2px;
+      }
+
+      a:hover {
+        text-decoration-color: var(--wine-soft);
+      }
+
+      @media (max-width: 640px) {
+        body {
+          font-size: 16.5px;
+        }
+
+        header.masthead {
+          padding-top: 2.5rem;
+        }
+
+        nav.contents {
+          position: static;
+        }
+
+        table {
+          font-size: 0.88rem;
+        }
+      }
+
+      @media print {
+        nav.contents {
+          display: none;
+        }
+
+        body {
+          background: #fff;
+        }
+
+        section {
+          page-break-inside: avoid;
+        }
+
+        .table-scroll {
+          overflow: visible;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap">
+        <p class="eyebrow">Classics · Reference</p>
+        <h1>Greek Tragedy <em>and</em> Epic</h1>
+        <p class="standfirst">
+          Every Greek tragedy and epic known by title, from the Homeric poems to
+          the last hexameters of late antiquity — and an honest account of how
+          little of it actually survives.
+        </p>
+        <p class="meta">
+          <span>32 complete tragedies</span>
+          <span>2 complete archaic epics</span>
+          <span>c. 750 BC – AD 500</span>
+        </p>
+      </div>
+    </header>
+
+    <nav class="contents" aria-label="Contents">
+      <div class="wrap">
+        <ol>
+          <li><a href="#epic-archaic">Archaic epic</a></li>
+          <li><a href="#epic-classical">Classical</a></li>
+          <li><a href="#epic-hellenistic">Hellenistic</a></li>
+          <li><a href="#epic-imperial">Imperial</a></li>
+          <li><a href="#epic-late">Late antique</a></li>
+          <li><a href="#epic-byzantine">Byzantine &amp; modern</a></li>
+          <li><a href="#tragedy-extant">Surviving tragedy</a></li>
+          <li><a href="#tragedy-lost">Lost tragedy</a></li>
+          <li><a href="#tragedy-after">After the fifth century</a></li>
+          <li><a href="#missing">What is missing</a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <main>
+      <div class="wrap">
+        <p class="lede" style="margin-top: 2rem">
+          Dates are approximate and frequently contested, so <em>c.</em> is used
+          freely. “All” needs a caveat: roughly 32 tragedies survive complete,
+          while more than 300 are known from fragments and titles; of the epics,
+          two survive whole from the archaic age and nearly everything else is
+          fragment, summary, or later imitation.
+        </p>
+
+        <div class="legend" aria-label="Key to status marks">
+          <span><b class="st full">●</b> Complete text survives</span>
+          <span><b class="st frag">◐</b> Substantial fragments</span>
+          <span><b class="st name">○</b> Title and scraps only</span>
+          <span><b>·</b> Satyr plays noted, not counted as tragedy</span>
+        </div>
+
+        <!-- ================= EPIC ================= -->
+
+        <section id="epic-archaic">
+          <h2><span class="num">Part I · Section 1</span>Archaic epic</h2>
+          <p class="note" style="margin-top: 0.6rem">
+            Greek epic means dactylic hexameter narrative. Excluded by that
+            definition, though often shelved with it: elegiac poetry
+            (Callimachus’ <em>Aetia</em>, Antimachus’ <em>Lyde</em>), iambic
+            drama (Lycophron’s <em>Alexandra</em>), and the hexameter
+            <em>Homeric Hymns</em> (33 cult hymns, 7th–5th c. BC), which are
+            hymns rather than epics.
+          </p>
+
+          <h3>Homer <span class="date">8th c. BC</span></h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Work</th>
+                  <th>Date</th>
+                  <th>Extent</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="title-cell">Iliad</td>
+                  <td>c. 750 BC</td>
+                  <td class="muted">24 books, 15,693 lines</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Odyssey</td>
+                  <td>c. 725 BC</td>
+                  <td class="muted">24 books, 12,109 lines</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Hesiod and the Hesiodic corpus <span class="date">c. 700 BC</span></h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Work</th>
+                  <th>Date</th>
+                  <th>Extent</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="title-cell">Theogony</td>
+                  <td>c. 700 BC</td>
+                  <td class="muted">1,022 lines</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Works and Days</td>
+                  <td>c. 700 BC</td>
+                  <td class="muted">828 lines (didactic epic)</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Catalogue of Women (Ehoiai)</td>
+                  <td>c. 700–650 BC</td>
+                  <td class="muted">5 books</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Shield of Heracles</td>
+                  <td>c. 600 BC</td>
+                  <td class="muted">480 lines (authorship doubted)</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Melampodia</td>
+                  <td>archaic</td>
+                  <td class="muted">—</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Aegimius</td>
+                  <td>archaic</td>
+                  <td class="muted">—</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Precepts of Chiron</td>
+                  <td>archaic</td>
+                  <td class="muted">—</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Marriage of Ceyx</td>
+                  <td>archaic</td>
+                  <td class="muted">—</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Astronomia</td>
+                  <td>archaic</td>
+                  <td class="muted">—</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>The Theban Cycle</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Work</th>
+                  <th>Traditional author</th>
+                  <th>Date</th>
+                  <th>Extent</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="title-cell">Oedipodea</td>
+                  <td>Cinaethon of Sparta</td>
+                  <td class="num-cell">8th–7th c. BC</td>
+                  <td class="muted">6,600 lines</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Thebaid</td>
+                  <td class="muted">“Homer” (anonymous)</td>
+                  <td class="num-cell">c. 700 BC</td>
+                  <td class="muted">7,000 lines</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Epigoni</td>
+                  <td class="muted">“Homer” / Antimachus?</td>
+                  <td class="num-cell">7th–6th c. BC</td>
+                  <td class="muted">7,000 lines</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Alcmeonis</td>
+                  <td class="muted">unknown</td>
+                  <td class="num-cell">6th c. BC</td>
+                  <td class="muted">—</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>The Trojan Cycle <span class="date">the Epic Cycle proper</span></h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Work</th>
+                  <th>Traditional author</th>
+                  <th>Date</th>
+                  <th>Extent</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="title-cell">Cypria</td>
+                  <td>Stasinus of Cyprus</td>
+                  <td class="num-cell">7th–6th c. BC</td>
+                  <td class="muted">11 books</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Iliad</td>
+                  <td>Homer</td>
+                  <td class="num-cell">c. 750 BC</td>
+                  <td class="muted">24 books</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Aethiopis</td>
+                  <td>Arctinus of Miletus</td>
+                  <td class="num-cell">7th c. BC</td>
+                  <td class="muted">5 books</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Little Iliad (Ilias Mikra)</td>
+                  <td>Lesches of Pyrrha</td>
+                  <td class="num-cell">7th c. BC</td>
+                  <td class="muted">4 books</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Sack of Ilion (Iliou Persis)</td>
+                  <td>Arctinus of Miletus</td>
+                  <td class="num-cell">7th c. BC</td>
+                  <td class="muted">2 books</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Returns (Nostoi)</td>
+                  <td>Agias of Troezen</td>
+                  <td class="num-cell">6th c. BC</td>
+                  <td class="muted">5 books</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Odyssey</td>
+                  <td>Homer</td>
+                  <td class="num-cell">c. 725 BC</td>
+                  <td class="muted">24 books</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Telegony</td>
+                  <td>Eugammon of Cyrene</td>
+                  <td class="num-cell">6th c. BC</td>
+                  <td class="muted">2 books</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Other archaic epics <span class="date">genealogical, Heraclean and comic</span></h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Work</th>
+                  <th>Traditional author</th>
+                  <th>Date</th>
+                  <th>Subject</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="title-cell">Titanomachy</td>
+                  <td>Eumelus of Corinth / Arctinus</td>
+                  <td class="num-cell">archaic</td>
+                  <td class="muted">war of the gods</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Heracleia</td>
+                  <td>Pisander of Camirus</td>
+                  <td class="num-cell">c. 600 BC</td>
+                  <td class="muted">deeds of Heracles</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Capture of Oichalia</td>
+                  <td>Creophylus of Samos</td>
+                  <td class="num-cell">archaic</td>
+                  <td class="muted">sack of Oichalia</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Minyas</td>
+                  <td class="muted">unknown</td>
+                  <td class="num-cell">6th c. BC</td>
+                  <td class="muted">Minyas of Orchomenos</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Naupactia</td>
+                  <td class="muted">unknown</td>
+                  <td class="num-cell">6th c. BC</td>
+                  <td class="muted">Jason and the Argonauts</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Phoronis</td>
+                  <td class="muted">unknown</td>
+                  <td class="num-cell">archaic</td>
+                  <td class="muted">Phoroneus, first man</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Danais</td>
+                  <td class="muted">unknown</td>
+                  <td class="num-cell">archaic</td>
+                  <td class="muted">the Danaids</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Meropis</td>
+                  <td class="muted">unknown</td>
+                  <td class="num-cell">6th c. BC</td>
+                  <td class="muted">Cos and its myths</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Korinthiaka</td>
+                  <td>Eumelus of Corinth</td>
+                  <td class="num-cell">6th c. BC?</td>
+                  <td class="muted">Corinthian prehistory</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Europia</td>
+                  <td>Eumelus of Corinth</td>
+                  <td class="num-cell">6th c. BC?</td>
+                  <td class="muted">Europa and Crete</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Genealogies</td>
+                  <td>Asius of Samos</td>
+                  <td class="num-cell">6th c. BC</td>
+                  <td class="muted">Samian heroic genealogy</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Margites</td>
+                  <td class="muted">“Homer”</td>
+                  <td class="num-cell">7th–6th c. BC</td>
+                  <td class="muted">comic anti-hero</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Cercopes</td>
+                  <td class="muted">“Homer”</td>
+                  <td class="num-cell">6th c. BC</td>
+                  <td class="muted">comic trickster epic</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="epic-classical">
+          <h2><span class="num">Part I · Section 2</span>Classical epic</h2>
+          <p class="lede">
+            The old heroic tradition runs out here; what follows is either
+            antiquarian mythography or history in verse.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Work</th>
+                  <th>Author</th>
+                  <th>Date</th>
+                  <th>Extent</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="title-cell">Heracleia</td>
+                  <td>Panyassis of Halicarnassus</td>
+                  <td class="num-cell">c. 470s BC</td>
+                  <td class="muted">14 books, c. 9,000 lines</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Persica</td>
+                  <td>Choerilus of Samos</td>
+                  <td class="num-cell">late 5th c. BC</td>
+                  <td class="muted">—</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Thebais</td>
+                  <td>Antimachus of Colophon</td>
+                  <td class="num-cell">c. 410 BC</td>
+                  <td class="muted">24 books</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="epic-hellenistic">
+          <h2><span class="num">Part I · Section 3</span>Hellenistic epic</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Work</th>
+                  <th>Author</th>
+                  <th>Date</th>
+                  <th>Extent</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="title-cell">Argonautica</td>
+                  <td>Apollonius of Rhodes</td>
+                  <td class="num-cell">c. 270 BC</td>
+                  <td class="muted">4 books, 5,835 lines</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Phaenomena</td>
+                  <td>Aratus of Soli</td>
+                  <td class="num-cell">c. 270 BC</td>
+                  <td class="muted">1,154 lines (didactic)</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Hecale</td>
+                  <td>Callimachus</td>
+                  <td class="num-cell">c. 270 BC</td>
+                  <td class="muted">epyllion</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Theriaca / Alexipharmaca</td>
+                  <td>Nicander of Colophon</td>
+                  <td class="num-cell">2nd c. BC</td>
+                  <td class="muted">958 / 630 lines (didactic)</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Europa</td>
+                  <td>Moschus</td>
+                  <td class="num-cell">2nd c. BC</td>
+                  <td class="muted">166 lines (epyllion)</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">
+                    Heracleia, Messeniaca, Thessalica, Achaeica
+                  </td>
+                  <td>Rhianus of Bene</td>
+                  <td class="num-cell">3rd c. BC</td>
+                  <td class="muted">—</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Hesiod, Mopsopia, Chiliades</td>
+                  <td>Euphorion of Chalcis</td>
+                  <td class="num-cell">3rd c. BC</td>
+                  <td class="muted">—</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="epic-imperial">
+          <h2><span class="num">Part I · Section 4</span>Imperial epic</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Work</th>
+                  <th>Author</th>
+                  <th>Date</th>
+                  <th>Extent</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="title-cell">Halieutica</td>
+                  <td>Oppian of Cilicia</td>
+                  <td class="num-cell">c. AD 180</td>
+                  <td class="muted">5 books (didactic)</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Cynegetica</td>
+                  <td>ps.-Oppian</td>
+                  <td class="num-cell">c. AD 215</td>
+                  <td class="muted">4 books (didactic)</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Description of the Known World</td>
+                  <td>Dionysius Periegetes</td>
+                  <td class="num-cell">c. AD 130</td>
+                  <td class="muted">1,186 lines (didactic)</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Posthomerica</td>
+                  <td>Quintus Smyrnaeus</td>
+                  <td class="num-cell">3rd c. AD</td>
+                  <td class="muted">14 books</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="epic-late">
+          <h2><span class="num">Part I · Section 5</span>Late antique epic</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Work</th>
+                  <th>Author</th>
+                  <th>Date</th>
+                  <th>Extent</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="title-cell">Capture of Ilion</td>
+                  <td>Tryphiodorus</td>
+                  <td class="num-cell">4th c. AD</td>
+                  <td class="muted">691 lines</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Dionysiaca</td>
+                  <td>Nonnus of Panopolis</td>
+                  <td class="num-cell">c. AD 450–470</td>
+                  <td class="muted">48 books, 21,286 lines</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Paraphrase of the Gospel of John</td>
+                  <td>Nonnus of Panopolis</td>
+                  <td class="num-cell">c. AD 460</td>
+                  <td class="muted">c. 3,600 lines</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Orphic Argonautica</td>
+                  <td class="muted">unknown</td>
+                  <td class="num-cell">4th–5th c. AD</td>
+                  <td class="muted">1,384 lines</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Rape of Helen</td>
+                  <td>Colluthus of Lycopolis</td>
+                  <td class="num-cell">c. AD 500</td>
+                  <td class="muted">392 lines</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Hero and Leander</td>
+                  <td>Musaeus Grammaticus</td>
+                  <td class="num-cell">5th–6th c. AD</td>
+                  <td class="muted">343 lines</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="epic-byzantine">
+          <h2><span class="num">Part I · Section 6</span>Byzantine and modern Greek epic</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Work</th>
+                  <th>Author</th>
+                  <th>Date</th>
+                  <th>Form</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="title-cell">Digenis Akritas</td>
+                  <td class="muted">anonymous</td>
+                  <td class="num-cell">12th c. (Escorial version)</td>
+                  <td class="muted">political verse</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">
+                    Antehomerica, Homerica, Posthomerica
+                  </td>
+                  <td>John Tzetzes</td>
+                  <td class="num-cell">12th c.</td>
+                  <td class="muted">hexameter paraphrase</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Erotokritos</td>
+                  <td>Vitsentzos Kornaros</td>
+                  <td class="num-cell">c. 1600–1610</td>
+                  <td class="muted">10,000 lines, rhymed verse romance</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">The Odyssey: A Modern Sequel</td>
+                  <td>Nikos Kazantzakis</td>
+                  <td class="num-cell">1938</td>
+                  <td class="muted">33,333 lines, 24 books</td>
+                  <td><span class="st full">●</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            <em>Erotokritos</em> is a romance rather than a heroic epic in the
+            ancient sense, but it is the Cretan Renaissance’s epic-scale
+            masterpiece and is usually mentioned alongside the tradition.
+          </p>
+        </section>
+
+        <!-- ================= TRAGEDY ================= -->
+
+        <section id="tragedy-extant">
+          <h2><span class="num">Part II · Section 7</span>The surviving tragedies</h2>
+          <p class="lede">
+            Thirty-two complete plays, all fifth-century, all by three authors —
+            plus one transmitted under a name that is probably not its author’s.
+          </p>
+
+          <h3>Aeschylus <span class="date">c. 525–456 BC · seven survive of c. 90</span></h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Play</th>
+                  <th>Date</th>
+                  <th>Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="title-cell">Persians</td>
+                  <td class="num-cell">472 BC</td>
+                  <td class="muted">earliest surviving tragedy; historical, not mythic</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Seven Against Thebes</td>
+                  <td class="num-cell">467 BC</td>
+                  <td class="muted">third play of a Theban trilogy</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Suppliants</td>
+                  <td class="num-cell">c. 463 BC</td>
+                  <td class="muted">first play of the Danaid trilogy</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Agamemnon</td>
+                  <td class="num-cell">458 BC</td>
+                  <td class="muted">Oresteia 1</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Libation Bearers</td>
+                  <td class="num-cell">458 BC</td>
+                  <td class="muted">Oresteia 2</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Eumenides</td>
+                  <td class="num-cell">458 BC</td>
+                  <td class="muted">Oresteia 3; the only complete trilogy</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Prometheus Bound</td>
+                  <td class="num-cell">c. 460–430 BC</td>
+                  <td class="muted">authorship disputed (possibly Euphorion)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Sophocles <span class="date">c. 496–406 BC · seven survive of 123</span></h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Play</th>
+                  <th>Date</th>
+                  <th>Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="title-cell">Ajax</td>
+                  <td class="num-cell">c. 445 BC</td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Antigone</td>
+                  <td class="num-cell">c. 442 BC</td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Women of Trachis</td>
+                  <td class="num-cell">c. 450–425 BC</td>
+                  <td class="muted">date unknown</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Oedipus the King</td>
+                  <td class="num-cell">c. 429 BC</td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Electra</td>
+                  <td class="num-cell">c. 420–414 BC</td>
+                  <td class="muted">date unknown</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Philoctetes</td>
+                  <td class="num-cell">409 BC</td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Oedipus at Colonus</td>
+                  <td class="num-cell">401 BC</td>
+                  <td class="muted">produced posthumously</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Euripides <span class="date">c. 485–406 BC · 18 tragedies plus the disputed Rhesus</span></h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Play</th>
+                  <th>Date</th>
+                  <th>Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="title-cell">Alcestis</td>
+                  <td class="num-cell">438 BC</td>
+                  <td class="muted">pro-satyr position in its tetralogy</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Medea</td>
+                  <td class="num-cell">431 BC</td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Children of Heracles</td>
+                  <td class="num-cell">c. 430 BC</td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Hippolytus</td>
+                  <td class="num-cell">428 BC</td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Andromache</td>
+                  <td class="num-cell">c. 425 BC</td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Hecuba</td>
+                  <td class="num-cell">c. 424 BC</td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Suppliants</td>
+                  <td class="num-cell">c. 423 BC</td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Electra</td>
+                  <td class="num-cell">c. 420 BC</td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Heracles</td>
+                  <td class="num-cell">c. 416 BC</td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Trojan Women</td>
+                  <td class="num-cell">415 BC</td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Iphigenia in Tauris</td>
+                  <td class="num-cell">c. 414 BC</td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Ion</td>
+                  <td class="num-cell">c. 413 BC</td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Helen</td>
+                  <td class="num-cell">412 BC</td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Phoenician Women</td>
+                  <td class="num-cell">c. 410 BC</td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Orestes</td>
+                  <td class="num-cell">408 BC</td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Bacchae</td>
+                  <td class="num-cell">405 BC</td>
+                  <td class="muted">produced posthumously</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Iphigenia in Aulis</td>
+                  <td class="num-cell">405 BC</td>
+                  <td class="muted">produced posthumously</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Rhesus</td>
+                  <td class="num-cell">5th–4th c. BC</td>
+                  <td class="muted">transmitted as Euripides, almost certainly not his</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            <em>Cyclops</em> is the only complete satyr play to survive; it is not
+            counted among the 32 tragedies.
+          </p>
+
+          <h3>Anonymous and papyrus tragedy</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Play</th>
+                  <th>Date</th>
+                  <th>Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="title-cell">Gyges</td>
+                  <td class="num-cell">5th c. BC?</td>
+                  <td class="muted">substantial papyrus fragment, author unknown</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tragedy-lost">
+          <h2><span class="num">Part II · Section 8</span>Lost and fragmentary tragedy</h2>
+          <p class="lede">
+            The big three are only the tip: over 300 tragedies are known from
+            fragments, quotations and titles, by dozens of dramatists. Status
+            marks below are given per entry where the evidence differs.
+          </p>
+
+          <h3>Aeschylus — selected lost titles <span class="date">c. 79 titles known</span></h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Group</th>
+                  <th>Titles</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Theban and Argive material</td>
+                  <td class="muted">
+                    Laius, Oedipus, Epigoni, Argives, Eleusinians, Children of
+                    Heracles, Daughters of Danaus, Egyptians, Alcmene, Amymone
+                    (satyr), Semele, Xantriae, Toxotides, Oreithyia
+                  </td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td>Achilles and Troy</td>
+                  <td class="muted">
+                    Myrmidons, Nereids, Phrygians (the Achilles trilogy), Memnon,
+                    Psychostasia (Weighing of Souls), Palamedes, Philoctetes,
+                    Carians, Chamber-Builders
+                  </td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td>Dionysiac and Lycurgean</td>
+                  <td class="muted">
+                    Edonians, Bassarids, Youths (the Lycurgeia), Bacchae,
+                    Atalante, Athamas, Argo, Cretan Women
+                  </td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td>Other</td>
+                  <td class="muted">
+                    Women of Aetna (476 BC), Glaucus of Potniae (472 BC), Phineus
+                    (472 BC), Niobe, Daughters of Helios, Glaucus the Sea-God,
+                    Proteus (satyr), Dictyulci (satyr), Theoroi (satyr), Cabeiroi
+                    (satyr)
+                  </td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Sophocles — selected lost titles <span class="date">c. 90 titles known</span></h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Titles</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="muted">
+                    Tereus, Triptolemos, Niobe, Eurypylus, Troilus, Laocoon,
+                    Polyxena, Syndeipnoi (The Banqueters), Oenomaus, Andromeda,
+                    Mysians, Nausicaa, Phaeacians, Epigoni, Aleadae, Creusa,
+                    Hermione, Ichneutae (satyr), Inachus (satyr), Amycus (satyr),
+                    Cedalion (satyr)
+                  </td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            <em>Tereus</em> is the largest tragic papyrus after Euripides’, and
+            <em>Ichneutae</em> survives in about 400 lines.
+          </p>
+
+          <h3>Euripides — lost plays with datable productions</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Play</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="title-cell">Peliades</td>
+                  <td class="num-cell">455 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Telephus</td>
+                  <td class="num-cell">438 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Alcmaeon in Psophis</td>
+                  <td class="num-cell">438 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Cretan Women</td>
+                  <td class="num-cell">438 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Cretans</td>
+                  <td class="num-cell">c. 435 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Philoctetes</td>
+                  <td class="num-cell">431 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Dictys</td>
+                  <td class="num-cell">431 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Theristai (satyr)</td>
+                  <td class="num-cell">431 BC</td>
+                  <td><span class="st name">○</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Stheneboea</td>
+                  <td class="num-cell">before 429 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Bellerophon</td>
+                  <td class="num-cell">c. 430 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Cresphontes</td>
+                  <td class="num-cell">c. 425 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Erechtheus</td>
+                  <td class="num-cell">422 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Phaethon</td>
+                  <td class="num-cell">c. 420 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Wise Melanippe</td>
+                  <td class="num-cell">c. 420 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Alexandros</td>
+                  <td class="num-cell">415 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Palamedes</td>
+                  <td class="num-cell">415 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Sisyphus (satyr)</td>
+                  <td class="num-cell">415 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Captive Melanippe</td>
+                  <td class="num-cell">c. 412 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Andromeda</td>
+                  <td class="num-cell">412 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Antiope</td>
+                  <td class="num-cell">c. 410 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Archelaus</td>
+                  <td class="num-cell">c. 410 BC</td>
+                  <td><span class="st frag">◐</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Hypsipyle</td>
+                  <td class="num-cell">c. 410–405 BC</td>
+                  <td><span class="st frag">◐ large papyrus</span></td>
+                </tr>
+                <tr>
+                  <td class="title-cell">
+                    Oedipus, Meleager, Oenomaus, Peirithous, Thyestes, Ino, Auge,
+                    Danae, Alcmene, Temenidae, Autolycus (satyr), Busiris (satyr),
+                    Eurystheus (satyr)
+                  </td>
+                  <td class="num-cell">undated</td>
+                  <td><span class="st frag">◐</span> / <span class="st name">○</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>The other tragedians of the fifth century</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tragedian</th>
+                  <th>Dates</th>
+                  <th>Known works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Phrynichus</td>
+                  <td class="num-cell">c. 511–476 BC</td>
+                  <td class="muted">
+                    Capture of Miletus (494 BC), Phoenician Women (476 BC,
+                    victorious), Alcestis, Actaeon, Antaeus, Danaids, Egyptians,
+                    Pleuroniae, Tantalus
+                  </td>
+                </tr>
+                <tr>
+                  <td>Choerilus</td>
+                  <td class="num-cell">late 6th c. BC</td>
+                  <td class="muted">c. 160 plays, 13 victories; titles largely lost</td>
+                </tr>
+                <tr>
+                  <td>Pratinas</td>
+                  <td class="num-cell">c. 500 BC</td>
+                  <td class="muted">
+                    credited with inventing the satyr play; 32 plays, 18 satyr
+                    plays
+                  </td>
+                </tr>
+                <tr>
+                  <td>Ion of Chios</td>
+                  <td class="num-cell">c. 480–420 BC</td>
+                  <td class="muted">
+                    Omphale, Antigone, Agamemnon, Alcmene, Phoenix, Teucer
+                  </td>
+                </tr>
+                <tr>
+                  <td>Achaeus of Eretria</td>
+                  <td class="num-cell">5th c. BC</td>
+                  <td class="muted">
+                    44 plays, 24 satyr plays; Athla, Aethon, Alcmeon, Azanes
+                  </td>
+                </tr>
+                <tr>
+                  <td>Neophron of Sicyon</td>
+                  <td class="num-cell">5th c. BC</td>
+                  <td class="muted">Medea (possibly older than Euripides’)</td>
+                </tr>
+                <tr>
+                  <td>Agathon</td>
+                  <td class="num-cell">c. 448–400 BC</td>
+                  <td class="muted">
+                    Aerope, Alcmeon, Antheus, Mysians, Thyestes, Troades
+                  </td>
+                </tr>
+                <tr>
+                  <td>Critias</td>
+                  <td class="num-cell">c. 460–403 BC</td>
+                  <td class="muted">Peirithous, Rhadamanthys, Tennes</td>
+                </tr>
+                <tr>
+                  <td>Meletus</td>
+                  <td class="num-cell">late 5th c. BC</td>
+                  <td class="muted">Oedipodeia (Socrates’ accuser)</td>
+                </tr>
+                <tr>
+                  <td>Euphorion and Euaion</td>
+                  <td class="num-cell">5th c. BC</td>
+                  <td class="muted">
+                    sons of Aeschylus, both victorious tragedians
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tragedy-after">
+          <h2><span class="num">Part II · Section 9</span>Tragedy after the fifth century</h2>
+
+          <h3>Fourth century BC and Hellenistic</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tragedian</th>
+                  <th>Date</th>
+                  <th>Known works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Dionysius I of Syracuse</td>
+                  <td class="num-cell">c. 432–367 BC</td>
+                  <td class="muted">Hector’s Ransom (won first prize, 367 BC)</td>
+                </tr>
+                <tr>
+                  <td>Theodectes of Phaselis</td>
+                  <td class="num-cell">c. 380–340 BC</td>
+                  <td class="muted">
+                    Lynceus, Oedipus, Philoctetes, Ajax, Alcmeon, Helen, Mausolus
+                  </td>
+                </tr>
+                <tr>
+                  <td>Astydamas</td>
+                  <td class="num-cell">4th c. BC</td>
+                  <td class="muted">
+                    240 plays, 15 victories; Hector, Hermes, Parthenopaeus,
+                    Alcmeon
+                  </td>
+                </tr>
+                <tr>
+                  <td>Carcinus</td>
+                  <td class="num-cell">4th c. BC</td>
+                  <td class="muted">
+                    Amphiaraus, Thyestes, Medea; a family of tragedians
+                  </td>
+                </tr>
+                <tr>
+                  <td>Chaeremon</td>
+                  <td class="num-cell">4th c. BC</td>
+                  <td class="muted">Centaur, Thyestes; “readerly” tragedy</td>
+                </tr>
+                <tr>
+                  <td>Moschion</td>
+                  <td class="num-cell">3rd c. BC</td>
+                  <td class="muted">Themistocles, Pheraeans, Telephus</td>
+                </tr>
+                <tr>
+                  <td>Ezekiel the Tragedian</td>
+                  <td class="num-cell">2nd c. BC</td>
+                  <td class="muted">
+                    Exagoge (◐, c. 270 lines, on Exodus — the fullest surviving
+                    Hellenistic tragedy)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Byzantine and after</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Work</th>
+                  <th>Author</th>
+                  <th>Date</th>
+                  <th>Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="title-cell">Christos Paschon (Christ Suffering)</td>
+                  <td>ps.-Gregory of Nazianzus</td>
+                  <td class="num-cell">4th c.? / 11th–12th c.</td>
+                  <td class="muted">cento tragedy from Euripides and the Gospels</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Erofili</td>
+                  <td>Georgios Chortatzis</td>
+                  <td class="num-cell">c. 1600</td>
+                  <td class="muted">
+                    3,205 verses, Cretan Greek; first published 1637
+                  </td>
+                </tr>
+                <tr>
+                  <td class="title-cell">King Rodolinos</td>
+                  <td>Ioannis Andreas Troilos</td>
+                  <td class="num-cell">c. 1600</td>
+                  <td class="muted">Cretan Renaissance tragedy</td>
+                </tr>
+                <tr>
+                  <td class="title-cell">Zeno</td>
+                  <td class="muted">anonymous</td>
+                  <td class="num-cell">c. 1600</td>
+                  <td class="muted">Cretan Renaissance tragedy</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            Greek-language tragedy continues into the modern period (Kazantzakis
+            among others wrote tragedies in the 20th century), but these are
+            revivals of the form rather than additions to the ancient corpus.
+          </p>
+        </section>
+
+        <section id="missing" class="caveats">
+          <h2><span class="num">Part II · Section 10</span>What is missing, and why</h2>
+          <ul class="plain">
+            <li>
+              <strong>The epics are known secondhand.</strong> Except for Homer,
+              Hesiod’s three main poems and the later Greco-Roman epics, the
+              archaic epics survive only as quotations and as Proclus’ prose
+              summaries in the <em>Chrestomathy</em>.
+            </li>
+            <li>
+              <strong>Tragedy was selected, not preserved.</strong> The 32 plays
+              are what Byzantine manuscripts happened to carry: a school
+              selection of Aeschylus, Sophocles and Euripides. The other
+              dramatists vanished almost entirely, though papyri from Egypt keep
+              adding lines.
+            </li>
+            <li>
+              <strong>Titles are not texts.</strong> Many entries above are names
+              recorded in lexica, festival records, citations or plot-summary
+              collections; a title does not imply recoverable poetry.
+            </li>
+          </ul>
+
+          <div class="sources">
+            <p><strong>Standard modern editions</strong></p>
+            <p>
+              <em>Tragicorum Graecorum Fragmenta</em> (TrGF), 5 vols. — the
+              fragmentary tragedians.
+            </p>
+            <p>
+              M. L. West, <em>Greek Epic Fragments</em> (Loeb 497) — the archaic
+              epics other than Homer and Hesiod.
+            </p>
+            <p>
+              <em>Supplementum Hellenisticum</em> and <em>Supplementum Supplementi
+              Hellenistici</em> — Hellenistic epic fragments.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between;">
+        <span>Greek Tragedy and Epic — a chronological list</span>
+        <span>Dates approximate; attributions contested where noted</span>
+      </div>
+    </footer>
+  </body>
+</html>

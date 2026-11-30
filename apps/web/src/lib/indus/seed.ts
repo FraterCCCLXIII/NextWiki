@@ -1,0 +1,168 @@
+/**
+ * Indus database — starter records.
+ *
+ * Hand-entered and deliberately small: enough to exercise every part of the
+ * schema (a seal with a famous name, a museum seal with CC0 images, a
+ * monumental inscription, an out-of-region contact find) before the bulk
+ * import from tools/indus-datasets. Anything in `todo` must be checked
+ * against the printed CISI volume before the record is cited on a page.
+ */
+
+import type { DeciphermentProject, IndusObject, IndusReference, IndusSite } from "./types";
+
+export const SITES: IndusSite[] = [
+  { slug: "mohenjo-daro", name: "Mohenjo-daro", country: "PK", lat: 27.329, lon: 68.139, cisiPrefix: "M",
+    excavations: [{ by: "R. D. Banerji", years: "1922" }, { by: "John Marshall", years: "1922–1927", ref: "marshall-1931" }, { by: "Ernest Mackay", years: "1927–1931", ref: "mackay-1938" }] },
+  { slug: "harappa", name: "Harappa", country: "PK", lat: 30.631, lon: 72.864, cisiPrefix: "H",
+    excavations: [{ by: "D. R. Sahni", years: "1920–1921" }, { by: "M. S. Vats", years: "1926–1934" }, { by: "HARP (Meadow, Kenoyer)", years: "1986–", ref: "harappa-com" }] },
+  { slug: "lothal", name: "Lothal", country: "IN", lat: 22.522, lon: 72.249, cisiPrefix: "L", excavations: [{ by: "S. R. Rao", years: "1955–1960" }] },
+  { slug: "kalibangan", name: "Kalibangan", country: "IN", lat: 29.473, lon: 74.13, cisiPrefix: "K", excavations: [{ by: "B. B. Lal, B. K. Thapar", years: "1960–1969" }] },
+  { slug: "chanhu-daro", name: "Chanhu-daro", country: "PK", lat: 26.174, lon: 68.322, cisiPrefix: "C", excavations: [{ by: "Ernest Mackay", years: "1935–1936" }] },
+  { slug: "dholavira", name: "Dholavira", country: "IN", lat: 23.887, lon: 70.213, excavations: [{ by: "R. S. Bisht (ASI)", years: "1989–2005" }] },
+  { slug: "rakhigarhi", name: "Rakhigarhi", country: "IN", lat: 29.287, lon: 76.115, excavations: [{ by: "Amarendra Nath (ASI)", years: "1997–2000" }, { by: "Vasant Shinde (Deccan College)", years: "2011–2016" }] },
+  { slug: "mehrgarh", name: "Mehrgarh", country: "PK", lat: 29.384, lon: 67.613, excavations: [{ by: "Jean-François Jarrige", years: "1974–1986, 1997–2000" }] },
+  { slug: "damb-sadaat", name: "Damb Sadaat", altNames: ["Mian Ghundai"], country: "PK", lat: 30.13, lon: 66.98, excavations: [{ by: "Walter Fairservis", years: "1950–1951" }] },
+  { slug: "nippur", name: "Nippur", country: "IQ", lat: 32.127, lon: 45.231, contact: true, excavations: [{ by: "University of Pennsylvania / Oriental Institute", years: "1889–1900, 1948–" }] },
+];
+
+export const OBJECTS: IndusObject[] = [
+  {
+    id: "indus-mohenjo-daro-0001",
+    name: "Pashupati seal",
+    type: "stamp-seal",
+    ids: {
+      report: { value: "Mackay 1938, no. 420", ref: "koshy-2026", status: "reported" },
+      excavation: { value: "DK 5175", ref: "koshy-2026", status: "reported" },
+      cisi: { value: "M-304", ref: "commons-pashupati", status: "unverified" },
+    },
+    site: "mohenjo-daro",
+    findContext: "DK area, Block 1, House II, Room 7; level −12.8 ft (DK datum)",
+    provenance: "A",
+    phase: "integration",
+    dateNote: "Mackay: Intermediate I period",
+    material: "steatite",
+    dimensionsMm: { h: 35.6, w: 35.3, d: 7.6 },
+    fieldMotif: "seated-figure",
+    fieldMotifNote:
+      "Horned figure seated on a low dais, flanked by elephant, tiger, rhinoceros and water buffalo; two antelopes or goats below. Called 'Paśupati' / 'proto-Śiva' by Marshall; the identification is contested.",
+    texts: [],
+    holder: { institution: "National Museum", city: "New Delhi" },
+    images: [
+      { url: "https://upload.wikimedia.org/wikipedia/commons/0/0f/Pashupati_seal_impression.jpg", view: "impression", licence: "PD",
+        credit: "Ernest Mackay (photograph from the excavation report)", sourceUrl: "https://commons.wikimedia.org/wiki/File:Pashupati_seal_impression.jpg" },
+      { url: "https://upload.wikimedia.org/wikipedia/commons/2/2f/Shiva_Pashupati.jpg", view: "obverse", licence: "PD",
+        credit: "Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Shiva_Pashupati.jpg" },
+    ],
+    refs: ["marshall-1931", "mackay-1938", "cisi-1"],
+    todo: [
+      "Confirm CISI number M-304 against CISI vol. 1. Currently a Commons file tag, corroborated by the candidate queue: of five CISI seals matching Mackay 420's 35.3 × 35.6 mm face, M-304 is the only one catalogued as a scene (the others are bulls and a zebu).",
+      "Add the inscription in Mahadevan and Parpola sign numbers, read from the printed CISI entry.",
+      "Find spot and DK number come from Koshy's AI-assisted transcription of Mackay's table; check against the printed page (Mackay 1938 vol. I p. 369 ff.).",
+      "Link sister seals of the seated-figure group (M-305 and others) once their CISI numbers are confirmed.",
+    ],
+  },
+  {
+    id: "indus-unprovenanced-0001",
+    name: "Stamp seal: unicorn and incense burner (?)",
+    type: "stamp-seal",
+    ids: { accession: { value: "49.40.1", ref: "met-api", status: "stated" } },
+    site: null,
+    provenance: "C",
+    phase: "integration",
+    dateNote: "Met: ca. 2600–1900 BCE, Mature Harappan",
+    material: "burnt steatite",
+    dimensionsMm: { h: 38, w: 38, d: 10 },
+    fieldMotif: "unicorn",
+    texts: [],
+    holder: { institution: "The Metropolitan Museum of Art", city: "New York" },
+    images: [
+      { url: "https://images.metmuseum.org/CRDImages/an/original/DP23101.jpg", view: "obverse", licence: "CC0", credit: "The Met, Dodge Fund, 1949", sourceUrl: "https://www.metmuseum.org/art/collection/search/324062" },
+      { url: "https://images.metmuseum.org/CRDImages/an/original/143690.jpg", view: "impression", licence: "CC0", credit: "The Met, Dodge Fund, 1949", sourceUrl: "https://www.metmuseum.org/art/collection/search/324062" },
+    ],
+    refs: ["met-api"],
+    todo: ["Met gives findspot only as 'Indus Valley'. Check CISI vol. 3.1 (collections outside India and Pakistan) for its number."],
+  },
+  {
+    id: "indus-dholavira-0001",
+    name: "Dholavira signboard",
+    type: "signboard",
+    ids: {},
+    site: "dholavira",
+    findContext: "Side room of the northern gateway of the citadel",
+    provenance: "A",
+    phase: "integration",
+    material: "gypsum inlay signs, originally set in a wooden board",
+    fieldMotif: "script-only",
+    fieldMotifNote: "Ten signs, each about 37 cm high: the longest-lettered Indus inscription known.",
+    texts: [],
+    images: [],
+    refs: [],
+    todo: ["Add the ten-sign sequence and Bisht's excavation report reference.", "Find an openly licensed photograph."],
+  },
+  {
+    id: "indus-nippur-0001",
+    name: "Carnelian bead from Nippur",
+    type: "bead",
+    ids: { accession: { value: "59.41.42", ref: "met-api", status: "stated" } },
+    site: "nippur",
+    provenance: "B",
+    phase: "integration",
+    dateNote: "Met: ca. 2900–2350 BCE, Early Dynastic (Mesopotamian dating of the find context)",
+    material: "carnelian",
+    texts: [],
+    holder: { institution: "The Metropolitan Museum of Art", city: "New York" },
+    images: [{ url: "https://images.metmuseum.org/CRDImages/an/original/DP-15116-005.jpg", view: "obverse", licence: "CC0", credit: "The Met, Rogers Fund, 1959", sourceUrl: "https://www.metmuseum.org/art/collection/search/324872" }],
+    refs: ["met-api"],
+  },
+];
+
+export const PROJECTS: DeciphermentProject[] = [
+  { slug: "knorozov-1965", name: "Soviet proto-Indian project", people: ["Yuri Knorozov", "et al."], years: "1965–1980s", hypothesis: "dravidian",
+    corpus: "own sign list", standing: "monograph", summary: "Computer-assisted positional analysis read as an agglutinative Dravidian language.", refs: [] },
+  { slug: "parpola-dravidian", name: "Parpola: Dravidian reading", people: ["Asko Parpola"], years: "1969–", hypothesis: "dravidian",
+    corpus: "CISI; Parpola 1994 sign list", standing: "monograph", summary: "Rebus readings of individual signs (e.g. 'fish' = mīn = 'star') against Proto-Dravidian; editor of CISI.", refs: ["parpola-1994", "cisi-1"] },
+  { slug: "mahadevan-dravidian", name: "Mahadevan: concordance and Dravidian reading", people: ["Iravatham Mahadevan"], years: "1977–2018", hypothesis: "dravidian",
+    corpus: "IM77 (2,906 objects, 417 signs)", standing: "monograph", summary: "Built the concordance most statistical work still runs on; proposed Dravidian readings of recurrent sign clusters.", refs: ["mahadevan-1977"] },
+  { slug: "rao-1982", name: "S. R. Rao: Indo-Aryan reading", people: ["S. R. Rao"], years: "1982", hypothesis: "indo-aryan",
+    corpus: "own sign list", standing: "monograph", summary: "Read the script as an early Indo-Aryan alphabetic system; not accepted.", refs: [] },
+  { slug: "farmer-sproat-witzel-2004", name: "Non-linguistic thesis", people: ["Steve Farmer", "Richard Sproat", "Michael Witzel"], years: "2004", hypothesis: "non-linguistic",
+    corpus: "Mahadevan / Parpola", standing: "peer-reviewed", summary: "Argues the inscriptions are too short and repetitive to encode language; the signs are emblematic, not writing.", refs: ["fsw-2004"] },
+  { slug: "rao-2009", name: "Conditional-entropy study", people: ["Rajesh P. N. Rao", "Nisha Yadav", "Mayank Vahia", "et al."], years: "2009", hypothesis: "statistical-only",
+    corpus: "Mahadevan 1977", standing: "peer-reviewed", summary: "Sign-sequence entropy falls in the range of linguistic systems; criticised by Sproat as non-diagnostic.", refs: ["rao-2009"] },
+  { slug: "wells-fuls-icit", name: "Interactive Corpus of Indus Texts", people: ["Bryan K. Wells", "Andreas Fuls"], years: "2006–", hypothesis: "logo-syllabic-unspecified",
+    corpus: "ICIT (5,500+ texts; Wells sign list)", standing: "monograph", summary: "The largest searchable corpus; access by request to the administrator.", refs: ["icit", "fuls-2022"] },
+  { slug: "mukhopadhyay", name: "Mukhopadhyay: meaning-conveyance and Dravidian etymons", people: ["Bahata Ansumali Mukhopadhyay"], years: "2019–", hypothesis: "dravidian",
+    corpus: "ICIT", standing: "peer-reviewed", summary: "Argues seal texts are largely logographic records of administration and trade, with Dravidian loan evidence.", refs: [] },
+  { slug: "palaniappan-2017", name: "Deep learning the Indus script", people: ["Satish Palaniappan", "Ronojoy Adhikari"], years: "2017", hypothesis: "statistical-only",
+    corpus: "seal photographs", standing: "preprint", summary: "Image-to-grapheme pipeline that segments seal photos into sign sequences.", refs: ["palaniappan-2017"] },
+  { slug: "tiwari-2026", name: "Statistical structure in Indus sign sequences", people: ["Tanishk Tiwari"], years: "2026", hypothesis: "statistical-only",
+    corpus: "6,579 inscriptions", standing: "peer-reviewed", summary: "Visual clustering of sign forms plus sequence statistics; finds structure not explained by random generation.", refs: ["tiwari-2026"] },
+  { slug: "nair-2026", name: "Synthetic-baseline scorecard", people: ["Ashish Nair"], years: "2026", hypothesis: "statistical-only",
+    corpus: "2,511 inscriptions (595 exact duplicates removed)", standing: "preprint", summary: "Tests the non-linguistic thesis against synthetic baselines; code and data public.", refs: ["nair-2026"] },
+  { slug: "tn-prize-2025", name: "Tamil Nadu decipherment prize", people: ["Government of Tamil Nadu", "K. Rajan", "R. Sivanantham"], years: "2025–", hypothesis: "dravidian",
+    corpus: "14,000+ Tamil Nadu graffiti sherds compared with Indus signs", standing: "monograph", summary: "US$1 million prize announced 5 January 2025; accompanying report claims graffiti parallels. Not awarded.", refs: ["tn-prize-2025"] },
+];
+
+export const REFERENCES: IndusReference[] = [
+  { key: "marshall-1931", citation: "Marshall, J. (ed.) 1931. Mohenjo-daro and the Indus Civilization. 3 vols. London: Probsthain.", access: "open" },
+  { key: "mackay-1938", citation: "Mackay, E. J. H. 1938. Further Excavations at Mohenjo-daro. 2 vols. Delhi: Government of India.", access: "open" },
+  { key: "cisi-1", citation: "Joshi, J. P. & Parpola, A. 1987. Corpus of Indus Seals and Inscriptions 1: Collections in India. Helsinki.", access: "print" },
+  { key: "cisi-2", citation: "Shah, S. G. M. & Parpola, A. 1991. Corpus of Indus Seals and Inscriptions 2: Collections in Pakistan. Helsinki.", access: "print" },
+  { key: "cisi-3-1", citation: "Parpola, A., Pande, B. M. & Koskikallio, P. (eds) 2010. CISI 3.1: New material, untraced objects, and collections outside India and Pakistan. Helsinki.", access: "print" },
+  { key: "cisi-3-3", citation: "Parpola, A. & Koskikallio, P. (eds) 2022. CISI 3.3: Indo-Iranian Borderlands. Helsinki. ISBN 978-951-41-1153-2.", access: "print" },
+  { key: "mahadevan-1977", citation: "Mahadevan, I. 1977. The Indus Script: Texts, Concordance and Tables. New Delhi: ASI. Online via the Indus Research Centre, RMRL.", url: "https://rmrl.in/", access: "open" },
+  { key: "parpola-1994", citation: "Parpola, A. 1994. Deciphering the Indus Script. Cambridge University Press.", access: "library" },
+  { key: "fuls-2022", citation: "Fuls, A. 2022. Corpus of Indus Inscriptions. (5,500+ texts by find-spot, indexed by ICIT, CISI and excavation number.)", access: "print" },
+  { key: "icit", citation: "Wells, B. K. & Fuls, A. Interactive Corpus of Indus Texts.", url: "https://www.user.tu-berlin.de/fuls/Homepage/indus/menueindus.htm", access: "restricted" },
+  { key: "fsw-2004", citation: "Farmer, S., Sproat, R. & Witzel, M. 2004. The collapse of the Indus-script thesis. Electronic Journal of Vedic Studies 11(2).", access: "open" },
+  { key: "rao-2009", citation: "Rao, R. P. N. et al. 2009. Entropic evidence for linguistic structure in the Indus script. Science 324: 1165.", access: "library" },
+  { key: "palaniappan-2017", citation: "Palaniappan, S. & Adhikari, R. 2017. Deep learning the Indus script. arXiv:1702.00523.", url: "https://arxiv.org/abs/1702.00523", access: "open" },
+  { key: "tiwari-2026", citation: "Tiwari, T. 2026. Statistical structure in Indus sign sequences. Proceedings of NLP4DH 2026.", url: "https://aclanthology.org/2026.nlp4dh-1.28/", access: "open" },
+  { key: "nair-2026", citation: "Nair, A. 2026. How non-linguistic is the Indus sign system? A synthetic-baseline scorecard. arXiv:2604.17828.", url: "https://arxiv.org/abs/2604.17828", access: "open" },
+  { key: "tn-prize-2025", citation: "Government of Tamil Nadu, 5 January 2025 announcement; Rajan, K. & Sivanantham, R. 2025, Tamil Nadu Department of Archaeology.", access: "print" },
+  { key: "met-api", citation: "The Metropolitan Museum of Art Collection API (CC0 for public-domain objects).", url: "https://metmuseum.github.io/", access: "open" },
+  { key: "harappa-com", citation: "Harappa.com — HARP image and article archive (Kenoyer, Meadow).", url: "https://www.harappa.com/", access: "restricted" },
+  { key: "koshy-2026", citation: "Koshy, N. S. 2026. Indus script: machine-readable seal catalogues from Mackay (1938) and Marshall (1931). Zenodo. doi:10.5281/zenodo.22852769. Data CC BY 4.0.", url: "https://github.com/epachayan/indus-script", access: "open" },
+  { key: "carlson-cisi", citation: "Carlson, M. Indus Valley Script corpus: a digitization of CISI with Parpola sign numbers (work in progress). MIT.", url: "https://github.com/mayig/indus-valley-script-corpus", access: "open" },
+  { key: "commons-pashupati", citation: "Wikimedia Commons, Category:Pashupati seal.", url: "https://commons.wikimedia.org/wiki/Category:Pashupati_seal", access: "open" },
+];

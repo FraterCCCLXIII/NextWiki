@@ -1,4 +1,7 @@
 import { RadioTab } from "./RadioTab";
+import { ClassicsTab } from "./ClassicsTab";
+import { BibleTab } from "./BibleTab";
+import { IndusTab } from "./IndusTab";
 import { UserMenu } from "../auth/UserMenu";
 import { Suspense } from "react";
 import { unstable_noStore as noStore } from "next/cache";
@@ -34,6 +37,12 @@ export async function Header({
         <KosmoNavToggle />
         {/* top tab: Space Radio */}
         <RadioTab />
+        {/* top tab: corpus timeline */}
+        <ClassicsTab />
+        {/* top tab: biblical canon timeline */}
+        <BibleTab />
+        {/* top tab: Indus seals and inscriptions catalogue */}
+        <IndusTab />
       </div>
 
       {/* Center: Search Bar */}
