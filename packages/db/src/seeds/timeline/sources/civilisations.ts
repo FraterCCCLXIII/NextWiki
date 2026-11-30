@@ -37,7 +37,7 @@ const source: TimelineSource = {
     const dedupe = new Set<string>();
 
     const push = (r: Omit<TimelineRecord, "dataset" | "datasetLabel">, ref: string) => {
-      if (!Number.isFinite(r.start)) return void skipped.push({ ref, reason: "no usable start year" });
+      if (r.start == null || !Number.isFinite(r.start)) return void skipped.push({ ref, reason: "no usable start year" });
       if (r.end != null && r.end < r.start) [r.start, r.end] = [r.end, r.start];
       if (r.end === r.start) delete r.end;
       const dupKey = `${cleanText(r.name).toLowerCase()}|${r.start}|${r.end ?? ""}`;

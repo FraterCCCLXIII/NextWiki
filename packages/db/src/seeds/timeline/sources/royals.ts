@@ -1,8 +1,15 @@
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { fromHistorical } from "../dates.js";
 import type { TimelineBundle, TimelineRecord, TimelineRelation, TimelineSource } from "../types.js";
+import { gandharaMerge } from "./_gandhara-royals.js";
 
-/** Royal houses and monarchs with succession and family links (tools/timeline-royals). Houses and monarchs share one dataset so links resolve. */
+/**
+ * Royal houses and monarchs with succession and family links (tools/timeline-royals). Houses and
+ * monarchs share one dataset so links resolve, and the Gandhāra/Bactria corridor records are merged
+ * into it: they are written here rather than as a `gandhara-royals` dataset of their own, so a king
+ * appears once and relationships between the corridor and the wider dynastic record can be drawn.
+ */
+const normName = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
 const FILE = fileURLToPath(new URL("../../../../../../tools/timeline-royals/index.mjs", import.meta.url));
 
 interface House { id: string; name: string; alternateNames?: string[]; realm?: string; civilization?: string; region?: string; start: number; end?: number; approx?: boolean; capital?: string; lat?: number; lon?: number; parentHouse?: string; summary?: string; wikidata?: string; confidence?: string; sources?: string[] }
@@ -18,6 +25,8 @@ const source: TimelineSource = {
     const mod = (await import(pathToFileURL(FILE).href)) as { GROUP: string; HOUSES: House[]; MONARCHS: Monarch[]; LINKS: { from: string; to: string; type: string }[] };
     const regionOfHouse = new Map(mod.HOUSES.map((h) => [h.id, h.region]));
     const houseName = new Map(mod.HOUSES.map((h) => [h.id, h.name]));
+    const idByName = new Map<string, string>();
+    for (const x of [...mod.HOUSES, ...mod.MONARCHS]) if (!idByName.has(normName(x.name))) idByName.set(normName(x.name), x.id);
     const records: TimelineRecord[] = [];
     const ids = new Set<string>();
 
@@ -60,7 +69,17 @@ const source: TimelineSource = {
       seen.add(k);
       relations.push({ from: `royals:${l.from}`, to: `royals:${l.to}`, type: l.type, cat: CAT[l.type] ?? "other" });
     }
-    return { records, relations };
+
+    const gandhara = gandharaMerge({ dataset: "royals", datasetLabel: mod.GROUP, royalIdFor: (name) => idByName.get(normName(name)) });
+    records.push(...gandhara.records);
+    const edges = new Set(relations.map((r) => `${r.from}|${r.to}|${r.type}`));
+    for (const rel of gandhara.relations ?? []) {
+      const k = `${rel.from}|${rel.to}|${rel.type}`;
+      if (edges.has(k)) continue;
+      edges.add(k);
+      relations.push(rel);
+    }
+    return { records, relations, skipped: gandhara.skipped };
   },
 };
 

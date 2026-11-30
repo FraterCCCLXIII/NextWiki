@@ -46,9 +46,11 @@ for (const f of files) {
       for (const r of bundle.records) {
         const k = norm(r.name);
         const tol = r.approx ? 250 : 100;
-        const near = (arr?: number[]) => arr?.some((y) => Math.abs(y - r.start) <= tol);
+        const start = r.undated ? undefined : r.start;
+        // an undated record can still be held elsewhere, but without a date it cannot be a date match
+        const near = (arr?: number[]) => start != null && arr?.some((y) => Math.abs(y - start) <= tol);
         if (k.length >= 4 && (near(existing.get(k)) || near(kept.get(k)))) { dropped++; continue; }
-        kept.set(k, [...(kept.get(k) ?? []), r.start]);
+        if (start != null) kept.set(k, [...(kept.get(k) ?? []), start]);
         keep.push(r);
       }
       bundle.records = keep;
@@ -79,8 +81,29 @@ if (!check) {
     update kosmo_entities e set page_id = p.id
     from (select distinct on (lower(title)) id, lower(title) as t from wiki_pages order by lower(title), id) p
     where e.page_id is null and e.slug like 'tl-%' and lower(e.name) = p.t
+      and coalesce(e.data->>'noPageLink', 'false') <> 'true'
     returning e.id`);
   const n = Array.isArray(linked) ? linked.length : ((linked as { rowCount?: number }).rowCount ?? 0);
   console.log(`\nLinked ${n} timeline entities to wiki pages by title.`);
+
+  // A held corridor site may be a one-line CSV row without coordinates or with a placeholder year;
+  // the atlas supplies both. Then the corpus pantheon's tradition membership goes onto held deities.
+  const { mergeHeldAtlas } = await import("./sources/_gandhara-sites.js");
+  const filled = await mergeHeldAtlas(db);
+  console.log(`Filled ${filled} already-held corridor sites from the Gandhāra atlas.`);
+  const { mergeHeldDeities } = await import("./sources/_gandhara-pantheon.js");
+  const deityLinks = await mergeHeldDeities(db);
+  console.log(`Linked ${deityLinks} already-held deities to their Gandhāra tradition.`);
+
+  // The corpus's own source keys, so a date claim credits a registered, licensed row and not a bare key.
+  const { registerCorridorSources } = await import("./sources/_gandhara-sources.js");
+  const corridor = await registerCorridorSources(db);
+  console.log(`Registered ${corridor.sources} corridor source keys; linked ${corridor.claims} date claims to them.`);
+
+  // Last, always, and even after `--only`: purging one dataset cascades away every cross-dataset
+  // claim that touched it, and re-importing overwrites patched fields. The curation files are the
+  // record; this rebuilds their projection. See curation/types.ts.
+  const { applyCuration, printReport } = await import("./curation/apply.js");
+  printReport(await applyCuration(db), false);
 }
 process.exit(failed ? 1 : 0);

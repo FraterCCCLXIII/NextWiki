@@ -1,6 +1,7 @@
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { fromHistorical } from "../dates.js";
 import type { TimelineBundle, TimelineRecord, TimelineRelation, TimelineSource } from "../types.js";
+import { gandharaPlaces } from "./_gandhara-sites.js";
 
 /**
  * Temples and religious sites of all religions (tools/timeline-sites). Taxonomy: Getty AAT type, Wikidata/Pleiades/UNESCO
@@ -58,7 +59,9 @@ const source: TimelineSource = {
     }
     const relations: TimelineRelation[] = [];
     for (const r of mod.ROWS) for (const rel of r.related ?? []) if (ids.has(rel) && rel !== r.id) relations.push({ from: `sites:${r.id}`, to: `sites:${rel}`, type: "related_to", cat: "other" });
-    return { records, relations };
+    // Gandhāra corridor places, written into this dataset rather than one of their own
+    const gandhara = gandharaPlaces();
+    return { records: [...records, ...gandhara.records], relations, skipped: gandhara.skipped };
   },
 };
 

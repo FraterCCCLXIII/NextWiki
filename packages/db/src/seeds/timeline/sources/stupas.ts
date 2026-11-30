@@ -1,6 +1,7 @@
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { fromHistorical, slugifyKey } from "../dates.js";
 import type { TimelineBundle, TimelineRecord, TimelineSource } from "../types.js";
+import { gandharaStupas } from "./_gandhara-sites.js";
 
 /** Buddhist and Jain stupas with dates, coordinates and Commons images (tools/timeline-stupas.mjs). */
 const FILE = fileURLToPath(new URL("../../../../../../tools/timeline-stupas.mjs", import.meta.url));
@@ -57,7 +58,9 @@ const source: TimelineSource = {
       if (typeof r.lat === "number" && typeof r.lon === "number") { rec.lat = r.lat; rec.lon = r.lon; }
       records.push(rec);
     }
-    return { records };
+    // Stupas from the Gandhāra corpus that the 249-row atlas did not carry
+    const gandhara = gandharaStupas();
+    return { records: [...records, ...gandhara.records], skipped: gandhara.skipped };
   },
 };
 

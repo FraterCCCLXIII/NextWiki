@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { cleanText, fromHistorical, NOW_YEAR, slugifyKey } from "../dates.js";
 import type { TimelineBundle, TimelineRecord, TimelineRelation, TimelineSource } from "../types.js";
+import { gandharaPantheon } from "./_gandhara-pantheon.js";
+import { LANE_TRADITION, pantheonTraditions } from "./_pantheon-traditions.js";
 
 /**
  * Interpretatio-Universalis deity graph. Nodes with a numeric attestedFrom become events in their
@@ -149,7 +151,23 @@ const source: TimelineSource = {
       });
     }
 
-    return { records, relations, skipped };
+    // A node for every lane's tradition, the tree joining them, and each deity's membership of its
+    // lane's tradition. Without these a deity is reachable only through other deities.
+    const traditions = pantheonTraditions();
+    const membership: TimelineRelation[] = [];
+    for (const r of records) {
+      const t = LANE_TRADITION.get(r.lane);
+      if (t) membership.push({ from: `${DATASET}:${r.key}`, to: `${DATASET}:${t}`, type: "member_of_tradition", cat: "theological" });
+      else skipped.push({ ref: `${DATASET}:${r.key}`, reason: `lane "${r.lane}" has no tradition node` });
+    }
+
+    // The Hindu Kush / Gandhāra corpus: 13 traditions and the 40 deities the graph does not hold yet
+    const gandhara = gandharaPantheon();
+    return {
+      records: [...records, ...gandhara.records, ...traditions.records],
+      relations: [...relations, ...(gandhara.relations ?? []), ...membership, ...traditions.relations],
+      skipped: [...skipped, ...(gandhara.skipped ?? [])],
+    };
   },
 };
 

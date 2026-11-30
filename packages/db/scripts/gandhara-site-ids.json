@@ -1,0 +1,1041 @@
+{
+  "Taxila": {
+    "refs": [
+      "bhir-mound"
+    ],
+    "page": "Taxila",
+    "qid": "Q156093",
+    "url": "https://www.wikidata.org/wiki/Q156093",
+    "pleiades": "60083",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/60083",
+    "coord": [
+      33.745833333333,
+      72.7875
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Sirkap": {
+    "refs": [
+      "sirkap"
+    ],
+    "page": "Sirkap",
+    "qid": "Q1340954",
+    "url": "https://www.wikidata.org/wiki/Q1340954",
+    "pleiades": "801825162",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/801825162",
+    "coord": [
+      33.75611111,
+      72.82916667
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Sirsukh": {
+    "refs": [
+      "sirsukh"
+    ],
+    "page": "Sirsukh",
+    "qid": "Q938289",
+    "url": "https://www.wikidata.org/wiki/Q938289",
+    "pleiades": "74261593",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/74261593",
+    "coord": [
+      33.77305556,
+      72.84944444
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Dharmarajika": {
+    "refs": [
+      "dharmarajika"
+    ],
+    "page": "Dharmarajika Stupa",
+    "qid": "Q5269314",
+    "url": "https://www.wikidata.org/wiki/Q5269314",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      33.74472222222222,
+      72.84194444444445
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Jaulian": {
+    "refs": [
+      "jaulian"
+    ],
+    "page": "Jaulian",
+    "qid": "Q593411",
+    "url": "https://www.wikidata.org/wiki/Q593411",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      33.76552,
+      72.87498
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Mohra Muradu": {
+    "refs": [
+      "mohra-muradu"
+    ],
+    "page": "Mohra Muradu",
+    "qid": "Q938223",
+    "url": "https://www.wikidata.org/wiki/Q938223",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      33.77919444,
+      72.88761111
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Bhamala": {
+    "refs": [
+      "bhamala"
+    ],
+    "page": null,
+    "qid": null,
+    "url": null,
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": null,
+    "coordFrom": null
+  },
+  "Jandial": {
+    "refs": [
+      "jandial"
+    ],
+    "page": "Jandial",
+    "qid": "Q28163477",
+    "url": "https://www.wikidata.org/wiki/Q28163477",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      33.764444,
+      72.828889
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Kalawan": {
+    "refs": [
+      "kalawan"
+    ],
+    "page": "Kalawan",
+    "qid": "Q48728025",
+    "url": "https://www.wikidata.org/wiki/Q48728025",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      33.727835,
+      72.853069
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Mankiala": {
+    "refs": [
+      "mankiala"
+    ],
+    "page": "Mankiala",
+    "qid": "Q6750529",
+    "url": "https://www.wikidata.org/wiki/Q6750529",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      33.45388888888889,
+      73.24666666666667
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Pushkalavati": {
+    "refs": [
+      "pushkalavati"
+    ],
+    "page": "Pushkalavati",
+    "qid": "Q625407",
+    "url": "https://www.wikidata.org/wiki/Q625407",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      34.168,
+      71.736
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Peshawar": {
+    "refs": [
+      "purushapura"
+    ],
+    "page": "Peshawar",
+    "qid": "Q1113311",
+    "url": "https://www.wikidata.org/wiki/Q1113311",
+    "pleiades": "569531631",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/569531631",
+    "coord": [
+      34.01444444444444,
+      71.5675
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Takht-i-Bahi": {
+    "refs": [
+      "takht-i-bahi"
+    ],
+    "page": "Takht-i-Bahi",
+    "qid": "Q117623",
+    "url": "https://www.wikidata.org/wiki/Q117623",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      34.320833333333,
+      71.945833333333
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Seri Bahlol": {
+    "refs": [
+      "sahri-bahlol"
+    ],
+    "page": "Seri Bahlol",
+    "qid": "Q1511531",
+    "url": "https://www.wikidata.org/wiki/Q1511531",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      34.255475,
+      71.950688888889
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Jamal Garhi": {
+    "refs": [
+      "jamal-garhi"
+    ],
+    "page": "Jamal Garhi",
+    "qid": "Q6127550",
+    "url": "https://www.wikidata.org/wiki/Q6127550",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      34.31666667,
+      72.06666667
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Aziz Dheri": {
+    "refs": [
+      "aziz-dheri"
+    ],
+    "page": "Aziz Dheri",
+    "qid": "Q88078046",
+    "url": "https://www.wikidata.org/wiki/Q88078046",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      34.2454644,
+      72.3934053
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Ranigat": {
+    "refs": [
+      "ranigat"
+    ],
+    "page": "Ranigat",
+    "qid": "Q7293050",
+    "url": "https://www.wikidata.org/wiki/Q7293050",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      34.2306,
+      72.4488
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Nimogram": {
+    "refs": [
+      "nimogram"
+    ],
+    "page": null,
+    "qid": null,
+    "url": null,
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": null,
+    "coordFrom": null
+  },
+  "Butkara I": {
+    "refs": [
+      "butkara"
+    ],
+    "page": null,
+    "qid": "Q5002535",
+    "url": "https://www.wikidata.org/wiki/Q5002535",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      34.7571,
+      72.3622
+    ],
+    "coordFrom": "wikidata",
+    "viaSearch": "Butkara Stupa (0 km)"
+  },
+  "Barikot": {
+    "refs": [
+      "barikot"
+    ],
+    "page": "Barikot",
+    "qid": "Q3634988",
+    "url": "https://www.wikidata.org/wiki/Q3634988",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      34.67388888888889,
+      72.22166666666666
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Ghalegay": {
+    "refs": [
+      "shingardar"
+    ],
+    "page": "Ghalegay",
+    "qid": "Q13139680",
+    "url": "https://www.wikidata.org/wiki/Q13139680",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      34.6979761,
+      72.2474453
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Amluk-dara": {
+    "refs": [
+      "amluk-dara"
+    ],
+    "page": null,
+    "qid": "Q25379339",
+    "url": "https://www.wikidata.org/wiki/Q25379339",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      34.683333,
+      72.266667
+    ],
+    "coordFrom": "wikidata",
+    "viaSearch": "Amlukdara Stupa (6 km)"
+  },
+  "Gumbat Stupa": {
+    "refs": [
+      "gumbat"
+    ],
+    "page": "Gumbat Stupa",
+    "qid": "Q111169451",
+    "url": "https://www.wikidata.org/wiki/Q111169451",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      34.68952778,
+      72.18497222
+    ],
+    "coordFrom": "wikipedia"
+  },
+  "Hund, Swabi": {
+    "refs": [
+      "hund"
+    ],
+    "page": null,
+    "qid": null,
+    "url": null,
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": null,
+    "coordFrom": null
+  },
+  "Shahbazgarhi": {
+    "refs": [
+      "shahbazgarhi"
+    ],
+    "page": "Shahbaz Garhi",
+    "qid": "Q7461477",
+    "url": "https://www.wikidata.org/wiki/Q7461477",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      34.23555556,
+      72.16
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Mansehra": {
+    "refs": [
+      "mansehra"
+    ],
+    "page": "Mansehra",
+    "qid": "Q2662991",
+    "url": "https://www.wikidata.org/wiki/Q2662991",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      34.333333333333,
+      73.2
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Hadda, Afghanistan": {
+    "refs": [
+      "hadda"
+    ],
+    "page": "Hadda, Afghanistan",
+    "qid": "Q515069",
+    "url": "https://www.wikidata.org/wiki/Q515069",
+    "pleiades": "704746176",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/704746176",
+    "coord": [
+      34.36611111111111,
+      70.46916666666667
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Mes Aynak": {
+    "refs": [
+      "mes-aynak"
+    ],
+    "page": "Mes Aynak",
+    "qid": "Q721468",
+    "url": "https://www.wikidata.org/wiki/Q721468",
+    "pleiades": "578900328",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/578900328",
+    "coord": [
+      34.4,
+      69.366666666667
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Kabul": {
+    "refs": [
+      "kabul"
+    ],
+    "page": "Kabul",
+    "qid": "Q5838",
+    "url": "https://www.wikidata.org/wiki/Q5838",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      34.532777777778,
+      69.165833333333
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Begram": {
+    "refs": [
+      "begram"
+    ],
+    "page": "Bagram",
+    "qid": "Q814388",
+    "url": "https://www.wikidata.org/wiki/Q814388",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      34.93333333333333,
+      69.23333333333333
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Balkh": {
+    "refs": [
+      "bactra"
+    ],
+    "page": "Balkh",
+    "qid": "Q182159",
+    "url": "https://www.wikidata.org/wiki/Q182159",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      36.758055555556,
+      66.898888888889
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Ai-Khanoum": {
+    "refs": [
+      "ai-khanoum"
+    ],
+    "page": "Ai-Khanoum",
+    "qid": "Q857845",
+    "url": "https://www.wikidata.org/wiki/Q857845",
+    "pleiades": "971693",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/971693",
+    "coord": [
+      37.16638888888889,
+      69.41083333333333
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Surkh Kotal": {
+    "refs": [
+      "surkh-kotal"
+    ],
+    "page": "Surkh Kotal",
+    "qid": "Q1799523",
+    "url": "https://www.wikidata.org/wiki/Q1799523",
+    "pleiades": "971878",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/971878",
+    "coord": [
+      36.05,
+      68.566667
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Rabatak inscription": {
+    "refs": [
+      "rabatak"
+    ],
+    "page": "Rabatak inscription",
+    "qid": "Q2382049",
+    "url": "https://www.wikidata.org/wiki/Q2382049",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      36.1494,
+      68.4036
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Takht-i Sangin": {
+    "refs": [
+      "takht-i-sangin"
+    ],
+    "page": "Takht-i Sangin",
+    "qid": "Q6554804",
+    "url": "https://www.wikidata.org/wiki/Q6554804",
+    "pleiades": "971882",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/971882",
+    "coord": [
+      37.0989,
+      68.285
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Termez": {
+    "refs": [
+      "termez-bactria"
+    ],
+    "page": "Termez",
+    "qid": "Q491879",
+    "url": "https://www.wikidata.org/wiki/Q491879",
+    "pleiades": "971886",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/971886",
+    "coord": [
+      37.224166666667,
+      67.278333333333
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Dalverzin Tepe": {
+    "refs": [
+      "dalverzin-tepe"
+    ],
+    "page": "Dalverzin Tepe",
+    "qid": "Q1100519",
+    "url": "https://www.wikidata.org/wiki/Q1100519",
+    "pleiades": "971739",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/971739",
+    "coord": [
+      38.10111111,
+      67.86055556
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Kampir Tepe": {
+    "refs": [
+      "kampir-tepe"
+    ],
+    "page": "Kampir Tepe",
+    "qid": "Q2398757",
+    "url": "https://www.wikidata.org/wiki/Q2398757",
+    "pleiades": "809369795",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/809369795",
+    "coord": [
+      37.410498,
+      67.028121
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Dilberjin Tepe": {
+    "refs": [
+      "dilberjin"
+    ],
+    "page": "Dilberjin Tepe",
+    "qid": "Q1225443",
+    "url": "https://www.wikidata.org/wiki/Q1225443",
+    "pleiades": "961901",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/961901",
+    "coord": [
+      37.0225,
+      66.52638889
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Tillya Tepe": {
+    "refs": [
+      "tillya-tepe"
+    ],
+    "page": "Tillya Tepe",
+    "qid": "Q1144126",
+    "url": "https://www.wikidata.org/wiki/Q1144126",
+    "pleiades": "961969",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/961969",
+    "coord": [
+      36.7,
+      65.787
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Buddhas of Bamiyan": {
+    "refs": [
+      "bamiyan"
+    ],
+    "page": "Buddhas of Bamiyan",
+    "qid": "Q484458",
+    "url": "https://www.wikidata.org/wiki/Q484458",
+    "pleiades": "122728089",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/122728089",
+    "coord": [
+      34.832041666667,
+      67.826802777778
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Gonur Depe": {
+    "refs": [
+      "gonur-tepe"
+    ],
+    "page": "Gonur Depe",
+    "qid": "Q3110595",
+    "url": "https://www.wikidata.org/wiki/Q3110595",
+    "pleiades": "391537222",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/391537222",
+    "coord": [
+      38.21333333333333,
+      62.0375
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Sapalli Tepe": {
+    "refs": [
+      "sapalli-tepe"
+    ],
+    "page": null,
+    "qid": "Q20536480",
+    "url": "https://www.wikidata.org/wiki/Q20536480",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      37.639867,
+      66.770088
+    ],
+    "coordFrom": "wikidata",
+    "viaSearch": "Sapalli Tepe (15 km)"
+  },
+  "Jarkutan": {
+    "refs": [
+      "jarkutan"
+    ],
+    "page": null,
+    "qid": null,
+    "url": null,
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": null,
+    "coordFrom": null
+  },
+  "Dashly Tepe": {
+    "refs": [
+      "dashly-tepe"
+    ],
+    "page": null,
+    "qid": null,
+    "url": null,
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": null,
+    "coordFrom": null
+  },
+  "Shortugai": {
+    "refs": [
+      "shortugai"
+    ],
+    "page": "Shortugai",
+    "qid": "Q1550221",
+    "url": "https://www.wikidata.org/wiki/Q1550221",
+    "pleiades": "717754049",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/717754049",
+    "coord": [
+      37.325,
+      69.525
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Airtam": {
+    "refs": [
+      "ayrtam"
+    ],
+    "page": null,
+    "qid": null,
+    "url": null,
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": null,
+    "coordFrom": null
+  },
+  "Zar Dheri": {
+    "refs": [
+      "zar-dheri"
+    ],
+    "page": null,
+    "qid": null,
+    "url": null,
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": null,
+    "coordFrom": null
+  },
+  "Tokar Dara": {
+    "refs": [
+      "tokar-dara"
+    ],
+    "page": null,
+    "qid": null,
+    "url": null,
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": null,
+    "coordFrom": null
+  },
+  "Panr": {
+    "refs": [
+      "panr"
+    ],
+    "page": null,
+    "qid": null,
+    "url": null,
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": null,
+    "coordFrom": null
+  },
+  "Baho Dheri": {
+    "refs": [
+      "baho-dheri"
+    ],
+    "page": "Baho Dheri",
+    "qid": "Q111936541",
+    "url": "https://www.wikidata.org/wiki/Q111936541",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": null,
+    "coordFrom": null
+  },
+  "Palatu Dheri": {
+    "refs": [
+      "palatu-dheri"
+    ],
+    "page": null,
+    "qid": null,
+    "url": null,
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": null,
+    "coordFrom": null
+  },
+  "Chatpat": {
+    "refs": [
+      "chatpat"
+    ],
+    "page": null,
+    "qid": null,
+    "url": null,
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": null,
+    "coordFrom": null
+  },
+  "Tapa Shotor": {
+    "refs": [
+      "tapa-shotor"
+    ],
+    "page": "Tapa Shotor",
+    "qid": "Q105754869",
+    "url": "https://www.wikidata.org/wiki/Q105754869",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      34.366041,
+      70.468981
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Fundukistan": {
+    "refs": [
+      "fundukistan"
+    ],
+    "page": null,
+    "qid": null,
+    "url": null,
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": null,
+    "coordFrom": null
+  },
+  "Ajina Tepe": {
+    "refs": [
+      "ajina-tepe"
+    ],
+    "page": "Ajinateppa",
+    "qid": "Q4057547",
+    "url": "https://www.wikidata.org/wiki/Q4057547",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      37.79802778,
+      68.85436111
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Kanishka stupa": {
+    "refs": [
+      "kanishka-stupa"
+    ],
+    "page": "Kanishka Stupa",
+    "qid": "Q842918",
+    "url": "https://www.wikidata.org/wiki/Q842918",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      33.99916667,
+      71.59194444
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Guldara stupa": {
+    "refs": [
+      "guldara"
+    ],
+    "page": "Guldara stupa",
+    "qid": "Q5617331",
+    "url": "https://www.wikidata.org/wiki/Q5617331",
+    "pleiades": "909832408",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/909832408",
+    "coord": [
+      34.41666667,
+      69.16666667
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Sphola Stupa": {
+    "refs": [
+      "sphola"
+    ],
+    "page": "Sphola Stupa",
+    "qid": "Q28223488",
+    "url": "https://www.wikidata.org/wiki/Q28223488",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      34.07472222222222,
+      71.20833333333333
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Bhallar stupa": {
+    "refs": [
+      "bhallar"
+    ],
+    "page": null,
+    "qid": "Q66134824",
+    "url": "https://www.wikidata.org/wiki/Q66134824",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      33.8135,
+      72.8253
+    ],
+    "coordFrom": "wikidata",
+    "viaSearch": "Bhallar stupa (0 km)"
+  },
+  "Kunala Stupa": {
+    "refs": [
+      "kunala"
+    ],
+    "page": "Kunala Stupa",
+    "qid": "Q55616283",
+    "url": "https://www.wikidata.org/wiki/Q55616283",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      33.750424,
+      72.830479
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Vaishali (ancient city)": {
+    "refs": [
+      "vaishali-relic-stupa"
+    ],
+    "page": "Vaishali (ancient city)",
+    "qid": "Q1509463",
+    "url": "https://www.wikidata.org/wiki/Q1509463",
+    "pleiades": "60097",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/60097",
+    "coord": [
+      25.986594444444,
+      85.125591666667
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Sanchi Stupa": {
+    "refs": [
+      "sanchi-stupa-1"
+    ],
+    "page": "Sanchi Stupa",
+    "qid": "Q181123",
+    "url": "https://www.wikidata.org/wiki/Q181123",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      23.47944444,
+      77.73972222
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Mahabodhi Temple": {
+    "refs": [
+      "bodh-gaya-railing-stupa"
+    ],
+    "page": "Mahabodhi Temple",
+    "qid": "Q4513",
+    "url": "https://www.wikidata.org/wiki/Q4513",
+    "pleiades": "713767971",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/713767971",
+    "coord": [
+      24.696004,
+      84.991358
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Kanaganahalli": {
+    "refs": [
+      "kanaganahalli-stupa"
+    ],
+    "page": "Kanaganahalli",
+    "qid": "Q6360221",
+    "url": "https://www.wikidata.org/wiki/Q6360221",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      17.12,
+      77.08
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Kesariya": {
+    "refs": [
+      "kesiya-stupa"
+    ],
+    "page": "Kesariya",
+    "qid": "Q140420997",
+    "url": "https://www.wikidata.org/wiki/Q140420997",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": null,
+    "coordFrom": null
+  },
+  "Mankiala Stupa": {
+    "refs": [
+      "manikyala-stupa"
+    ],
+    "page": "Manikyala Stupa",
+    "qid": "Q25379332",
+    "url": "https://www.wikidata.org/wiki/Q25379332",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      33.448055555555555,
+      73.24333333333334
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Mirpur Khas": {
+    "refs": [
+      "mirpur-khas-stupas"
+    ],
+    "page": "Mirpur Khas",
+    "qid": "Q1020490",
+    "url": "https://www.wikidata.org/wiki/Q1020490",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      25.526944444444446,
+      69.0111111111111
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Somapura Mahavihara": {
+    "refs": [
+      "paharpur-somapura-stupa-complex"
+    ],
+    "page": "Somapura Mahavihara",
+    "qid": "Q305044",
+    "url": "https://www.wikidata.org/wiki/Q305044",
+    "pleiades": "510167491",
+    "pleiadesUrl": "https://pleiades.stoa.org/places/510167491",
+    "coord": [
+      25.03111111,
+      88.97694444
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Phra Pathommachedi": {
+    "refs": [
+      "phra-pathommachedi"
+    ],
+    "page": "Phra Pathommachedi",
+    "qid": "Q1150964",
+    "url": "https://www.wikidata.org/wiki/Q1150964",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      13.819719444444445,
+      100.06028055555555
+    ],
+    "coordFrom": "wikidata"
+  },
+  "Rato Machhendranath": {
+    "refs": [
+      "rato-machhendranath-chortens"
+    ],
+    "page": "Matsyendranatha",
+    "qid": "Q1420753",
+    "url": "https://www.wikidata.org/wiki/Q1420753",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": null,
+    "coordFrom": null
+  },
+  "Great Stupa of Universal Compassion": {
+    "refs": [
+      "great-stupa-of-universal-compassion"
+    ],
+    "page": "Great Stupa of Universal Compassion",
+    "qid": "Q5600051",
+    "url": "https://www.wikidata.org/wiki/Q5600051",
+    "pleiades": null,
+    "pleiadesUrl": null,
+    "coord": [
+      -36.7202,
+      144.187
+    ],
+    "coordFrom": "wikidata"
+  }
+}

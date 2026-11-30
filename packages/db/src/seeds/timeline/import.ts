@@ -36,26 +36,34 @@ export function validate(bundle: TimelineBundle): ValidationReport {
   for (const r of bundle.records) {
     const ref = `${r.dataset}:${r.key}`;
     if (!r.name?.trim()) { problems.push({ ref, reason: "empty name" }); continue; }
-    if (!Number.isFinite(r.start)) { problems.push({ ref, reason: "start is not a number" }); continue; }
-    if (r.end != null && !Number.isFinite(r.end)) { problems.push({ ref, reason: "end is not a number" }); continue; }
-    if (r.start < -14e9 || r.start > 3000) { problems.push({ ref, reason: `start ${r.start} outside -14e9..3000` }); continue; }
+    if (!r.undated) {
+      if (!Number.isFinite(r.start)) { problems.push({ ref, reason: "start is not a number" }); continue; }
+      if (r.end != null && !Number.isFinite(r.end)) { problems.push({ ref, reason: "end is not a number" }); continue; }
+      if (r.start! < -14e9 || r.start! > 3000) { problems.push({ ref, reason: `start ${r.start} outside -14e9..3000` }); continue; }
+    }
     if (!r.lane?.trim()) { problems.push({ ref, reason: "empty lane" }); continue; }
     const slug = entitySlug(r);
     if (seen.has(slug)) { problems.push({ ref, reason: "duplicate key" }); continue; }
     seen.add(slug);
     const rec = { ...r };
-    if (rec.end != null && rec.end < rec.start) [rec.start, rec.end] = [rec.end, rec.start];
+    if (rec.undated) {
+      delete rec.start;
+      delete rec.end;
+      valid.push(rec);
+      continue;
+    }
+    if (rec.end != null && rec.end < rec.start!) [rec.start, rec.end] = [rec.end, rec.start];
     if (rec.end === rec.start) delete rec.end;
     valid.push(rec);
-    minYear = Math.min(minYear, rec.start);
-    maxYear = Math.max(maxYear, rec.end ?? rec.start);
+    minYear = Math.min(minYear, rec.start!);
+    maxYear = Math.max(maxYear, rec.end ?? rec.start!);
   }
   return { records: bundle.records.length, valid, problems, minYear, maxYear };
 }
 
-const precisionOf = (r: TimelineRecord) => {
+const precisionOf = (r: TimelineRecord, start: number) => {
   if (r.startMin != null && r.startMax != null) return Math.max((r.startMax - r.startMin) / 2, 1);
-  if (r.approx) return Math.max(Math.abs((r.end ?? r.start) - r.start) * 0.05, Math.abs(r.start) > 1000 ? 50 : 10);
+  if (r.approx) return Math.max(Math.abs((r.end ?? start) - start) * 0.05, Math.abs(start) > 1000 ? 50 : 10);
   return 1;
 };
 
@@ -83,7 +91,7 @@ export async function importBundle(db: Db, source: TimelineSource, bundle: Timel
           lTax = await ensureTaxon(tx, { scheme: "history", slug: `lane-${r.dataset}-${slugifyKey(r.lane) || "x"}`, name: r.lane, parentId: dTax });
           laneTaxon.set(laneKey, lTax);
         }
-        const precision = precisionOf(r);
+        const precision = r.undated ? null : precisionOf(r, r.start!);
         const id = await upsertEntity(tx, {
           slug: entitySlug(r),
           kind: r.kind,
@@ -91,12 +99,15 @@ export async function importBundle(db: Db, source: TimelineSource, bundle: Timel
           type: r.type ?? null,
           summary: r.summary ?? null,
           sourceId,
-          timeStart: r.start,
-          timeEnd: r.end ?? null,
+          timeStart: r.undated ? null : r.start!,
+          timeEnd: r.undated ? null : r.end ?? null,
           timePrecisionYears: precision,
-          timeKind: r.end != null ? "interval" : "instant",
+          timeKind: r.undated ? null : r.end != null ? "interval" : "instant",
           data: {
-            timeline: true,
+            // `timeline` means "has a place on the time axis". An undated entity has none, so it
+            // must not carry the flag: the timeline view filters on time_start, and a stale `true`
+            // here would mislead any consumer that reads the flag instead.
+            ...(r.undated ? {} : { timeline: true }),
             dataset: r.dataset,
             datasetLabel: r.datasetLabel,
             lane: r.lane,
@@ -113,8 +124,9 @@ export async function importBundle(db: Db, source: TimelineSource, bundle: Timel
         idByRef.set(`${r.dataset}:${r.key}`, id);
         await linkEntityTaxon(tx, id, lTax);
         for (const ext of r.externalIds ?? []) await addExternalId(tx, { entityId: id, scheme: ext.scheme, value: ext.value, url: ext.url ?? null, sourceId });
+        if (r.undated) continue;
         const qualifiers = { earliest: r.startMin, latest: r.startMax, approx: r.approx || undefined, calendar: "astronomical" };
-        await addClaim(tx, { subjectId: id, predicate: "time_start", valueText: "best", valueNum: r.start, valueErr: precision, unit: "year", sourceId, method: "verbatim", qualifiers });
+        await addClaim(tx, { subjectId: id, predicate: "time_start", valueText: "best", valueNum: r.start!, valueErr: precision, unit: "year", sourceId, method: "verbatim", qualifiers });
         if (r.end != null) await addClaim(tx, { subjectId: id, predicate: "time_end", valueText: "best", valueNum: r.end, valueErr: precision, unit: "year", sourceId, method: "verbatim", qualifiers: { approx: r.approx || undefined, calendar: "astronomical" } });
       }
     });

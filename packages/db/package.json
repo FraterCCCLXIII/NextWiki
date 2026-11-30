@@ -33,6 +33,7 @@
     "db:seed": "tsx src/seeds/run.ts",
     "db:seed:kosmo": "tsx src/seeds/kosmo/run.ts",
     "db:seed:timeline": "tsx src/seeds/timeline/run.ts",
+    "db:curate:timeline": "tsx src/seeds/timeline/curation/run.ts",
     "db:seed:life": "tsx src/seeds/life/run.ts",
     "_db:seed:permissions": "tsx src/seeds/permissions.ts",
     "_db:seed:custom": "tsx src/seeds/custom-seeds.ts",

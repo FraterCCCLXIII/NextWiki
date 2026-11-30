@@ -15,8 +15,14 @@ export interface TimelineRecord {
   type?: string;
   name: string;
   summary?: string;
-  /** Astronomical year the thing starts (or happens). */
-  start: number;
+  /** Astronomical year the thing starts (or happens). Omitted only when `undated` is set. */
+  start?: number;
+  /**
+   * The source gives no year, only prose. The entity is imported (so it can be linked, cited and
+   * written about) but carries no `time_start`, which keeps it off the timeline rather than putting
+   * an invented date on it. A record must not set both `undated` and `start`.
+   */
+  undated?: boolean;
   /** Astronomical end year for periods and lifespans. */
   end?: number;
   /** Bounds of uncertainty on `start`, when the source states them. */
