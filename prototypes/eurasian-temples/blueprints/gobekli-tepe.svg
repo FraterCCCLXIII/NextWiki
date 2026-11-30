@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" role="img" aria-labelledby="bpTitle bpDesc">
+  <title id="bpTitle">Ground plan of Enclosure D at Göbekli Tepe</title>
+  <desc id="bpDesc">Schematic plan of a circular dry-stone enclosure with two central T-shaped pillars, a ring of twelve pillars set into the wall, an internal bench, neighbouring enclosures, the quarry and the limit of excavation.</desc>
+  <defs>
+    <pattern id="grat" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0V30M0 30H30" fill="none" stroke="#cfc3aa" stroke-width=".5"/>
+    </pattern>
+    <pattern id="soil" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#c8b99c" stroke-width=".8" opacity=".45"/>
+    </pattern>
+    <style>
+      .ground{fill:#f1e7d3;stroke:#2f2820;stroke-width:1.2}
+      .ring{fill:none;stroke:#2f2820;stroke-width:2.4}
+      .bench{fill:none;stroke:#5b5142;stroke-width:3.2}
+      .hair{fill:none;stroke:#5b5142;stroke-width:.8}
+      .dash{fill:none;stroke:#8a7a63;stroke-width:1;stroke-dasharray:7 5}
+      .pillar{fill:#ded0b4;stroke:#2f2820;stroke-width:1.2}
+      .relief{fill:none;stroke:#6a5f51;stroke-width:.8}
+      .rock{fill:#e3d5ba;stroke:#6a5f51;stroke-width:1}
+      .mono{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;fill:#6a5f51;letter-spacing:.08em}
+      .sm{font-family:"Helvetica Neue",Arial,sans-serif;font-size:10px;fill:#6a5f51}
+      .tag circle{fill:#8e4227;stroke:#f6efe2;stroke-width:1.2}
+      .tag text{fill:#f6efe2;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;text-anchor:middle}
+      .hits{fill:none;stroke:#8e4227;stroke-width:.9;opacity:.85}
+    </style>
+  </defs>
+  <rect width="900" height="660" fill="#f6efe2"/>
+  <rect width="900" height="660" fill="url(#grat)"/>
+
+  <!-- plateau -->
+  <path class="ground" fill="url(#soil)" d="M60 210 C120 120 260 78 430 84 C600 90 760 130 818 232 C860 310 838 430 780 508 C700 600 520 622 360 600 C200 578 96 500 66 400 Z"/>
+  <path class="hair" d="M96 380 C120 470 240 552 380 566 C520 580 690 552 760 470"/>
+
+  <!-- excavation limit -->
+  <path class="dash" d="M132 236 C200 158 330 132 470 138 C610 144 726 178 764 262 C796 336 760 430 690 486 C600 552 420 556 292 512 C196 478 148 400 140 320"/>
+
+  <!-- enclosure D -->
+  <circle class="ring" cx="430" cy="330" r="122"/>
+  <circle class="bench" cx="430" cy="330" r="104"/>
+  <ellipse class="hair" cx="430" cy="330" rx="86" ry="80"/>
+
+  <!-- ring pillars -->
+  <g class="pillar">
+    <rect x="424" y="204" width="14" height="18" transform="rotate(0 431 213)"/>
+    <rect x="482" y="212" width="14" height="18" transform="rotate(30 489 221)"/>
+    <rect x="524" y="252" width="14" height="18" transform="rotate(60 531 261)"/>
+    <rect x="534" y="322" width="14" height="18" transform="rotate(90 541 331)"/>
+    <rect x="524" y="390" width="14" height="18" transform="rotate(120 531 399)"/>
+    <rect x="482" y="432" width="14" height="18" transform="rotate(150 489 441)"/>
+    <rect x="424" y="440" width="14" height="18" transform="rotate(180 431 449)"/>
+    <rect x="366" y="432" width="14" height="18" transform="rotate(210 373 441)"/>
+    <rect x="324" y="390" width="14" height="18" transform="rotate(240 331 399)"/>
+    <rect x="314" y="322" width="14" height="18" transform="rotate(270 321 331)"/>
+    <rect x="324" y="252" width="14" height="18" transform="rotate(300 331 261)"/>
+    <rect x="366" y="212" width="14" height="18" transform="rotate(330 373 221)"/>
+  </g>
+
+  <!-- central pillars -->
+  <rect class="pillar" x="392" y="292" width="22" height="76"/>
+  <rect class="pillar" x="446" y="292" width="22" height="76"/>
+  <g class="relief">
+    <path d="M394 308 C398 302 406 302 410 308"/>
+    <path d="M448 320 C452 314 460 314 464 320"/>
+  </g>
+  <text class="sm" x="430" y="392" text-anchor="middle">Enclosure D · c. 20 m</text>
+
+  <!-- neighbouring enclosure B -->
+  <circle class="ring" cx="218" cy="228" r="58"/>
+  <circle class="hair" cx="218" cy="228" r="40"/>
+  <g class="pillar">
+    <rect x="212" y="182" width="11" height="14"/>
+    <rect x="250" y="210" width="11" height="14"/>
+    <rect x="212" y="258" width="11" height="14"/>
+    <rect x="174" y="210" width="11" height="14"/>
+  </g>
+
+  <!-- neighbouring enclosure C -->
+  <path class="ring" d="M700 138 C768 150 790 210 776 258 C762 306 722 316 690 300"/>
+  <circle class="hair" cx="726" cy="212" r="30"/>
+  <g class="pillar">
+    <rect x="716" y="160" width="11" height="14"/>
+    <rect x="752" y="200" width="11" height="14"/>
+    <rect x="712" y="248" width="11" height="14"/>
+  </g>
+
+  <!-- small enclosure -->
+  <circle class="ring" cx="756" cy="470" r="34"/>
+  <circle class="hair" cx="756" cy="470" r="20"/>
+
+  <!-- quarry -->
+  <g>
+    <path class="rock" d="M96 470 L206 448 L246 512 L196 566 L104 552 Z"/>
+    <rect class="pillar" x="132" y="492" width="14" height="48"/>
+    <path class="hair" d="M120 470 L120 544 M112 480 L112 536"/>
+  </g>
+
+  <!-- tags -->
+  <g class="tag" id="tag-1"><line class="hits" x1="330" y1="140" x2="404" y2="288"/><circle cx="320" cy="128" r="11"/><text x="320" y="132">1</text></g>
+  <g class="tag" id="tag-2"><line class="hits" x1="196" y1="352" x2="316" y2="352"/><circle cx="184" cy="352" r="11"/><text x="184" y="356">2</text></g>
+  <g class="tag" id="tag-3"><line class="hits" x1="490" y1="524" x2="466" y2="420"/><circle cx="498" cy="536" r="11"/><text x="498" y="540">3</text></g>
+  <g class="tag" id="tag-4"><line class="hits" x1="630" y1="468" x2="540" y2="392"/><circle cx="640" cy="480" r="11"/><text x="640" y="484">4</text></g>
+  <g class="tag" id="tag-5"><line class="hits" x1="836" y1="120" x2="776" y2="168"/><circle cx="848" cy="110" r="11"/><text x="848" y="114">5</text></g>
+  <g class="tag" id="tag-6"><line class="hits" x1="150" y1="120" x2="198" y2="178"/><circle cx="138" cy="108" r="11"/><text x="138" y="112">6</text></g>
+  <g class="tag" id="tag-7"><line class="hits" x1="120" y1="612" x2="150" y2="536"/><circle cx="112" cy="624" r="11"/><text x="112" y="628">7</text></g>
+  <g class="tag" id="tag-8"><line class="hits" x1="700" y1="576" x2="700" y2="490"/><circle cx="700" cy="588" r="11"/><text x="700" y="592">8</text></g>
+
+  <!-- north + scale -->
+  <g transform="translate(846 588)">
+    <path d="M0 -22 L8 8 L0 2 L-8 8 Z" fill="#2f2820"/>
+    <text y="26" text-anchor="middle" class="mono">N</text>
+  </g>
+  <g transform="translate(340 620)">
+    <path d="M0 0 H120" stroke="#2f2820" stroke-width="1.2"/>
+    <path d="M0 -4 V4 M60 -3 V3 M120 -4 V4" stroke="#2f2820" stroke-width="1.2"/>
+    <text x="0" y="14" class="mono">0</text>
+    <text x="112" y="14" class="mono">10 m</text>
+  </g>
+  <text x="850" y="636" text-anchor="end" class="mono">PLAN 03 · GÖBEKLI TEPE · SCHEMATIC</text>
+</svg>

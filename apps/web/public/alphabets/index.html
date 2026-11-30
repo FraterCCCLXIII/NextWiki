@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alphabet Atlas — Gandhāra & Bactria</title>
+    <meta
+      name="description"
+      content="A visual comparison of the ancient alphabets of Gandhāra and Bactria: Kharoṣṭhī, Greek, Imperial Aramaic and Brāhmī, compared sound by sound."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#compare">Skip to the comparison</a>
+
+    <header class="site-head">
+      <div class="wrap head-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">𐨐</span>
+          <span class="brand-text">Alphabet Atlas<small>Gandhāra · Bactria</small></span>
+        </a>
+        <nav class="nav" aria-label="Sections">
+          <a href="#scripts">Scripts</a>
+          <a href="#compare">Compare</a>
+          <a href="#sounds">Sounds</a>
+          <a href="#write">Write</a>
+          <a href="#timeline">Timeline</a>
+          <a href="#sources">Sources</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap">
+          <p class="eyebrow">Comparative epigraphy · two regions</p>
+          <h1>Four scripts<br /><em>on one frontier</em></h1>
+          <p class="lead">
+            Gandhāra and Bactria sat between the Iranian plateau and the Gangetic plain, and each
+            borrowed a different alphabet to write its own language. Here the scripts are laid out
+            side by side: how they came about, which sounds they could spell, and what they looked
+            like on stone, birch bark and leather.
+          </p>
+
+          <div class="stats" role="list">
+            <div role="listitem">
+              <strong data-stat="scripts">4</strong>
+              <span>scripts compared</span>
+            </div>
+            <div role="listitem">
+              <strong data-stat="regions">2</strong>
+              <span>regions</span>
+            </div>
+            <div role="listitem">
+              <strong data-stat="span">600 BCE – 800 CE</strong>
+              <span>years of attested use</span>
+            </div>
+            <div role="listitem">
+              <strong data-stat="letters">0</strong>
+              <span>letters in the tables</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glyph-band" id="glyph-band" aria-hidden="true"></div>
+      </section>
+
+      <section class="section" id="scripts">
+        <div class="wrap">
+          <header class="sec-head">
+            <p class="eyebrow">01 — The cast</p>
+            <h2>Two worlds, four hands</h2>
+            <p class="lede">
+              Aramaic arrived first, with the Achaemenid chancery. In Gandhāra it was reshaped into
+              Kharoṣṭhī, later joined — and eventually replaced — by Brāhmī. In Bactria the Greek
+              alphabet outlasted the Greek kingdoms by half a millennium.
+            </p>
+          </header>
+
+          <div class="card-grid" id="script-cards"></div>
+          <p class="hint">
+            Each card can be switched in or out of the comparison. Everything below updates with
+            your selection.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="compare">
+        <div class="wrap">
+          <header class="sec-head">
+            <p class="eyebrow">02 — Side by side</p>
+            <h2>What kind of script is it?</h2>
+            <p class="lede">
+              The same fourteen questions asked of every tradition: ancestry, direction, sound
+              inventory, materials, decipherment and afterlife.
+            </p>
+          </header>
+
+          <div class="table-shell">
+            <table id="matrix" class="matrix"></table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sounds">
+        <div class="wrap">
+          <header class="sec-head">
+            <p class="eyebrow">03 — Sound by sound</p>
+            <h2>One sound, four signs</h2>
+            <p class="lede">
+              Rows are comparable consonants and vowels, shown in the transcription used for Indic
+              languages. Gaps are the interesting part: they show where a borrowed alphabet had to
+              be rebuilt from scratch.
+            </p>
+          </header>
+
+          <div class="chips" id="sound-filters" role="group" aria-label="Filter by sound group"></div>
+
+          <div class="table-shell">
+            <table id="glyph-table" class="glyphs"></table>
+          </div>
+
+          <p class="legend">
+            <span class="dot" aria-hidden="true"></span>
+            A dotted mark means the nearest letter, not an exact match — open the letter for the
+            reason.
+            <span class="sep">·</span>
+            Select any sign to inspect it.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="write">
+        <div class="wrap">
+          <header class="sec-head">
+            <p class="eyebrow">04 — Write a word</p>
+            <h2>Transliterate into each hand</h2>
+            <p class="lede">
+              Type a Latin transcription and the letters are assembled with each script's own logic:
+              an inherent vowel in the Indic scripts, a virama between consonants, a full vowel set
+              in Greek, consonants only in Aramaic.
+            </p>
+          </header>
+
+          <div class="studio-input">
+            <label for="studio-input">Latin transcription</label>
+            <input
+              id="studio-input"
+              type="text"
+              value="dharma"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="40"
+              aria-describedby="studio-help"
+            />
+            <div class="chips" id="studio-presets" role="group" aria-label="Example words"></div>
+            <p class="studio-help" id="studio-help">
+              Use <code>kh gh ch jh th dh ph bh</code> for aspirates and <code>ā ī ū ṅ ñ ṭ ḍ ṇ ś ṣ</code>
+              for the rest.
+            </p>
+          </div>
+
+          <div class="studio-grid" id="studio-output" aria-live="polite"></div>
+          <p class="legend">
+            An approximation from the letter tables above — not a scholarly transliteration. Real
+            spelling adds sandhi, historical orthography and local conventions.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="timeline">
+        <div class="wrap">
+          <header class="sec-head">
+            <p class="eyebrow">05 — Over time</p>
+            <h2>Who was writing when</h2>
+            <p class="lede">
+              Attested use in these two regions, not the full lifespan of each script elsewhere.
+              Bars fade out where a tradition continued beyond the frame.
+            </p>
+          </header>
+
+          <div id="timeline-chart" class="timeline"></div>
+        </div>
+      </section>
+
+      <section class="section" id="sources">
+        <div class="wrap">
+          <header class="sec-head">
+            <p class="eyebrow">06 — Method</p>
+            <h2>Sources &amp; caveats</h2>
+          </header>
+
+          <div class="two-col">
+            <div>
+              <h3>How to read this</h3>
+              <ul class="notes">
+                <li>
+                  <strong>Language is not script.</strong> Gāndhārī is a Prakrit written in
+                  Kharoṣṭhī and Brāhmī; Bactrian is an Iranian language written in Greek letters.
+                </li>
+                <li>
+                  <strong>Dates are approximate</strong> and mark attested use in Gandhāra and
+                  Bactria, not first invention or last survival.
+                </li>
+                <li>
+                  <strong>Sound rows are comparable, not identical.</strong> A dotted cell is the
+                  nearest letter in that alphabet, and the letter note explains what was lost.
+                </li>
+                <li>
+                  <strong>The renderer is phonemic.</strong> It assembles Unicode letters from the
+                  tables; it does not model spelling, sandhi or scribal habit.
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3>Further reading</h3>
+              <ol class="sources" id="sources-list"></ol>
+            </div>
+          </div>
+
+          <details class="expand">
+            <summary>Adding another script or region</summary>
+            <p>
+              Every card, table row, glyph and timeline bar on this page is generated from
+              <code>data/scripts.js</code>. To add Sogdian, Parthian, Old Persian or a new region,
+              append an entry to <code>REGIONS</code> and to <code>SCRIPTS</code> with its
+              attributes, letter table and — for an abugida — its vowel signs and virama. Nothing
+              in the layout needs to change; the comparison simply gains a column.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <p>Alphabet Atlas — a comparative reading of the scripts of Gandhāra and Bactria.</p>
+        <p class="fine">Unicode letters rendered with Noto Sans Kharoshthi, Brahmi and Imperial Aramaic (SIL OFL).</p>
+      </div>
+    </footer>
+
+    <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+    <aside
+      class="drawer"
+      id="drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+      hidden
+    >
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Close letter details">
+        Close
+      </button>
+      <div id="drawer-body"></div>
+    </aside>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

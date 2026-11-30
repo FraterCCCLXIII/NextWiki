@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Large Feathered Dinosaurs and Giant Birds</title>
+  <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Large Feathered Dinosaurs and Giant Birds</h1>
+    <p class="intro">
+      Feathered, bird-like animals of large size, with fossil location, age, size and range data.
+      Population sizes are not recoverable from fossils, so none are listed.
+    </p>
+  </header>
+
+  <main class="layout">
+    <section class="controls" aria-label="Filters">
+      <input id="search" type="search" placeholder="Search name, locality or country" aria-label="Search">
+      <div class="chips" role="group" aria-label="Group">
+        <button class="chip is-active" data-group="all">All</button>
+        <button class="chip" data-group="non-avian-dinosaur">Dinosaurs</button>
+        <button class="chip" data-group="giant-bird">Giant birds (comparison)</button>
+        <button class="chip" data-group="pterosaur">Pterosaurs (comparison)</button>
+      </div>
+      <div class="selects">
+        <label>Region
+          <select id="region"><option value="">All regions</option></select>
+        </label>
+        <label>Sort
+          <select id="sort">
+            <option value="length">Length (largest first)</option>
+            <option value="mass">Mass (heaviest first)</option>
+            <option value="age">Age (oldest first)</option>
+            <option value="name">Name (A–Z)</option>
+          </select>
+        </label>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+    </section>
+
+    <section class="grid" id="grid" aria-label="Results"></section>
+
+    <section class="scale-wrap" aria-label="To-scale comparison">
+      <h2>To scale</h2>
+      <p class="muted">Bars are drawn at true scale: 1 m = 40 px. The dashed line marks a 1.75 m human. Items with no value for the chosen measure are listed at the bottom.</p>
+      <label class="metric">Measure
+        <select id="metric">
+          <option value="height_m">Standing height</option>
+          <option value="length_m">Body length</option>
+          <option value="wingspan_m">Wingspan</option>
+        </select>
+      </label>
+      <div id="scale" class="scale"></div>
+      <p class="muted" id="scale-missing"></p>
+    </section>
+
+    <section class="map-wrap" aria-label="Locations map">
+      <h2>Locations</h2>
+      <p class="muted">Approximate fossil localities plotted on a plain latitude and longitude grid. No basemap is shown.</p>
+      <svg id="map" viewBox="0 0 800 400" role="img" aria-label="Map of fossil localities"></svg>
+    </section>
+  </main>
+
+  <aside class="detail" id="detail" hidden aria-live="polite">
+    <button class="close" id="close" aria-label="Close details">×</button>
+    <div id="detail-body"></div>
+  </aside>
+
+  <footer class="site-footer">
+    <p>Sizes and ages are published estimates and vary between studies. Verify against the primary literature before citing.
+      The reference image lists 2BERN6K as its source; check its licence before reuse.</p>
+  </footer>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="app.js?v=6" type="module"></script>
+</body>
+</html>

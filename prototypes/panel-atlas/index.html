@@ -1,0 +1,1640 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Panel Atlas — A Comparative Morphology of Sacred Narrative</title>
+<style>
+  :root {
+    --paper: #f1e9db;
+    --paper2: #fbf6ec;
+    --paper3: #f7f0e3;
+    --ink: #221c15;
+    --ink2: #574a3a;
+    --muted: #8b7a63;
+    --rule: #d9c9ad;
+    --rule2: #c3af8f;
+
+    --chr: #8e3b32;
+    --bud: #b8791f;
+    --jud: #3d5a8a;
+    --isl: #2c7561;
+    --per: #6f4a86;
+    --ant: #6a6153;
+
+    --f-vocation: #6f5535;
+    --f-formation: #4f6249;
+    --f-encounter: #405f75;
+    --f-wonder: #3a7a7d;
+    --f-discourse: #655078;
+    --f-passion: #8b3a31;
+    --f-glory: #b0842a;
+
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(circle at 18% 8%, #f8f2e6 0%, rgba(248,242,230,0) 55%),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  button { font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; }
+  a { color: inherit; }
+  .smallcaps {
+    font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+    font-variant: small-caps; color: var(--muted);
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead {
+    position: sticky; top: 0; z-index: 40;
+    background: linear-gradient(#fbf6ec, #f6efe2 78%, #f2ebdd);
+    border-bottom: 1px solid var(--rule);
+    box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 10px 24px -22px rgba(40,30,15,.9);
+  }
+  .brandrow {
+    display: flex; align-items: flex-end; gap: 22px;
+    padding: 14px 22px 10px;
+  }
+  .brand { min-width: 0; }
+  .brand h1 {
+    margin: 0;
+    font-size: 25px; font-weight: 400; letter-spacing: .02em;
+    line-height: 1.05;
+  }
+  .brand h1 em { font-style: italic; letter-spacing: .01em; }
+  .brand p {
+    margin: 4px 0 0; font-size: 12.5px; color: var(--ink2); font-style: italic;
+    max-width: 60ch;
+  }
+  .spacer { flex: 1 1 auto; }
+  .tabs { display: flex; gap: 2px; border: 1px solid var(--rule2); border-radius: 3px; overflow: hidden; }
+  .tab {
+    padding: 7px 15px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink2); background: rgba(255,255,255,.35);
+    font-variant: small-caps;
+  }
+  .tab + .tab { border-left: 1px solid var(--rule); }
+  .tab:hover { background: #fff; color: var(--ink); }
+  .tab.on { background: var(--ink); color: #f7f0e3; }
+  .counts { display: flex; gap: 14px; padding-bottom: 2px; }
+  .count { text-align: right; }
+  .count b { display: block; font-size: 15px; font-weight: 400; font-variant-numeric: tabular-nums; }
+  .count span { font-size: 9px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+
+  .filterbar {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px;
+    padding: 8px 22px 10px; border-top: 1px solid rgba(195,175,143,.45);
+  }
+  .filterbar .lbl { font-size: 9.5px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--rule2); border-radius: 999px;
+    padding: 3px 9px 3px 7px; font-size: 11.5px; color: var(--ink2);
+    background: rgba(255,255,255,.4);
+  }
+  .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .85; }
+  .chip:hover { border-color: var(--ink2); }
+  .chip.off { opacity: .38; text-decoration: line-through; text-decoration-thickness: 1px; }
+  .chip.off .dot { opacity: .3; }
+  .search {
+    width: 172px; padding: 5px 9px; font: inherit; font-size: 12px; color: var(--ink);
+    background: #fffdf8; border: 1px solid var(--rule2); border-radius: 3px; outline: none;
+  }
+  .search:focus { border-color: var(--ink2); box-shadow: 0 0 0 3px rgba(110,90,60,.1); }
+  .seg { display: flex; border: 1px solid var(--rule2); border-radius: 3px; overflow: hidden; }
+  .seg button { padding: 4px 9px; font-size: 11px; color: var(--ink2); background: rgba(255,255,255,.4); }
+  .seg button + button { border-left: 1px solid var(--rule); }
+  .seg button.on { background: #efe4d0; color: var(--ink); }
+  .clearf {
+    font-size: 11px; color: var(--chr); border-bottom: 1px dotted currentColor;
+    padding-bottom: 1px;
+  }
+  .filterleg { display: flex; gap: 9px; margin-left: auto; }
+  .filterleg span { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; color: var(--muted); }
+  .filterleg i { width: 8px; height: 8px; border-radius: 1px; display: inline-block; }
+
+  main { padding: 0 0 90px; }
+  .hidden { display: none !important; }
+
+  /* ---------- board ---------- */
+  #board { overflow-x: auto; overflow-y: visible; padding: 0 0 10px; }
+  .band {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 26px 22px 8px; position: sticky; left: 0;
+  }
+  .band h2 {
+    margin: 0; font-size: 12px; font-weight: 400; letter-spacing: .22em;
+    text-transform: uppercase; font-variant: small-caps;
+  }
+  .band .rule { flex: 1 1 auto; height: 1px; background: var(--rule); position: relative; top: -4px; }
+  .band .n { font-size: 10px; color: var(--muted); letter-spacing: .1em; }
+
+  .row { display: flex; align-items: stretch; border-top: 1px solid rgba(217,201,173,.7); }
+  .row:last-child { border-bottom: 1px solid rgba(217,201,173,.7); }
+  .rowlabel {
+    position: sticky; left: 0; z-index: 6; flex: 0 0 208px; width: 208px;
+    background: linear-gradient(90deg, var(--paper) 88%, rgba(241,233,219,0));
+    padding: 12px 14px 12px 22px;
+    align-self: stretch;
+  }
+  .rowlabel .nm { font-size: 15px; line-height: 1.15; }
+  .rowlabel .nm a { text-decoration: none; border-bottom: 1px solid transparent; }
+  .rowlabel .nm a:hover { border-bottom-color: var(--rule2); }
+  .rowlabel .k { margin-top: 3px; font-size: 10px; letter-spacing: .11em; text-transform: uppercase; color: var(--muted); }
+  .rowlabel .d { margin-top: 5px; font-size: 10.5px; color: var(--ink2); font-style: italic; line-height: 1.35; }
+  .cover { margin-top: 7px; display: flex; align-items: center; gap: 6px; }
+  .cover .bar { width: 62px; height: 3px; background: rgba(139,122,99,.22); border-radius: 2px; overflow: hidden; }
+  .cover .bar i { display: block; height: 100%; background: var(--ink2); opacity: .65; }
+  .cover .txt { font-size: 9px; letter-spacing: .06em; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .rowbody {
+    display: grid; gap: 7px; padding: 10px 22px 12px 4px;
+    grid-template-columns: repeat(var(--n), 132px);
+    align-items: start;
+  }
+  .rowbody.compact { grid-template-columns: repeat(var(--n), 46px); }
+  .chap {
+    grid-row: 1; align-self: end;
+    font-size: 9.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted);
+    font-variant: small-caps; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    border-top: 1px solid var(--rule2); padding-top: 3px;
+  }
+  .chap b { font-weight: 400; color: var(--ink2); }
+  .card {
+    grid-row: 2; position: relative; text-align: left; display: block;
+    background: var(--paper2); border: 1px solid var(--rule);
+    border-radius: 2px; overflow: hidden; transition: transform .12s, box-shadow .12s, border-color .12s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 16px -12px rgba(50,35,15,.7); border-color: var(--rule2); }
+  .card.sel { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+  .card .plate { display: block; background: #fdfaf3; border-bottom: 1px solid rgba(217,201,173,.8); }
+  .card .plate svg { display: block; width: 100%; height: auto; color: var(--ink); }
+  .card .plate { position: relative; }
+  .card .plate img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 38%; }
+  .card .plate.imgplate { border-bottom-color: rgba(150,120,80,.55); background: #f4ecdd; }
+  .card .body { padding: 6px 7px 7px; }
+  .card .ttl { font-size: 11px; line-height: 1.2; min-height: 26px; }
+  .card .foot { margin-top: 5px; display: flex; align-items: center; gap: 4px; }
+  .card .ty {
+    font-family: var(--mono); font-size: 8.5px; letter-spacing: .04em;
+    padding: 1px 3px; border-radius: 1px; color: #fdfaf3; white-space: nowrap;
+  }
+  .card .md { font-size: 8.5px; color: var(--muted); letter-spacing: .03em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .stamp {
+    position: absolute; top: 4px; right: 4px; z-index: 2;
+    font-family: var(--mono); font-size: 7px; letter-spacing: .1em;
+    padding: 1px 3px; border-radius: 1px;
+    border: 1px solid currentColor; background: rgba(253,250,243,.85);
+  }
+  .stamp.ai { color: #8d3a31; }
+  .stamp.gap { color: #8b7a63; }
+  .stamp.img { color: #3c5c46; border-color: rgba(60,92,70,.55); background: rgba(250,246,236,.9); }
+  .mode-inset .plate svg { opacity: .93; }
+  .mode-inset::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0;
+    border-top: 2px dotted rgba(101,80,120,.45);
+  }
+  .compact .card .body, .compact .chap { display: none; }
+  .compact .rowbody { padding-top: 12px; }
+  .compact .card .plate { border-bottom: none; }
+  .dim { opacity: .22; filter: grayscale(.6); }
+
+  .empty { padding: 60px 22px; font-style: italic; color: var(--muted); }
+  .card .body, .card .ttl { display: block; }
+  .card .plate { display: block; }
+  .chip.act { border-color: var(--ink); background: #efe4d0; color: var(--ink); }
+  .linkbtn { font-size: 11.5px; color: var(--ink2); border-bottom: 1px dotted var(--rule2); padding-bottom: 1px; }
+  .linkbtn:hover { color: var(--ink); border-bottom-color: var(--ink); }
+  .filtertag { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--ink2); border-radius: 999px; padding: 2px 4px 2px 9px; font-size: 11px; }
+  .filtertag button { font-size: 13px; line-height: 1; color: var(--ink2); padding: 0 4px; }
+  .legendrow { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 12px; }
+  .legendrow span { font-size: 10px; color: var(--ink2); display: inline-flex; align-items: center; gap: 5px; }
+  .legendrow i { width: 9px; height: 9px; border-radius: 1px; display: inline-block; }
+  .cmp .sigrow { overflow-x: auto; padding-bottom: 2px; }
+  .rules { margin: 0; padding-left: 18px; }
+  .rules li { font-size: 12.5px; line-height: 1.55; margin-bottom: 4px; }
+  .rules b { font-weight: 400; font-style: italic; }
+  .seg.insetseg { margin-bottom: 14px; display: inline-flex; width: max-content; }
+  .tcard .code.empty { color: var(--rule2); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 6px 26px; }
+
+  /* ---------- taxonomy ---------- */
+  .panel-head {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px;
+    padding: 26px 22px 6px;
+  }
+  .panel-head h2 { margin: 0; font-size: 20px; font-weight: 400; letter-spacing: .01em; }
+  .panel-head p { margin: 0; font-size: 12.5px; font-style: italic; color: var(--ink2); max-width: 78ch; }
+
+  .taxwrap { padding: 6px 22px 0; }
+  .fam { margin-top: 24px; }
+  .famhead { display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--rule2); padding-bottom: 5px; }
+  .famhead .sw { width: 10px; height: 10px; border-radius: 1px; align-self: center; }
+  .famhead h3 { margin: 0; font-size: 14px; font-weight: 400; letter-spacing: .06em; font-variant: small-caps; }
+  .famhead .gl { font-size: 11.5px; font-style: italic; color: var(--ink2); }
+  .famhead .n { margin-left: auto; font-size: 10px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+  .types { display: grid; grid-template-columns: repeat(auto-fill, minmax(252px, 1fr)); gap: 8px; margin-top: 9px; }
+  .tcard {
+    border: 1px solid var(--rule); background: var(--paper2); border-radius: 2px;
+    padding: 9px 10px 10px; display: flex; gap: 9px; text-align: left;
+    transition: border-color .12s, background .12s;
+  }
+  .tcard:hover { border-color: var(--rule2); background: #fffdf7; }
+  .tcard.on { border-color: var(--ink); background: #fffdf7; }
+  .tcard .gl { flex: 0 0 44px; height: 38px; }
+  .tcard .gl svg { width: 44px; height: 38px; display: block; }
+  .tcard .code { font-family: var(--mono); font-size: 8.5px; letter-spacing: .06em; color: var(--muted); }
+  .tcard .lb { font-size: 12.5px; line-height: 1.15; margin-top: 1px; }
+  .tcard .df { font-size: 10.5px; line-height: 1.35; color: var(--ink2); margin-top: 3px; }
+  .tcard .cnt { margin-top: 5px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .tdot { width: 5px; height: 5px; border-radius: 50%; display: inline-block; }
+  .tcard .num { font-size: 9.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .matrixwrap { margin: 30px 22px 0; overflow-x: auto; }
+  table.mx { border-collapse: collapse; font-size: 10.5px; }
+  table.mx th, table.mx td { padding: 0; }
+  table.mx thead th {
+    font-weight: 400; font-size: 8.5px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--muted); width: 30px; height: 96px; vertical-align: bottom;
+    padding-bottom: 3px; white-space: nowrap;
+  }
+  table.mx thead th span { display: block; transform: rotate(-62deg); transform-origin: bottom left; width: 14px; }
+  table.mx tbody th {
+    text-align: left; font-weight: 400; font-size: 10px; padding: 1px 8px 1px 2px;
+    white-space: nowrap; color: var(--ink2);
+  }
+  table.mx tbody th i { display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 1px; }
+  table.mx td.c { width: 30px; height: 20px; text-align: center; font-variant-numeric: tabular-nums; font-size: 9.5px; }
+  .duo { display: flex; gap: 22px 30px; align-items: flex-start; flex-wrap: wrap; }
+  .duo-main { flex: 1 1 640px; min-width: 0; }
+  .duo-side { flex: 0 1 352px; min-width: 300px; }
+  .duo-side .pairs { grid-template-columns: 1fr; }
+  .duo-side h3 { font-size: 11px; letter-spacing: .14em; margin-bottom: 3px; }
+
+  /* ---------- patterns ---------- */
+  .pwrap { padding: 8px 22px 0; max-width: 1280px; margin: 0 auto; }
+  .sect { margin-top: 26px; border-top: 1px solid var(--rule2); padding-top: 12px; }
+  .sect h3 { margin: 0 0 2px; font-size: 13px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; font-variant: small-caps; }
+  .sect .note { font-size: 11.5px; font-style: italic; color: var(--ink2); margin: 0 0 12px; max-width: 92ch; }
+
+  .sig { display: grid; grid-template-columns: 190px 1fr; gap: 4px 10px; align-items: center; }
+  .sig .nm { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sig .nm i { display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 1px; vertical-align: 1px; }
+  .sigrow { display: flex; gap: 2px; align-items: center; flex-wrap: nowrap; overflow: hidden; }
+  .sq {
+    width: 26px; height: 19px; border-radius: 1px; flex: none;
+    font-family: var(--mono); font-size: 7px; letter-spacing: .01em;
+    color: #fdfaf3; display: flex; align-items: center; justify-content: center;
+    border: 1px solid transparent;
+  }
+  .sq.inset { background: transparent !important; border: 1px dotted currentColor; }
+  .sq.matched { outline: 1.5px solid var(--ink); outline-offset: 1px; }
+  .sq .t { opacity: .9; }
+
+  .pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 8px; }
+  .pair {
+    border: 1px solid var(--rule); background: var(--paper2); border-radius: 2px; padding: 9px 10px;
+    text-align: left;
+  }
+  .pair:hover { border-color: var(--rule2); background: #fffdf7; }
+  .pair .top { display: flex; align-items: baseline; gap: 8px; }
+  .pair .sc { margin-left: auto; font-family: var(--mono); font-size: 11px; }
+  .pair .who { font-size: 12px; }
+  .pair .ex { font-size: 10.5px; color: var(--ink2); font-style: italic; margin-top: 4px; line-height: 1.35; }
+  .bar2 { display: flex; height: 3px; margin-top: 7px; background: rgba(139,122,99,.16); }
+  .bar2 span { height: 100%; }
+
+  .cmp { border: 1px solid var(--rule2); background: var(--paper2); border-radius: 2px; padding: 12px 14px; margin-top: 10px; }
+  .cmp h4 { margin: 0 0 2px; font-weight: 400; font-size: 14px; }
+  .cmp .sub { font-size: 10.5px; color: var(--muted); letter-spacing: .04em; }
+  .cmpscores { display: flex; gap: 18px; margin: 10px 0 12px; }
+  .cmpscores div { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .cmpscores b { display: block; font-size: 16px; letter-spacing: 0; color: var(--ink); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .cmpline { display: grid; grid-template-columns: 150px 1fr; gap: 8px; align-items: center; margin-bottom: 6px; }
+  .cmpline .nm { font-size: 11px; }
+  .chipset { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 9px; }
+  .tchip {
+    font-size: 9.5px; padding: 2px 6px; border: 1px solid var(--rule2); border-radius: 999px;
+    color: var(--ink2); background: #fffdf8;
+  }
+  .tchip.shared { border-color: var(--ink2); color: var(--ink); }
+  .tchip.miss { color: var(--muted); border-style: dashed; }
+
+  table.grammar { border-collapse: collapse; font-size: 11px; }
+  table.grammar td, table.grammar th { text-align: left; padding: 3px 14px 3px 0; font-weight: 400; }
+  table.grammar th { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--rule); }
+  table.grammar td.n { font-variant-numeric: tabular-nums; color: var(--ink2); }
+  table.grammar tr:hover td { background: rgba(255,253,248,.7); }
+  .arrow { color: var(--muted); padding: 0 4px; }
+
+  .acts { display: grid; grid-template-columns: 190px repeat(5, minmax(60px, 1fr)) 44px; gap: 5px 8px; align-items: end; }
+  .acts .hd { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: center; padding-bottom: 2px; }
+  .acts .hd.nm { text-align: left; }
+  .actbar { display: flex; flex-direction: column-reverse; height: 30px; border-bottom: 1px solid var(--rule2); }
+  .actbar span { display: block; }
+  .acts .tot { font-size: 9.5px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* ---------- drawer ---------- */
+  #scrim {
+    position: fixed; inset: 0; background: rgba(34,28,21,.18); z-index: 48;
+    opacity: 0; pointer-events: none; transition: opacity .18s;
+  }
+  #scrim.on { opacity: 1; pointer-events: auto; }
+  #drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: 404px; max-width: 92vw; z-index: 50;
+    background: #fcf8f0; border-left: 1px solid var(--rule2);
+    box-shadow: -24px 0 60px -40px rgba(50,35,15,.8);
+    transform: translateX(102%); transition: transform .2s ease;
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+  #drawer.on { transform: translateX(0); }
+  .dr-top { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--rule); position: sticky; top: 0; background: #fcf8f0; z-index: 3; }
+  .dr-top .x { margin-left: auto; font-size: 19px; line-height: 1; color: var(--ink2); padding: 0 4px; }
+  .dr-nav { display: flex; gap: 4px; }
+  .dr-nav button { border: 1px solid var(--rule2); border-radius: 2px; padding: 2px 7px; font-size: 12px; color: var(--ink2); }
+  .dr-nav button:hover { border-color: var(--ink2); color: var(--ink); }
+  .dr-body { padding: 0 16px 34px; }
+  .dr-plate { margin: 12px 0 0; border: 1px solid var(--rule2); background: #fdfaf3; }
+  .dr-plate svg, .dr-plate img { display: block; width: 100%; height: auto; color: var(--ink); }
+  .dr-plate { overflow: hidden; display: block; }
+  .plcap { display: block; border: 1px solid var(--rule2); border-top: none; background: #f6eedd; padding: 8px 10px; font-size: 10.5px; line-height: 1.5; color: var(--ink2); }
+  .plcap b { font-weight: 400; font-style: italic; }
+  .plcap a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .plcap .lic { display: block; margin-top: 4px; font-size: 8.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .dr-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
+  .tag { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; padding: 2px 6px; border: 1px solid var(--rule2); border-radius: 2px; color: var(--ink2); }
+  .tag.tr { border-color: currentColor; }
+  .dr-body h2 { margin: 10px 0 3px; font-size: 20px; font-weight: 400; line-height: 1.15; }
+  .dr-body .chapname { font-size: 11px; font-style: italic; color: var(--ink2); }
+  .dr-body .desc { font-size: 13px; line-height: 1.5; margin: 12px 0 0; }
+  .dr-sec { margin-top: 18px; border-top: 1px solid var(--rule); padding-top: 9px; }
+  .dr-sec .k { font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .dr-sec .v { font-size: 12px; line-height: 1.45; margin-top: 4px; }
+  .dr-sec .v .wk { font-style: italic; }
+  .srcbox { background: #f4ebdc; border-left: 2px solid var(--rule2); padding: 8px 10px; margin-top: 6px; font-size: 11.5px; line-height: 1.45; }
+  .srcbox .st { display: inline-block; font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; margin-top: 5px; padding: 1px 5px; border: 1px solid currentColor; border-radius: 1px; }
+  .srcbox .st.sourced { color: #3c5c46; }
+  .srcbox .st.ai { color: #8d3a31; }
+  .srcbox .st.gap { color: #8b7a63; }
+  .promptbox { font-family: var(--mono); font-size: 10px; line-height: 1.5; color: var(--ink2); background: #f7f1e5; border: 1px dashed var(--rule2); padding: 8px; margin-top: 6px; white-space: pre-wrap; }
+  .neigh { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
+  .neigh button { text-align: left; font-size: 11.5px; color: var(--ink2); border-bottom: 1px dotted var(--rule); padding: 3px 0; }
+  .neigh button:hover { color: var(--ink); border-bottom-color: var(--ink2); }
+  .footnote { padding: 22px; font-size: 10.5px; color: var(--muted); line-height: 1.5; max-width: 96ch; }
+  .footnote b { font-weight: 400; color: var(--ink2); }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brandrow">
+    <div class="brand">
+      <h1>The <em>Panel</em> Atlas</h1>
+      <p>A comparative morphology of sacred narrative — how a life is cut into chapters, and how chapters are cut into scenes.</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="counts" id="counts"></div>
+    <nav class="tabs" id="tabs">
+      <button class="tab on" data-view="board">Board</button>
+      <button class="tab" data-view="taxonomy">Taxonomy</button>
+      <button class="tab" data-view="patterns">Patterns</button>
+    </nav>
+  </div>
+  <div class="filterbar" id="filterbar"></div>
+</header>
+
+<main>
+  <section id="view-board">
+    <div id="board"></div>
+    <div class="footnote" id="boardnote"></div>
+  </section>
+
+  <section id="view-taxonomy" class="hidden">
+    <div class="panel-head">
+      <h2>The scene vocabulary</h2>
+      <p>A working taxonomy, not a canon. Every panel in the atlas is filed under exactly one type; the types are grouped into seven families that follow the shape of a life rather than a genre.</p>
+    </div>
+    <div class="taxwrap" id="tax"></div>
+    <div class="matrixwrap">
+      <div class="sect" style="margin-top:22px;border-top:none">
+        <h3>Coverage by tradition</h3>
+        <p class="note">Counts of every scene type across the six traditions. Rows that light up across the whole table are the candidates for a shared grammar; rows concentrated in one column are the local idioms. Click a row to filter the board by that type.</p>
+      </div>
+      <div id="taxmatrix"></div>
+    </div>
+  </section>
+
+  <section id="view-patterns" class="hidden">
+    <div class="panel-head">
+      <h2>Patterns, order, structure</h2>
+      <p>Everything below is computed from the panel data, not written by hand. Change the archive and the readings change with it.</p>
+    </div>
+    <div class="pwrap" id="patterns"></div>
+  </section>
+</main>
+
+<div id="scrim"></div>
+<aside id="drawer" aria-hidden="true">
+  <div class="dr-top">
+    <div class="dr-nav">
+      <button id="drprev" title="Previous panel">‹</button>
+      <button id="drnext" title="Next panel">›</button>
+    </div>
+    <span class="smallcaps" id="drkind">Panel</span>
+    <button class="x" id="drclose" title="Close">×</button>
+  </div>
+  <div class="dr-body" id="drbody"></div>
+</aside>
+
+<script>
+/* =====================================================================
+   THE PANEL ATLAS — data model
+   ---------------------------------------------------------------------
+   Tradition -> Figure -> Chapter -> Panel
+   Panel = one scene, plate, and its place in a controlled vocabulary.
+
+   Panel tuple:
+     title, typeId, chapter(1-based), mode, beat, description,
+     source, medium, art, motifs, note
+     mode: 'spine' (plot) | 'inset' (parable / teaching aside)
+     beat: 'call' | 'test' | 'turn' | 'crisis' | 'glory'
+     art:  'sourced' (an extant work is cited) | 'ai' | 'gap'
+   ===================================================================== */
+
+const TRAD = {
+  christianity: { key: 'christianity', name: 'Christianity', short: 'Chr', hue: '#8e3b32' },
+  buddhism:     { key: 'buddhism',     name: 'Buddhism',     short: 'Bud', hue: '#b8791f' },
+  judaism:      { key: 'judaism',      name: 'Judaism',      short: 'Jud', hue: '#3d5a8a' },
+  islam:        { key: 'islam',        name: 'Islam',        short: 'Isl', hue: '#2c7561' },
+  persian:      { key: 'persian',      name: 'Persian & Zoroastrian', short: 'Per', hue: '#6f4a86' },
+  antiquity:    { key: 'antiquity',    name: 'Egypt & Mesopotamia',    short: 'Ant', hue: '#6a6153' }
+};
+const TRAD_ORDER = ['christianity', 'buddhism', 'judaism', 'islam', 'persian', 'antiquity'];
+
+const FAMILIES = [
+  { id: 'vocation',  label: 'Vocation & Departure',  hue: 'var(--f-vocation)',  gloss: 'How a story starts: a summons, a revelation, a renunciation, a road.' },
+  { id: 'formation', label: 'Formation & Trial',     hue: 'var(--f-formation)', gloss: 'The middle of the beginning: instruction, adversary, ordeal, withdrawal.' },
+  { id: 'encounter', label: 'Encounter & Contest',   hue: 'var(--f-encounter)', gloss: 'The social engine: strangers, hosts, rivals, magistrates, recognition.' },
+  { id: 'wonder',    label: 'Wonder',                hue: 'var(--f-wonder)',    gloss: 'Signs that exceed nature, usually addressed to a crowd or a rival.' },
+  { id: 'discourse', label: 'Discourse & Parable',   hue: 'var(--f-discourse)', gloss: 'Speech as event: sermon, inset tale, prayer, law, rebuke.' },
+  { id: 'passion',   label: 'Passion & Martyrdom',   hue: 'var(--f-passion)',   gloss: 'The crisis sequence: accusation, betrayal, interrogation, death, lament.' },
+  { id: 'glory',     label: 'Glory & Cult',          hue: 'var(--f-glory)',     gloss: 'What happens after death, and how a story becomes a place or a feast.' }
+];
+
+const TYPES = [
+  { id: 'vocation.call',        fam: 'vocation',  code: 'CAL', label: 'The Call',            def: 'A summons that redirects a life, often against the recipient\'s plans.' },
+  { id: 'vocation.theophany',   fam: 'vocation',  code: 'THE', label: 'Theophany',           def: 'The divine breaks in directly — voice, light, fire, angel.' },
+  { id: 'vocation.renunciation',fam: 'vocation',  code: 'REN', label: 'Renunciation',        def: 'A deliberate public surrender of status, goods or family.' },
+  { id: 'vocation.departure',   fam: 'vocation',  code: 'DEP', label: 'Departure',           def: 'A journey that is also a break: exile, migration, flight, search.' },
+  { id: 'vocation.consecration',fam: 'vocation',  code: 'CON', label: 'Consecration',        def: 'Naming, anointing or setting apart for a role.' },
+
+  { id: 'formation.instruction',fam: 'formation', code: 'INS', label: 'Instruction',         def: 'Teaching received from a master, an elder or a text.' },
+  { id: 'formation.temptation', fam: 'formation', code: 'TEM', label: 'Temptation',          def: 'An adversary offers a shortcut; a test of desire or fear.' },
+  { id: 'formation.trial',      fam: 'formation', code: 'TRI', label: 'Ordeal',              def: 'An imposed trial — labour, vigil, fasting, endurance.' },
+  { id: 'formation.seclusion',  fam: 'formation', code: 'SEC', label: 'Seclusion',           def: 'Withdrawal to cave, desert, cell or mountain.' },
+  { id: 'formation.dream',      fam: 'formation', code: 'DRM', label: 'Dream & Vision',      def: 'Information arrives by night that could not arrive by day.' },
+  { id: 'formation.doubt',      fam: 'formation', code: 'DBT', label: 'Doubt',               def: 'The interior crisis: despair, dryness, a refused omen.' },
+
+  { id: 'encounter.stranger',   fam: 'encounter', code: 'STR', label: 'The Stranger',        def: 'Meeting someone whose status is unknown or marginal.' },
+  { id: 'encounter.hospitality',fam: 'encounter', code: 'HOS', label: 'Hospitality',         def: 'A gift of food, shelter or welcome that binds the plot.' },
+  { id: 'encounter.disputation',fam: 'encounter', code: 'DSP', label: 'Disputation',         def: 'A contest of arguments, usually staged before an audience.' },
+  { id: 'encounter.challenge',  fam: 'encounter', code: 'CHA', label: 'Challenge',           def: 'Trial by combat, contest or riddle against a named rival.' },
+  { id: 'encounter.authority',  fam: 'encounter', code: 'AUT', label: 'Confronting Power',   def: 'Confrontation with a ruler, a court or an institution.' },
+  { id: 'encounter.recognition',fam: 'encounter', code: 'REC', label: 'Recognition',         def: 'A revelation of identity — the hinge of most plots.' },
+
+  { id: 'wonder.healing',       fam: 'wonder',    code: 'HEA', label: 'Healing',             def: 'Restoration of the body, with a crowd as witness.' },
+  { id: 'wonder.provision',     fam: 'wonder',    code: 'PRO', label: 'Provision',           def: 'Food, water or supply produced where there is none.' },
+  { id: 'wonder.nature',        fam: 'wonder',    code: 'NAT', label: 'Mastery of Nature',   def: 'Command over storm, sea, fire, beasts or crops.' },
+  { id: 'wonder.exorcism',      fam: 'wonder',    code: 'EXO', label: 'Deliverance',         def: 'Expulsion of a possessing or oppressive power.' },
+  { id: 'wonder.raising',       fam: 'wonder',    code: 'RAI', label: 'Raising the Dead',    def: 'A return from death, granted to or by the protagonist.' },
+  { id: 'wonder.portent',       fam: 'wonder',    code: 'POR', label: 'Portent',             def: 'A sign in the sky, the elements or the body.' },
+
+  { id: 'discourse.sermon',     fam: 'discourse', code: 'SER', label: 'Sermon',              def: 'Public teaching addressed to a crowd.' },
+  { id: 'discourse.parable',    fam: 'discourse', code: 'PAR', label: 'Parable',             def: 'An inset tale whose point is analogical, not biographical.' },
+  { id: 'discourse.prayer',     fam: 'discourse', code: 'PRA', label: 'Prayer',              def: 'Speech addressed to the divine, often at a turning point.' },
+  { id: 'discourse.law',        fam: 'discourse', code: 'LAW', label: 'Ordinance',           def: 'Covenant, rule or rite that outlives the story.' },
+  { id: 'discourse.prophecy',   fam: 'discourse', code: 'PRP', label: 'Rebuke & Prophecy',   def: 'A denunciation or prediction that reinterprets the crisis.' },
+
+  { id: 'passion.accusation',   fam: 'passion',   code: 'ACC', label: 'Accusation',          def: 'A charge is made public and the plot turns adversarial.' },
+  { id: 'passion.betrayal',     fam: 'passion',   code: 'BET', label: 'Betrayal',            def: 'A trusted intimate hands the protagonist over.' },
+  { id: 'passion.trial',        fam: 'passion',   code: 'TRL', label: 'Interrogation',       def: 'Questioning by an authority that has already decided.' },
+  { id: 'passion.torture',      fam: 'passion',   code: 'TOR', label: 'Torture',             def: 'Pain inflicted as spectacle, or as refusal of assent.' },
+  { id: 'passion.execution',    fam: 'passion',   code: 'EXE', label: 'Martyrdom',           def: 'The death itself, usually staged and witnessed.' },
+  { id: 'passion.lament',       fam: 'passion',   code: 'LAM', label: 'Lament & Burial',     def: 'Grief, deposition or procession after the death.' },
+
+  { id: 'glory.apotheosis',     fam: 'glory',     code: 'APO', label: 'Apotheosis',          def: 'Translation to another order — heaven, paradise, the rank of the dead.' },
+  { id: 'glory.resurrection',   fam: 'glory',     code: 'RES', label: 'Return',              def: 'A renewed return from death, cosmic or bodily.' },
+  { id: 'glory.cult',           fam: 'glory',     code: 'CUL', label: 'Shrine & Feast',      def: 'A place, relic, feast or pilgrimage fixes the story in the world.' },
+  { id: 'glory.posthumous',     fam: 'glory',     code: 'POT', label: 'Posthumous Miracle',  def: 'A wonder performed after death, often at a tomb.' },
+  { id: 'glory.patronage',      fam: 'glory',     code: 'PAT', label: 'Patronage',           def: 'The figure becomes an advocate for a place, trade or illness.' }
+];
+
+const TYPE = {};
+TYPES.forEach(function (t) { t.famLabel = (FAMILIES.find(function (f) { return f.id === t.fam; }) || {}).label; TYPE[t.id] = t; });
+const FAM = {};
+FAMILIES.forEach(function (f) { FAM[f.id] = f; });
+
+const P = function (title, type, ch, mode, beat, desc, src, medium, art, motifs, note) {
+  return { title: title, type: type, ch: ch, mode: mode, beat: beat, desc: desc, src: src, medium: medium, art: art, motifs: motifs || [], note: note || '' };
+};
+const F = function (id, name, kind, tr, dates, region, corpus, blurb, chapters, pan) {
+  return { id: id, name: name, kind: kind, tr: tr, dates: dates, region: region, corpus: corpus, blurb: blurb, chapters: chapters, pan: pan };
+};
+
+const FIGURES = [
+F("christ", "Jesus of Nazareth", "prophet", "christianity", "c. 4 BCE – 30 CE", "Galilee & Judaea",
+  "Gospels of Mark, Matthew, Luke and John; apocryphal infancy gospels",
+  "The canonical life-cycle against which almost every later Christian saint-biography is measured: a compressed arc of announcement, testing, public wonder, and a Passion that inverts into glory.",
+  ["Announcement & Birth", "The Ministry Opens", "Teaching & Wonders", "Passion", "Resurrection & Sending"],
+  [
+    P("Annunciation to the Shepherds", "wonder.portent", 1, "spine", "call", "A night sky breaks open above the fields; the messenger names the child and gives the sign by which he will be found.", "Luke 2:8–20", "text", "ai", ["light", "night"]),
+    P("Baptism in the Jordan", "vocation.theophany", 1, "spine", "call", "John plunges him under the river; the heavens open, the Spirit descends as a dove, and a voice names him Son.", "Mark 1:9–11", "mosaic", "sourced", ["water", "light"], "Baptism of Christ, mosaic, Neon Baptistery, Ravenna, c. 451–75."),
+    P("Temptation in the Wilderness", "formation.temptation", 2, "spine", "test", "Forty days of fasting, then three propositions — bread, a leap from the temple, the kingdoms of the world — each answered with scripture.", "Matthew 4:1–11", "panel-painting", "sourced", ["adversary", "food", "mountain"], "Duccio, Temptation of Christ, Maestà, Siena, 1308–11."),
+    P("Calling of the Fishermen", "vocation.call", 2, "spine", "call", "On the shore he calls two brothers from their nets; they leave the boat and the father standing in it.", "Mark 1:16–20", "mosaic", "sourced", ["water", "journey"], "Calling of Peter and Andrew, Sant'Apollinare Nuovo, Ravenna, c. 520."),
+    P("Sermon on the Mount", "discourse.sermon", 2, "spine", "turn", "The beatitudes are pronounced from a hillside to a crowd that includes the poor, the mourning and the persecuted.", "Matthew 5–7", "fresco", "sourced", ["mountain", "light"], "Cosimo Rosselli, Sermon on the Mount, Sistine Chapel, 1481–82."),
+    P("Parable of the Sower", "discourse.parable", 3, "inset", "turn", "Seed falls on the path, on rock, among thorns and on good soil — four fates for one word, explained only to the inner circle.", "Mark 4:1–20", "text", "ai", ["earth", "food"]),
+    P("Feeding of the Five Thousand", "wonder.provision", 3, "spine", "turn", "Five loaves and two fish circulate among a hillside crowd until twelve baskets of fragments remain.", "John 6:1–14", "mosaic", "sourced", ["food", "multitude"], "Multiplication of the Loaves, Sant'Apollinare Nuovo, Ravenna, c. 520."),
+    P("Healing of the Paralytic", "wonder.healing", 3, "spine", "turn", "A roof is broken open to lower a stretcher; the cure is announced first as forgiveness, which is the scandal.", "Mark 2:1–12", "fresco", "gap", ["body"]),
+    P("Stilling of the Storm", "wonder.nature", 3, "spine", "turn", "The boat ships water while he sleeps; a word flattens the sea and the disciples ask who this is.", "Mark 4:35–41", "mosaic", "gap", ["water", "storm"]),
+    P("Entry into Jerusalem", "encounter.recognition", 3, "spine", "turn", "A donkey, cloaks on the road, palms and a shouted psalm turn a provincial arrival into a claim on the city.", "Matthew 21:1–11", "fresco", "sourced", ["animal", "multitude"], "Giotto, Entry into Jerusalem, Scrovegni Chapel, Padua, c. 1305."),
+    P("The Last Supper", "discourse.law", 4, "spine", "turn", "Bread and cup are given as body and blood, with a betrayal announced at the same table.", "Luke 22:14–23", "fresco", "sourced", ["food", "blood"], "Leonardo, Last Supper, Santa Maria delle Grazie, Milan, 1495–98."),
+    P("Agony in the Garden", "discourse.prayer", 4, "spine", "crisis", "Sweat like blood, a prayer to be spared, and disciples asleep three times over.", "Luke 22:39–46", "panel-painting", "sourced", ["night", "blood"], "Giovanni Bellini, Agony in the Garden, National Gallery, London, c. 1459."),
+    P("Betrayal and Arrest", "passion.betrayal", 4, "spine", "crisis", "A kiss identifies him in the dark; a sword takes an ear; the disciples scatter.", "Mark 14:43–52", "fresco", "sourced", ["night", "garment"], "Giotto, Betrayal of Christ, Scrovegni Chapel, c. 1305."),
+    P("Trial before Pilate", "passion.trial", 4, "spine", "crisis", "The governor finds no fault, washes his hands, and yields to the crowd's choice.", "Matthew 27:11–26", "mosaic", "sourced", ["water", "multitude"], "Christ before Pilate, Sant'Apollinare Nuovo, Ravenna, c. 520."),
+    P("Flagellation", "passion.torture", 4, "spine", "crisis", "Bound to a column and beaten, in a Roman interior with a distant, indifferent authority.", "John 19:1", "panel-painting", "sourced", ["blood"], "Piero della Francesca, Flagellation of Christ, Urbino, c. 1470."),
+    P("Crucifixion", "passion.execution", 4, "spine", "crisis", "Between two thieves, with the charge posted above and the women standing at a distance.", "Luke 23:33–49", "manuscript", "sourced", ["light", "blood", "garment"], "Crucifixion, Rabula Gospels, fol. 13r, Zagba, 586 (Florence, Laurentian Library)."),
+    P("Lamentation and Entombment", "passion.lament", 4, "spine", "crisis", "The body is taken down and held; the grief is given the whole frame before the stone is rolled.", "Mark 15:42–47", "fresco", "sourced", ["body", "earth"], "Giotto, Lamentation, Scrovegni Chapel, c. 1305."),
+    P("Resurrection and Empty Tomb", "glory.resurrection", 5, "spine", "glory", "The stone moved, the linen folded, and — in the earliest ending — only fear, because no one is there.", "Mark 16:1–8", "panel-painting", "sourced", ["light", "garment"], "Piero della Francesca, Resurrection, Sansepolcro, c. 1465."),
+    P("Ascension", "glory.apotheosis", 5, "spine", "glory", "He rises out of their sight with a gesture of blessing; the mother and the disciples look up.", "Acts 1:6–11", "manuscript", "sourced", ["light", "mountain"], "Ascension, Rabula Gospels, fol. 13v, 586."),
+    P("Pentecost", "wonder.portent", 5, "spine", "glory", "Tongues of fire settle on each head; the disciples speak and every listener hears his own language.", "Acts 2:1–13", "icon", "gap", ["fire", "light"])
+  ]),
+
+F("francis", "Francis of Assisi", "saint", "christianity", "1181–1226", "Umbria",
+  "Celano, Vita Prima; Bonaventure, Legenda Maior; Fioretti di San Francesco",
+  "The most fully illustrated saint-cycle in the West: a merchant's son whose conversion is staged as a series of public renunciations, ending in a body marked like the crucified.",
+  ["Conversion", "The Order", "La Verna", "Transitus"],
+  [
+    P("Dream of the Palace at Spoleto", "formation.dream", 1, "spine", "call", "A voice in a dream asks whether the servant or the master is worth following; the armoury he was riding toward loses its glamour.", "Celano, Vita Prima I.3", "fresco", "sourced", ["dream", "garment"], "Legend of St Francis, Upper Church, Assisi, c. 1290s."),
+    P("The Leper by the Road", "encounter.stranger", 1, "spine", "call", "He turns his horse aside, dismounts and embraces a leper; what had been bitterness becomes sweetness.", "Celano, Vita Prima I.5", "fresco", "ai", ["body", "light"]),
+    P("The Crucifix Speaks at San Damiano", "vocation.call", 1, "spine", "call", "Before a painted crucifix in a ruined chapel he hears ‘rebuild my house’; he takes the command literally and begins begging stones.", "Celano, Vita Prima I.6", "fresco", "sourced", ["light", "wood"], "Miracle of the Crucifix of San Damiano, Assisi."),
+    P("Renunciation before the Bishop", "vocation.renunciation", 1, "spine", "test", "He strips in the public square, returns money and clothes to his father, and is covered by the bishop's cloak.", "Celano, Vita Prima I.15", "fresco", "sourced", ["garment", "earth"], "Renunciation of Worldly Goods, Upper Church, Assisi."),
+    P("Sermon to the Birds", "wonder.nature", 2, "spine", "turn", "Birds gather and stay silent for the sermon, then rise at his blessing in the sign of the cross.", "Fioretti, ch. 16", "fresco", "sourced", ["animal", "light"], "Preaching to the Birds, Upper Church, Assisi."),
+    P("The Wolf of Gubbio", "encounter.challenge", 2, "spine", "turn", "A pact is negotiated between a man-eating wolf and a besieged town; the wolf takes food from the street and is mourned when it dies.", "Fioretti, ch. 21", "fresco", "ai", ["animal", "food"]),
+    P("Canticle of the Creatures", "discourse.prayer", 2, "inset", "turn", "A vernacular hymn in which sun, moon, wind, water, fire, earth and finally death are named as siblings.", "Celano, Vita Prima II.213", "manuscript", "gap", ["light", "earth", "water"]),
+    P("The Stigmata at La Verna", "wonder.portent", 3, "spine", "crisis", "After a vision of a seraph, wounds of the Passion appear in his hands, feet and side; he hides them for the rest of his life.", "Bonaventure, Legenda Maior XIII", "fresco", "sourced", ["light", "blood"], "Stigmatisation of St Francis, Upper Church, Assisi."),
+    P("Transitus: Death and the Larks", "glory.apotheosis", 4, "spine", "glory", "He dies singing on a borrowed bed of ashes; a flock of larks circles the cell.", "Celano, Vita Prima III.110", "fresco", "sourced", ["animal", "earth"], "Death of St Francis, Upper Church, Assisi."),
+    P("Apparition at Arles", "glory.posthumous", 4, "spine", "glory", "While a brother preaches, the dead founder appears at the door and blesses the community.", "Celano, Vita Prima III.122", "fresco", "sourced", ["light"], "Bardi Chapel, Santa Croce, Florence, c. 1320.")
+  ]),
+
+F("catherine", "Catherine of Alexandria", "martyr", "christianity", "4th c. (legendary)", "Alexandria & Sinai",
+  "Golden Legend; Greek and Latin Passio; Byzantine synaxaria",
+  "A princess-martyr whose legend is built almost entirely out of debate: the wheel is an afterthought to an argument she wins, and the shrine is a mountain.",
+  ["Learning", "The Disputation", "The Wheel", "Sinai"],
+  [
+    P("The Mystic Marriage", "formation.dream", 1, "inset", "call", "A vision gives the child a ring from Christ; the scene is a favourite of later altarpieces rather than of the earliest passio.", "Golden Legend, ‘St Catherine’", "panel-painting", "ai", ["dream", "garment"]),
+    P("Refusal to Sacrifice", "encounter.authority", 1, "spine", "call", "She interrupts an imperial sacrifice, refuses the altar, and challenges the emperor to a debate.", "Golden Legend", "fresco", "ai", ["fire"]),
+    P("Disputation with the Philosophers", "encounter.disputation", 2, "spine", "test", "Fifty rhetoricians are summoned to refute her; she converts them, and they are burned.", "Golden Legend", "fresco", "ai", ["fire", "light"]),
+    P("The Empress Converted", "encounter.recognition", 2, "spine", "turn", "Faustina visits the cell at night with the commander Porphyrius; both are converted and later killed.", "Golden Legend", "fresco", "gap", ["night", "light"]),
+    P("The Breaking Wheel", "passion.torture", 3, "spine", "crisis", "Four wheels studded with iron are prepared; they shatter at her touch and the splinters kill the executioners.", "Golden Legend", "manuscript", "sourced", ["fire", "blood"], "St Catherine window, Chartres Cathedral, c. 1210–20."),
+    P("Beheading", "passion.execution", 3, "spine", "crisis", "The third attempt succeeds outside the walls; the legend keeps the wheel as her emblem even though the sword kills her.", "Golden Legend", "panel-painting", "gap", ["blood"]),
+    P("Milk from the Wound", "wonder.portent", 3, "spine", "crisis", "Instead of blood, milk flows from the neck, and the crowd collects it as a relic.", "Golden Legend", "panel-painting", "ai", ["blood", "body"]),
+    P("Translation to Sinai", "glory.apotheosis", 4, "spine", "glory", "Angels carry the body to a peak; the monastery built below becomes her principal shrine and a pilgrimage terminus.", "Golden Legend; Sinai tradition", "icon", "sourced", ["mountain", "light"], "St Catherine, icon, Monastery of St Catherine, Sinai.")
+  ]),
+
+F("buddha", "Siddhārtha Gautama", "teacher", "buddhism", "c. 5th–4th c. BCE", "Magadha, Gangetic plain",
+  "Lalitavistara; Aśvaghoṣa, Buddhacarita; Pali Nikāyas",
+  "The paradigm of the conquest biography: the same plot is carved at Sanchi, painted at Borobudur and recited in the canon, with the assault of Māra as its hinge.",
+  ["Descent & Birth", "The Four Sights", "Awakening", "Turning the Wheel", "Parinirvāṇa"],
+  [
+    P("Māyā's Dream of the Elephant", "formation.dream", 1, "spine", "call", "The queen dreams that a white elephant enters her side; interpreters read it as the birth of one who will turn the wheel or renounce the world.", "Lalitavistara ch. 6", "relief", "sourced", ["dream", "animal"], "Dream of Māyā, Amaravati, 2nd c. CE (British Museum)."),
+    P("Birth in the Lumbini Grove", "wonder.portent", 1, "spine", "call", "Born standing from his mother's side, he takes seven steps and is bathed by the gods.", "Lalitavistara ch. 7", "relief", "sourced", ["water", "light"], "Birth of the Buddha, Gandhāran schist relief, 2nd–3rd c."),
+    P("The Four Sights", "encounter.recognition", 2, "spine", "test", "Sheltered in the palace, he is shown an old man, a sick man, a corpse and an ascetic; the fourth supplies the answer to the first three.", "Buddhacarita III–V", "relief", "gap", ["body", "earth"]),
+    P("The Great Departure", "vocation.renunciation", 2, "spine", "test", "He leaves the palace at night on Kaṇṭhaka, looks once at the sleeping city, and cuts his hair at the river.", "Buddhacarita VI", "relief", "sourced", ["night", "animal", "journey"], "Great Departure, east torana, Great Stūpa, Sanchi, 1st c. BCE."),
+    P("Sujātā's Milk Rice", "encounter.hospitality", 2, "spine", "turn", "A village woman's offering restores the strength he had spent on austerities; the five ascetics leave him in disgust.", "Lalitavistara ch. 25", "sculpture", "ai", ["food", "water"]),
+    P("The Assault of Māra", "formation.temptation", 3, "spine", "crisis", "Armies, storms and three daughters — desire, aversion and fear — are thrown at him under the tree; the earth bears witness.", "Lalitavistara ch. 21; Buddhacarita XIII", "relief", "sourced", ["adversary", "storm", "earth"], "Lalitavistara reliefs, Borobudur, 9th c."),
+    P("Awakening under the Bodhi Tree", "glory.apotheosis", 3, "spine", "glory", "Three watches of the night: former lives, the death and rebirth of beings, the destruction of the taints.", "Buddhacarita XIV", "sculpture", "ai", ["night", "tree"]),
+    P("The First Sermon at Sarnath", "discourse.sermon", 4, "spine", "turn", "To the five who left him he sets out the middle way, the four truths and the eightfold path; the wheel begins to turn.", "Dhammacakkappavattana Sutta, SN 56.11", "sculpture", "sourced", ["light", "animal"], "Dharmachakra-pravartana, Sarnath, Gupta period, 5th c."),
+    P("Kisā Gotamī and the Mustard Seed", "discourse.parable", 4, "inset", "turn", "A grieving mother is told to find a mustard seed from a house where no one has died; she buries her child and takes the robe.", "Dhammapada Commentary", "manuscript", "ai", ["food", "earth"]),
+    P("Parinirvāṇa at Kuśinagara", "passion.lament", 5, "spine", "glory", "He dies between two sal trees, gods and monks mourn, and the relics are divided among eight kingdoms.", "Mahāparinibbāna Sutta, DN 16", "relief", "sourced", ["tree", "body", "light"], "Parinirvāṇa, Gandhāran relief, 2nd–3rd c.")
+  ]),
+
+F("milarepa", "Milarepa", "saint", "buddhism", "1040–1123", "Tibet",
+  "Tsangnyön Heruka, Life of Milarepa; Hundred Thousand Songs",
+  "A counter-model to the Buddha: the saint begins as a murderer, and the path is a debt paid in labour to a teacher who refuses to be kind.",
+  ["Black Magic", "The Ordeal", "Caves & Songs", "Transitus"],
+  [
+    P("The Hailstorm", "wonder.nature", 1, "spine", "call", "Sent home by his mother to take revenge on the relatives who dispossessed them, he brings down hail and kills.", "Life of Milarepa, ch. 3", "painting", "ai", ["storm", "earth"]),
+    P("Remorse and the Search for a Teacher", "vocation.call", 1, "spine", "call", "Terror at his own power drives him to seek a master who can teach a way out of its consequences.", "Life, ch. 4", "painting", "ai", ["fire", "dream"]),
+    P("Marpa's Towers", "formation.trial", 2, "spine", "test", "He is made to build a tower, demolish it, carry the stones back and build again — before any instruction is given.", "Life, ch. 5", "painting", "ai", ["earth", "garment"]),
+    P("The Four Ordeals", "formation.instruction", 2, "spine", "test", "Initiation is completed only after the body has been broken by labour; then the transmission is given in a single night.", "Life, ch. 5", "painting", "gap", ["body", "light"]),
+    P("Flight to the Caves", "formation.seclusion", 3, "spine", "turn", "He abandons the valleys for Lachi and Drakar Taso, living on nettles until his skin turns green.", "Life, chs. 6–7", "painting", "ai", ["mountain", "food"]),
+    P("The Demons of the Cave", "encounter.challenge", 3, "spine", "crisis", "He cannot expel the demons by meditation; when he stops resisting and offers his body, they dissolve.", "Hundred Thousand Songs", "painting", "ai", ["adversary", "body"]),
+    P("The Song of the Snow Range", "discourse.prayer", 3, "inset", "turn", "Songs are the teaching form: doctrine is delivered as verse to shepherds, nuns and hunters who ask questions.", "Hundred Thousand Songs", "manuscript", "ai", ["light", "mountain"]),
+    P("Death and the Rain of Flowers", "glory.apotheosis", 4, "spine", "glory", "He dies seated in meditation; the body does not decay and flowers fall in the valley.", "Life, ch. 12", "painting", "ai", ["light", "body"])
+  ]),
+
+F("moses", "Moses", "prophet", "judaism", "c. 13th c. BCE (traditional)", "Egypt, Sinai & Moab",
+  "Exodus, Numbers, Deuteronomy; Dura-Europos frescoes; Passover Haggadah",
+  "The founding prophet type: exposed infant, call at a burning thornbush, contest with a king, law at a mountain, and a death outside the promised land.",
+  ["Egypt & Flight", "The Exodus", "Sinai", "Wilderness & Nebo"],
+  [
+    P("The Basket on the Nile", "wonder.portent", 1, "spine", "call", "The child is set adrift to escape the decree and found by Pharaoh's daughter, who hires his own mother to nurse him.", "Exodus 2:1–10", "fresco", "sourced", ["water", "child"], "Dura-Europos synagogue, west wall, 3rd c."),
+    P("The Burning Bush", "vocation.theophany", 1, "spine", "call", "A thornbush burns without being consumed; he is told to remove his sandals and given a name that is not a name.", "Exodus 3:1–15", "fresco", "sourced", ["fire", "mountain"], "Dura-Europos synagogue, west wall, 3rd c."),
+    P("Contest with Pharaoh's Magicians", "encounter.challenge", 2, "spine", "test", "Staffs become serpents and water becomes blood; the court magicians match the first signs and lose at the third.", "Exodus 7:8–13", "fresco", "gap", ["serpent", "water"]),
+    P("The Plague of Darkness", "wonder.portent", 2, "spine", "crisis", "The tenth sign passes over marked doors and kills the firstborn of Egypt; the night is instituted as a perpetual feast.", "Exodus 12:1–32", "manuscript", "ai", ["night", "blood"]),
+    P("Crossing the Sea", "wonder.nature", 2, "spine", "crisis", "A wind all night drives the water back; the people cross on dry ground and the chariots are taken by the returning sea.", "Exodus 14:21–31", "fresco", "sourced", ["water", "storm", "journey"], "Crossing of the Red Sea, Dura-Europos synagogue."),
+    P("Manna and the Quail", "wonder.provision", 3, "spine", "test", "Bread appears with the dew and must be gathered daily; hoarded manna rots by morning.", "Exodus 16", "fresco", "ai", ["food", "earth"]),
+    P("Water from the Rock", "wonder.nature", 3, "spine", "test", "At Meribah he strikes the rock and water comes out; the act costs him entry to the land.", "Numbers 20:2–13", "fresco", "gap", ["water", "mountain"]),
+    P("The Sinai Theophany", "vocation.theophany", 3, "spine", "turn", "Thunder, smoke and a boundary drawn around the mountain; the people stand at a distance and ask for a mediator.", "Exodus 19–20", "fresco", "gap", ["fire", "mountain"]),
+    P("The Golden Calf", "discourse.prophecy", 4, "spine", "crisis", "He comes down with the tablets to a festival of a cast calf, breaks them, grinds the calf to powder and makes the people drink it.", "Exodus 32", "fresco", "ai", ["fire", "earth"]),
+    P("The Shining Face and the Veil", "glory.apotheosis", 4, "spine", "glory", "After the second tablets his face shines; he wears a veil except when he speaks with God.", "Exodus 34:29–35", "sculpture", "sourced", ["light", "garment"], "Michelangelo, Moses, San Pietro in Vincoli, Rome, 1513–15."),
+    P("Death on Mount Nebo", "passion.lament", 4, "spine", "glory", "He sees the land from the ridge, dies there, and is buried in a grave no one knows; the story ends on an unfulfilled promise.", "Deuteronomy 34", "fresco", "gap", ["mountain", "earth"])
+  ]),
+
+F("esther", "Esther", "hero", "judaism", "5th c. BCE (setting)", "Susa, Persia",
+  "Megillat Esther; Greek additions; illuminated megillot",
+  "A court narrative with no divine intervention on the page: the reversal is engineered by banquets, timing and a queen who speaks only twice.",
+  ["The Court", "The Decree", "The Reversal", "Purim"],
+  [
+    P("Vashti Refuses", "encounter.authority", 1, "inset", "call", "A queen is summoned to display her beauty at a banquet and refuses; her removal opens the search for a replacement.", "Esther 1:10–22", "manuscript", "ai", ["garment"]),
+    P("Esther Taken to the Palace", "vocation.call", 1, "spine", "call", "Chosen from the harem, she keeps her lineage secret on her cousin's instruction.", "Esther 2:8–20", "panel-painting", "ai", ["garment"]),
+    P("Mordecai Uncovers the Plot", "encounter.recognition", 2, "spine", "test", "An assassination plot is overheard at the gate and recorded in a chronicle that will be read aloud at exactly the right moment.", "Esther 2:21–23", "manuscript", "gap", ["book"]),
+    P("Haman's Decree", "passion.accusation", 2, "spine", "crisis", "A lot is cast, a date is fixed, and an edict of extermination is sealed with the king's ring.", "Esther 3", "manuscript", "ai", ["earth", "book"]),
+    P("Mordecai in Sackcloth", "passion.lament", 2, "spine", "crisis", "The city mourns at the gate; the cousins communicate only through a messenger and a copy of the decree.", "Esther 4:1–8", "panel-painting", "ai", ["garment", "earth"]),
+    P("Esther's Fast and Prayer", "discourse.prayer", 3, "inset", "turn", "Three days without food, then the famous line: if I perish, I perish.", "Esther 4:15–17 (LXX additions)", "manuscript", "sourced", ["food", "light"], "Illuminated Esther scroll, 17th–18th c."),
+    P("Approaching the Throne", "encounter.authority", 3, "spine", "turn", "She enters unsummoned, touches the golden sceptre, and invites the king and Haman to a banquet — then to a second one.", "Esther 5", "panel-painting", "ai", ["garment", "food"]),
+    P("Haman Unmasked at the Banquet", "encounter.recognition", 3, "spine", "turn", "The plea for her people is made, Haman is named, and he is hanged on the gallows he built for Mordecai.", "Esther 7", "fresco", "gap", ["food", "tree"]),
+    P("The Reversal and Purim", "glory.cult", 4, "spine", "glory", "The decree is countermanded, and the fourteenth and fifteenth of Adar are fixed as days of feasting and gifts.", "Esther 9", "manuscript", "ai", ["food", "light"])
+  ]),
+
+F("muhammad", "Muḥammad", "prophet", "islam", "570–632", "Mecca & Medina",
+  "Qur'an; Ibn Hishām, Sīra; al-Ṭabarī; Siyer-i Nebi (1595)",
+  "The sīra is structured as a sequence of contested spaces — cave, house, cave again, oasis, city — each one either a scene of revelation or a scene of migration.",
+  ["Revelation", "Persecution & Hijra", "The Night Journey", "Return & Farewell"],
+  [
+    P("The Cave of Ḥirāʾ", "vocation.theophany", 1, "spine", "call", "A retreat on the mountain is interrupted by a command to recite; he returns home shaking and is wrapped in a cloak.", "Ibn Hishām, Sīra; Q 96", "manuscript", "sourced", ["mountain", "light"], "Siyer-i Nebi, Istanbul, 1595 (Topkapı Palace)."),
+    P("The First Believers", "encounter.recognition", 1, "spine", "call", "A small circle — wife, cousin, friend, a young boy — accepts the message before it is preached in public.", "Ibn Hishām, Sīra", "manuscript", "gap", ["light"]),
+    P("Persecution in Mecca", "passion.torture", 2, "spine", "crisis", "Slaves and the poor are tortured in the open; a boy is killed; the community is told to endure.", "Ibn Hishām, Sīra", "painting", "ai", ["blood", "earth"]),
+    P("The Hijra and the Cave of Thawr", "vocation.departure", 2, "spine", "turn", "Two men hide in a cave while pursuers stand at the mouth; a spider's web and a dove's nest are the sign of safety.", "Ibn Hishām, Sīra", "manuscript", "sourced", ["animal", "night", "journey"], "Siyer-i Nebi, Istanbul, 1595."),
+    P("The Night Journey and Ascension", "glory.apotheosis", 3, "spine", "turn", "A winged steed carries him to Jerusalem and then through the heavens, where the prayers are fixed at five.", "Q 17:1; Ibn Hishām; Miʿrājnāma", "manuscript", "sourced", ["light", "animal"], "Miʿrājnāma, Herat, 1436 (Bibliothèque nationale de France)."),
+    P("The Covenant of Medina", "discourse.law", 3, "spine", "turn", "A written agreement binds the emigrants, the helpers and the Jewish tribes into one community with separate law.", "Ibn Hishām, Sīra", "manuscript", "gap", ["book"]),
+    P("The Cleansing of the Kaʿba", "encounter.authority", 4, "spine", "turn", "He returns to Mecca with a thousand men, declares a general amnesty, and clears the sanctuary of images.", "Ibn Hishām, Sīra", "manuscript", "sourced", ["light"], "Siyer-i Nebi, Istanbul, 1595."),
+    P("The Farewell Sermon", "discourse.sermon", 4, "spine", "glory", "On the plain of ʿArafa he abolishes usury and blood-feud, and names the standing of women and of the nations before God.", "Ibn Hishām, Sīra", "manuscript", "ai", ["mountain", "light"]),
+    P("Death and the Green Dome", "glory.cult", 4, "spine", "glory", "He dies in ʿĀʾisha's room and is buried where he died; the shrine becomes the second city of the tradition.", "Ibn Hishām, Sīra", "manuscript", "gap", ["light"])
+  ]),
+
+F("husayn", "Ḥusayn ibn ʿAlī", "martyr", "islam", "626–680", "Karbalāʾ, Iraq",
+  "Balādhurī, Ansāb al-Ashrāf; Maqtal al-Ḥusayn; taʿziyeh tradition",
+  "A passion narrative in the strict sense: a small caravan, a besieged camp, a sequence of named deaths, and a ritual that re-enacts the order every year.",
+  ["Departure", "Karbalāʾ", "ʿĀshūrāʾ", "Remembrance"],
+  [
+    P("Refusal of Allegiance", "encounter.authority", 1, "spine", "call", "He declines to ratify the succession of Yazīd and leaves Medina for Mecca, then for Iraq.", "Balādhurī, Ansāb al-Ashrāf", "painting", "ai", ["garment"]),
+    P("The Caravan to Kūfa", "vocation.departure", 1, "spine", "call", "Forty-four riders and their families cross the desert on the strength of letters that will be repudiated before they arrive.", "Maqtal al-Ḥusayn", "painting", "ai", ["journey", "earth"]),
+    P("Water Denied", "formation.trial", 2, "spine", "crisis", "The Euphrates is sealed; the camp is cut off from water in the heat, and the children begin to die.", "Maqtal al-Ḥusayn", "painting", "ai", ["water", "child"]),
+    P("The Night Before ʿĀshūrāʾ", "discourse.prayer", 2, "spine", "crisis", "He releases his companions from their oath and extinguishes the lamps so that those who leave may do so unseen; none leave.", "Maqtal al-Ḥusayn", "painting", "gap", ["night", "fire"]),
+    P("ʿAbbās at the River", "passion.execution", 3, "spine", "crisis", "The half-brother who carries the standard reaches the water, fills a skin for the children, and loses both arms before it is spilled.", "Maqtal al-Ḥusayn", "painting", "ai", ["water", "blood", "body"]),
+    P("The Death of ʿAlī Akbar", "passion.lament", 3, "spine", "crisis", "The eldest son, who resembles the Prophet, is sent out to fight and is brought back dead; the father catches the blood in his hands.", "Maqtal al-Ḥusayn", "painting", "gap", ["blood", "body"]),
+    P("The Martyrdom of Ḥusayn", "passion.execution", 3, "spine", "crisis", "He is struck down in the dust, the camp is plundered, and the head is carried to Kūfa and then to Damascus.", "Maqtal al-Ḥusayn", "painting", "sourced", ["earth", "blood"], "Taʿziyeh performance convention (painted curtain)."),
+    P("The Captives' Procession", "passion.lament", 3, "spine", "crisis", "The women and the surviving son are marched in chains; a sermon in the governor's court reverses the accusation.", "Maqtal; Ibn al-Athīr", "painting", "ai", ["garment", "earth"]),
+    P("Arbaʿīn at Karbalāʾ", "glory.cult", 4, "spine", "glory", "Forty days after the death the pilgrimage is made; the ritual re-enacts a fixed order of water, standard, dust and lament.", "Shiʿa liturgical tradition", "painting", "ai", ["earth", "water", "light"])
+  ]),
+
+F("zarathustra", "Zarathustra", "prophet", "persian", "2nd–1st mill. BCE (disputed)", "Iranian plateau",
+  "Gāthās; Avesta; Dēnkard 7; Zartosht-nāma",
+  "The prophet whose biography is mostly reconstructed from liturgy: the Gāthās give the experience, the later Dēnkard supplies the scenes.",
+  ["Birth Signs", "The Revelation", "The Adversary", "The Teaching"],
+  [
+    P("The Child Who Laughed", "wonder.portent", 1, "spine", "call", "The newborn laughs aloud; hostile attempts on his life are defeated one after another by signs.", "Dēnkard 7", "painting", "ai", ["child", "light"]),
+    P("The Vision at the River", "vocation.theophany", 2, "spine", "call", "At dawn by the Dāityā he is met by a radiant being who leads him into the presence of Ahura Mazdā.", "Gāthās 43; Dēnkard 7", "painting", "ai", ["water", "light"]),
+    P("The Seven Enquiries", "formation.instruction", 2, "spine", "test", "The questions put to the god are answered through the Amesha Spentas, who are at once aspects of the divine and the order of creation.", "Gāthās 44–45", "painting", "gap", ["fire", "light"]),
+    P("Ahriman's Assault", "formation.temptation", 3, "spine", "test", "The adversary offers the prophet dominion if he will abjure the good religion; the refusal is the founding act of the tradition.", "Dēnkard 7", "painting", "ai", ["adversary", "fire"]),
+    P("The Gāthās Sung", "discourse.prayer", 3, "spine", "turn", "The revelation is delivered as verse of great formal difficulty — the prophet's own voice, preserved as liturgy.", "Gāthās", "manuscript", "gap", ["music", "light"]),
+    P("Before King Vištāspa", "encounter.authority", 4, "spine", "test", "The court is won over after the king's own wise men are out-argued; the new religion becomes a royal one.", "Dēnkard 7", "painting", "ai", ["fire", "book"]),
+    P("Good Thoughts, Good Words, Good Deeds", "discourse.law", 4, "spine", "turn", "Three formulas summarise the ethics; they are recited as a creed rather than expounded as narrative.", "Avestan creed (Fravarānē)", "manuscript", "ai", ["light", "fire"]),
+    P("Death and the Činvat Bridge", "glory.apotheosis", 4, "spine", "glory", "At the bridge the soul meets the reckoning of its own deeds, appearing as a beautiful or a hideous figure.", "Dādestān ī Dēnīg; Ardā Wirāz Nāmag", "painting", "ai", ["light", "body"]),
+    P("The Renovation", "glory.resurrection", 4, "inset", "glory", "At the end of time a saviour figure completes the defeat of evil and the dead are raised for a final judgement.", "Gāthās 43; Bundahišn", "painting", "ai", ["fire", "light"])
+  ]),
+
+F("rostam", "Rostam", "hero", "persian", "legendary", "Sīstān & Iran",
+  "Firdawsī, Shāhnāma; Shāhnāma of Shah Tahmasp (c. 1525–35)",
+  "A hero-cycle rather than a saint's life: seven ordeals borrowed from an older Iranian model, then an ending that punishes the hero's own pride.",
+  ["Birth", "The Seven Trials", "Pride", "The Fall"],
+  [
+    P("Birth of Rostam", "wonder.portent", 1, "spine", "call", "A child of enormous size is born by caesarean section after the Simurgh's feather is burned for counsel.", "Shāhnāma, ‘Zāl and Rudāba’", "painting", "sourced", ["animal", "child"], "Shāhnāma of Shah Tahmasp, Tabriz, c. 1525–35."),
+    P("Rakhsh Chosen", "encounter.recognition", 1, "spine", "test", "Among a herd of horses only one stallion lets the boy mount; he is named Rakhsh and becomes a partner rather than a mount.", "Shāhnāma", "painting", "ai", ["animal"]),
+    P("Ordeal of the Lion", "encounter.challenge", 2, "spine", "test", "The horse kills a lion while the hero sleeps; the trial is won by the animal and the hero's luck.", "Shāhnāma, Haft Khān", "painting", "sourced", ["animal", "night"], "Rostam Sleeps while Rakhsh Fights the Lion, Tahmasp Shāhnāma."),
+    P("Ordeal of the Dragon", "encounter.challenge", 2, "spine", "test", "A dragon that speaks only when it is nearly killed; each time the horse wakes him it saves the fight.", "Shāhnāma, Haft Khān", "painting", "ai", ["serpent", "night"]),
+    P("The White Dīv", "encounter.challenge", 2, "spine", "crisis", "The seventh ordeal: the demon's cave is reached after a night of darkness, and its blood becomes a river.", "Shāhnāma, Haft Khān", "painting", "sourced", ["adversary", "blood", "mountain"], "Rostam Slays the White Dīv, Tahmasp Shāhnāma."),
+    P("Rescue of Bīzhan", "encounter.recognition", 2, "spine", "turn", "A prisoner in a pit is hauled out by the hero disguised as a merchant; the rescue is staged as a trick, not a battle.", "Shāhnāma, ‘Bīzhan and Manīzha’", "painting", "ai", ["earth"]),
+    P("Rostam and Sohrāb", "encounter.recognition", 3, "spine", "crisis", "Father and son fight three times without knowing each other; the armband is seen only after the fatal wound.", "Shāhnāma, ‘Rostam and Sohrāb’", "painting", "sourced", ["blood", "garment"], "Rostam and Sohrāb, Tahmasp Shāhnāma."),
+    P("The Pride of Rostam", "formation.doubt", 3, "spine", "crisis", "The hero mocks his half-brother and refuses an omen; the epic treats the refusal as the beginning of the end.", "Shāhnāma", "painting", "gap", ["light"]),
+    P("The Pit of Spears", "passion.betrayal", 4, "spine", "crisis", "Shaghd lures him into a pit of spikes; the hero dies by treachery and the Simurgh's feather cannot save him.", "Shāhnāma, ‘The Death of Rostam’", "painting", "ai", ["blood", "animal"])
+  ]),
+
+F("osiris", "Osiris", "deity", "antiquity", "mythic", "Abydos & the Nile",
+  "Plutarch, De Iside et Osiride; Pyramid Texts; Book of the Dead",
+  "The oldest complete death-and-return plot in the archive: a king killed by kin, dismembered, searched for, reassembled — the pattern later reused for grain gods and martyrs alike.",
+  ["Kingship", "The Murder", "The Search", "Restoration"],
+  [
+    P("The Good King", "discourse.law", 1, "spine", "call", "He teaches agriculture and law and is remembered as a civilising ruler, which is what makes him worth envying.", "Plutarch, De Iside 13", "relief", "ai", ["earth", "food"]),
+    P("The Chest at the Banquet", "passion.betrayal", 2, "spine", "crisis", "A coffin fitted to his measure is offered as a game; he lies in it, the lid closes, and it is set on the river.", "Plutarch, De Iside 13", "relief", "gap", ["water"]),
+    P("Dismemberment and Scattering", "passion.execution", 2, "spine", "crisis", "The body is cut into fourteen parts and dispersed across the nomes, each of which later claims a relic.", "Plutarch, De Iside 18", "relief", "ai", ["body", "water", "earth"]),
+    P("Isis Searches the Delta", "vocation.departure", 2, "spine", "crisis", "She wanders the marshes with the child Horus, recovering the parts and burying each where it is found.", "Plutarch, De Iside 15–18", "relief", "ai", ["water", "child", "journey"]),
+    P("Horus in the Marshes", "formation.seclusion", 3, "spine", "test", "The child is hidden among the papyrus and bitten by a serpent; his mother's healing is the first of many cures.", "Papyrus Turin; Metternich Stela", "relief", "gap", ["serpent", "child", "water"]),
+    P("The Tribunal of the Gods", "encounter.disputation", 3, "spine", "turn", "Seth contests the inheritance before the assembly; the verdict is delayed, reversed and finally won by Horus.", "Plutarch, De Iside 19; Papyrus Chester Beatty", "relief", "ai", ["light"]),
+    P("The Restoration", "glory.resurrection", 4, "spine", "glory", "Reassembled by Isis and Anubis, he is not returned to life but made king of the dead.", "Pyramid Texts; Book of the Dead", "relief", "ai", ["body", "light"]),
+    P("Abydos and the Mystery Play", "glory.cult", 4, "spine", "glory", "An annual ritual re-enacts the murder, search and restoration; the god's death becomes a public, repeatable sequence.", "Abydos stelae; Ikhernofret inscription", "relief", "sourced", ["light", "earth"], "Osiris chapel reliefs, Temple of Seti I, Abydos, 13th c. BCE."),
+    P("Horus Avenges His Father", "encounter.challenge", 4, "spine", "turn", "The long combat with Seth ends in judgement rather than victory; the kingdom is divided and then reunited.", "Contendings of Horus and Seth", "relief", "ai", ["adversary", "blood"])
+  ]),
+
+F("gilgamesh", "Gilgamesh", "hero", "antiquity", "c. 2100–1200 BCE", "Uruk, Mesopotamia",
+  "Standard Babylonian Epic; Sumerian Gilgamesh poems; Assyrian and Babylonian reliefs",
+  "The one hero in the set with no cult: the plot is entirely about the failure of the quest, which makes it the control case for every apotheosis in the atlas.",
+  ["The Tyrant", "The Forest", "The Bull", "The Search", "The Return"],
+  [
+    P("The Tyrant of Uruk", "encounter.authority", 1, "spine", "call", "He takes sons for labour and daughters for himself; the gods are petitioned by the city, not by the hero.", "Epic of Gilgamesh I", "relief", "ai", ["earth"]),
+    P("Enkidu Made from Clay", "wonder.portent", 1, "spine", "call", "A wild man is shaped to match him; the counterweight is created before the friendship is.", "Epic of Gilgamesh I", "relief", "sourced", ["earth", "animal"], "Gilgamesh and Enkidu plaque, terracotta, 2nd mill. BCE (British Museum)."),
+    P("The Wrestling at the Gate", "encounter.challenge", 2, "spine", "test", "They fight to a standstill and become inseparable; the contest ends in an embrace rather than a victory.", "Epic of Gilgamesh II", "relief", "gap", ["body"]),
+    P("The Cedar Forest and Humbaba", "encounter.challenge", 2, "spine", "test", "The guardian is defeated with the help of the sun god; the forest is cut and floated downriver for the walls of Uruk.", "Epic of Gilgamesh V", "relief", "sourced", ["tree", "adversary"], "Humbaba mask, terracotta, Sippar, 2nd mill. BCE (British Museum)."),
+    P("Ishtar's Offer and the Bull of Heaven", "formation.temptation", 3, "spine", "turn", "The goddess offers marriage and is refused with a list of her discarded lovers; the bull sent in revenge is killed.", "Epic of Gilgamesh VI", "relief", "ai", ["animal", "adversary"]),
+    P("The Death of Enkidu", "passion.lament", 3, "spine", "crisis", "The friend dies of a wasting illness as the price of the bull; the hero's first response is a refusal to accept it.", "Epic of Gilgamesh VII", "relief", "ai", ["body", "earth"]),
+    P("The Search for Utnapishtim", "vocation.departure", 4, "spine", "crisis", "He crosses the mountain of darkness and the waters of death to ask the one man who was given eternal life.", "Epic of Gilgamesh IX–X", "relief", "gap", ["mountain", "water", "journey"]),
+    P("The Flood Recounted", "discourse.parable", 4, "inset", "crisis", "An inset tale explains the deluge and the secret of the gods; it does not give the hero what he came for.", "Epic of Gilgamesh XI", "relief", "ai", ["water", "storm"]),
+    P("The Plant of Youth and the Serpent", "formation.trial", 4, "spine", "crisis", "A plant that restores youth is stolen by a serpent while he bathes; the loss is reported without consolation.", "Epic of Gilgamesh XI", "relief", "ai", ["serpent", "water", "tree"]),
+    P("The Walls of Uruk", "encounter.recognition", 5, "spine", "glory", "He returns with nothing and shows the boatman the walls: the only immortality on offer is the work.", "Epic of Gilgamesh XI", "relief", "gap", ["earth", "light"])
+  ])
+];
+</script>
+<script>
+/* ---- period plates: verified Commons objects (generated by tools/embed.mjs) ---- */
+const PLATES = {
+  "christ-17":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Dura_Europos_baptistry_women_at_the_tomb.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Dura_Europos_baptistry_women_at_the_tomb.jpg",o:"Dura Europos baptistry women at the tomb",a:"photograph by Marsyas ; unknown painter",l:"Public domain",w:1173,h:556},
+  "christ-10":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/S._Apollinare_Nuovo_Last_Supper.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:S._Apollinare_Nuovo_Last_Supper.jpg",o:"S. Apollinare Nuovo Last Supper",d:"6th century",l:"Public domain",w:456,h:456},
+  "christ-6":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/S._Apollinare_Nuovo_Bread_and_Fish.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:S._Apollinare_Nuovo_Bread_and_Fish.jpg",o:"S. Apollinare Nuovo Bread and Fish",d:"6th century",l:"Public domain",w:850,h:806},
+  "christ-7":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/S._Apollinare_Nuovo_Paralitico.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:S._Apollinare_Nuovo_Paralitico.jpg",o:"S. Apollinare Nuovo Paralitico",d:"6th century",l:"Public domain",w:1989,h:1359},
+  "francis-0":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Giotto_di_Bondone_-_Legend_of_St_Francis_-_3._Dream_of_the_Palace_-_WGA09120.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Giotto_di_Bondone_-_Legend_of_St_Francis_-_3._Dream_of_the_Palace_-_WGA09120.jpg",o:"Legend of St Francis: 3. Dream of the Palace",d:"between 1297 and 1299",l:"Public domain",w:973,h:1001},
+  "francis-2":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Giotto_di_Bondone_-_Legend_of_St_Francis_-_4._Miracle_of_the_Crucifix_-_WGA09122.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Giotto_di_Bondone_-_Legend_of_St_Francis_-_4._Miracle_of_the_Crucifix_-_WGA09122.jpg",o:"Legend of St Francis: 4. Miracle of the Crucifix",d:"between 1297 and 1299",l:"Public domain",w:956,h:1001},
+  "francis-3":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Giotto_di_Bondone_-_Legend_of_St_Francis_-_5._Renunciation_of_Wordly_Goods_-_WGA09123.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Giotto_di_Bondone_-_Legend_of_St_Francis_-_5._Renunciation_of_Wordly_Goods_-_WGA09123.jpg",o:"Renunciation of Wordly Goods",d:"1295",a:"Giotto",l:"Public domain",w:890,h:1001},
+  "francis-4":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Giotto_di_Bondone_-_Legend_of_St_Francis_-_15._Sermon_to_the_Birds_-_WGA09139.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Giotto_di_Bondone_-_Legend_of_St_Francis_-_15._Sermon_to_the_Birds_-_WGA09139.jpg",o:"Legend of St Francis: 15. Sermon to the Birds",d:"between 1297 and 1299",l:"Public domain",w:850,h:1105},
+  "francis-9":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Giotto_di_Bondone_-_Legend_of_St_Francis_-_18._Apparition_at_Arles_-_WGA09143.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Giotto_di_Bondone_-_Legend_of_St_Francis_-_18._Apparition_at_Arles_-_WGA09143.jpg",o:"Legend of St Francis: 18. Apparition at Arles",d:"between 1297 and 1300",l:"Public domain",w:983,h:1001},
+  "francis-7":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Giotto_di_Bondone_-_Legend_of_St_Francis_-_19._Stigmatization_of_St_Francis_-_WGA09145.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Giotto_di_Bondone_-_Legend_of_St_Francis_-_19._Stigmatization_of_St_Francis_-_WGA09145.jpg",o:"Legend of St Francis: 19. Stigmatization of St Francis",d:"between 1297 and 1300",l:"Public domain",w:959,h:1001},
+  "francis-8":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Giotto_di_Bondone_-_Legend_of_St_Francis_-_20._Death_and_Ascension_of_St_Francis_-_WGA09146.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Giotto_di_Bondone_-_Legend_of_St_Francis_-_20._Death_and_Ascension_of_St_Francis_-_WGA09146.jpg",o:"Legend of St Francis: 20. Death and Ascension of St Francis",d:"1300",l:"Public domain",w:933,h:1001},
+  "christ-1":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Baptistery.Arians.Entire.Mosaic.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Baptistery.Arians.Entire.Mosaic.jpg",o:"Baptistery.Arians.Entire.Mosaic",a:"St1hart",l:"CC BY 3.0",w:4535,h:3023},
+  "buddha-0":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Dream_Queen_Maya_BM_OA_1932.7-9.1.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Dream_Queen_Maya_BM_OA_1932.7-9.1.jpg",o:"Dream Queen Maya BM OA 1932.7-9.1",a:"Marie-Lan Nguyen",l:"Public domain",w:3884,h:2580},
+  "buddha-6":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Four_Scenes_from_the_Life_of_the_Buddha_-_Enlightenment_-_Kushan_dynasty%2C_late_2nd_to_early_3rd_century_AD%2C_Gandhara%2C_schist_-_Freer_Gallery_of_Art_-_DSC05124.JPG?width=960",p:"https://commons.wikimedia.org/wiki/File:Four_Scenes_from_the_Life_of_the_Buddha_-_Enlightenment_-_Kushan_dynasty,_late_2nd_to_early_3rd_century_AD,_Gandhara,_schist_-_Freer_Gallery_of_Art_-_DSC05124.JPG",o:"Four Scenes from the Life of the Buddha - Enlightenment - Kushan dynasty, late 2nd to early 3rd century AD, Gandhara, schist - Freer Gallery of Art - DSC05124",a:"Daderot",l:"CC0",w:4320,h:3240},
+  "catherine-4":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Heures_d'%C3%89tienne_Chevalier_-_Martyre_de_sainte_Catherine.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Heures_d%27%C3%89tienne_Chevalier_-_Martyre_de_sainte_Catherine.jpg",o:"Martyre de sainte Catherine, miniature extraite des Heures d’Étienne Chevalier.",d:"circa 1452-1460",a:"Jean Fouquet",l:"Public domain",w:437,h:600},
+  "buddha-5":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Mara's_Attack%2C_Gandhara%2C_3rd_century_AD%2C_schist_-_Ethnological_Museum%2C_Berlin_-_DSC01622.JPG?width=960",p:"https://commons.wikimedia.org/wiki/File:Mara%27s_Attack,_Gandhara,_3rd_century_AD,_schist_-_Ethnological_Museum,_Berlin_-_DSC01622.JPG",o:"Mara's Attack, Gandhara, 3rd century AD, schist - Ethnological Museum, Berlin - DSC01622",a:"Daderot",l:"CC0",w:3893,h:3434},
+  "buddha-1":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Birth_of_the_Buddha_Shakyamuni._Gandhara.Met.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Birth_of_the_Buddha_Shakyamuni._Gandhara.Met.jpg",o:"Birth of the Buddha Shakyamuni. Gandhara.Met",a:"Ismoon (talk)",l:"CC BY-SA 4.0",w:3421,h:2578},
+  "christ-18":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Rabbula_Gospels_Folio_13v_Ascension.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Rabbula_Gospels_Folio_13v_Ascension.jpg",o:"Rabbula Gospels Folio 13v Ascension",d:"550",l:"Public domain",w:1101,h:1362},
+  "christ-15":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Vangeli_di_Rabbula%2C_Biblioteca_Medicea_Laurenziana%2C_Cod._Plut._I%2C_56%2C_fol._13r.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Vangeli_di_Rabbula,_Biblioteca_Medicea_Laurenziana,_Cod._Plut._I,_56,_fol._13r.jpg",o:"Vangeli di Rabbula, Biblioteca Medicea Laurenziana, Cod. Plut. I, 56, fol. 13r",d:"6th century",a:"Gennadii Saus i Segura",l:"Public domain",w:4687,h:5500},
+  "buddha-3":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Departure_of_the_Buddha%2C_Gandhara_School_of_Art%2C_circa_100-200_CE%2C_Schist%2C_housed_in_the_V%26A_Museum_%2C_London.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:The_Great_Departure_of_the_Buddha,_Gandhara_School_of_Art,_circa_100-200_CE,_Schist,_housed_in_the_V%26A_Museum_,_London.jpg",o:"The Great Departure of the Buddha, Gandhara School of Art, circa 100-200 CE, Schist, housed in the V&A Museum , London",a:"SpeakingArch",l:"CC BY-SA 4.0",w:1200,h:1200},
+  "moses-8":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Dura_Europos_fresco_worshipping_gold_calf.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Dura_Europos_fresco_worshipping_gold_calf.jpg",o:"Dura Europos fresco worshipping gold calf",d:"244-256 CE",a:"made by photographer Becklectic",l:"Public domain",w:1024,h:633},
+  "moses-0":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Dura_Europos_fresco_Moses_from_river.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Dura_Europos_fresco_Moses_from_river.jpg",o:"Dura Europos fresco Moses from river",d:"244–255 CE",l:"Public domain",w:1064,h:662},
+  "moses-4":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Dura_Europos_fresco_Jews_cross_Red_Sea.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Dura_Europos_fresco_Jews_cross_Red_Sea.jpg",o:"Dura Europos fresco Jews cross Red Sea",d:"244-256 CE",a:"made by photographer Becklectic",l:"Public domain",w:1024,h:629},
+  "zarathustra-1":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/AhuraMazda_Ardeshir.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:AhuraMazda_Ardeshir.jpg",o:"AhuraMazda Ardeshir",a:"Mario Biondi, writer",l:"CC BY 2.5",w:1024,h:650},
+  "muhammad-4":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Miraj_by_Sultan_Muhammad.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Miraj_by_Sultan_Muhammad.jpg",o:"The ascent of Muhammad to heaven (mi'rāj)",d:"between 1539 and 1543",a:"Possibly Sultan Muhammad",l:"Public domain",w:4346,h:6285},
+  "husayn-6":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Brooklyn_Museum_-_Battle_of_Karbala_-_Abbas_Al-Musavi_-_overall.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Battle_of_Karbala_-_Abbas_Al-Musavi_-_overall.jpg",o:"Battle of Karbala",d:"between 1868 and 1933",a:"Abbas Al-Musavi",l:"Public domain",w:1536,h:826},
+  "gilgamesh-7":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/British_Museum_Flood_Tablet_1.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:British_Museum_Flood_Tablet_1.jpg",o:"British Museum Flood Tablet 1",a:"Photograph by Mike Peel (www.mikepeel.net).",l:"CC BY-SA 4.0",w:2493,h:2686},
+  "muhammad-0":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Mohammed_receiving_revelation_from_the_angel_Gabriel.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Mohammed_receiving_revelation_from_the_angel_Gabriel.jpg",o:"Mohammed receiving revelation from the angel Gabriel",d:"1307",l:"Public domain",w:720,h:542},
+  "osiris-7":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Abydos_Tempelrelief_Sethos_I._36.JPG?width=960",p:"https://commons.wikimedia.org/wiki/File:Abydos_Tempelrelief_Sethos_I._36.JPG",o:"Abydos Tempelrelief Sethos I. 36",a:"Olaf Tausch",l:"CC BY 3.0",w:4344,h:3256},
+  "osiris-5":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/The_judgement_of_the_dead_in_the_presence_of_Osiris.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:The_judgement_of_the_dead_in_the_presence_of_Osiris.jpg",o:"Papyrus of Hunefer",d:"circa 1275 BCE",a:"Hunefer",l:"Public domain",w:2446,h:1112},
+  "buddha-9":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Gandhara%2C_morte_di_buddha%2C_100-300.JPG?width=960",p:"https://commons.wikimedia.org/wiki/File:Gandhara,_morte_di_buddha,_100-300.JPG",o:"Gandhara, morte di buddha, 100-300",a:"sailko",l:"CC BY-SA 3.0",w:1879,h:2043},
+  "gilgamesh-3":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Tablet_V_of_the_Epic_of_Gilgamesh.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Tablet_V_of_the_Epic_of_Gilgamesh.jpg",o:"Tablet V of the Epic of Gilgamesh",a:"Osama Shukir Muhammed Amin FRCP(Glasg)",l:"CC BY-SA 4.0",w:2705,h:3497},
+  "rostam-6":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Sohrab_and_Rostam_fighting_(TMoCA).png?width=960",p:"https://commons.wikimedia.org/wiki/File:Sohrab_and_Rostam_fighting_(TMoCA).png",o:"Suhrab overthrows Rustam in their second combat",d:"circa 1522",l:"Public domain",w:311,h:430},
+  "gilgamesh-1":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Fragment_of_Tablet_II_of_the_Epic_of_Gilgamesh._Old-Babylonian_period%2C_from_southern_Iraq._Sulaymaniyah_Museum%2C_Iraqi_Kurdistan.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Fragment_of_Tablet_II_of_the_Epic_of_Gilgamesh._Old-Babylonian_period,_from_southern_Iraq._Sulaymaniyah_Museum,_Iraqi_Kurdistan.jpg",o:"Fragment of Tablet II of the Epic of Gilgamesh. Old-Babylonian period, from southern Iraq. Sulaymaniyah Museum, Iraqi Kurdistan",a:"Osama Shukir Muhammed Amin FRCP(Glasg)",l:"CC BY-SA 4.0",w:3993,h:3571},
+  "milarepa-0":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Milarepa_thangka.JPG?width=960",p:"https://commons.wikimedia.org/wiki/File:Milarepa_thangka.JPG",o:"Milarepa thangka",l:"Public domain",w:443,h:537},
+  "esther-6":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Ahasuerus_Dura_Europos.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Ahasuerus_Dura_Europos.jpg",o:"Ahasuerus Dura Europos",d:"3rd century",l:"CC0",w:348,h:612},
+  "buddha-7":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Buddha_preaching_his_First_Sermon_(Sarnath).jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Buddha_preaching_his_First_Sermon_(Sarnath).jpg",o:"Buddha preaching his First Sermon (Sarnath)",a:"Daya Ram Sahni (16 December 1879 – 7 March 1939)",l:"Public domain",w:624,h:1075},
+  "moses-1":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Moses_and_Burning_Bush_Dura_Europos.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Moses_and_Burning_Bush_Dura_Europos.jpg",o:"Moses and Burning Bush Dura Europos",d:"3rd Century C.E.",l:"Public domain",w:695,h:992},
+  "rostam-0":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/The_birth_of_Rustam%2C_signed_Hajji_Muhammad%2C_Safavid_Iran%2C_from_a_manuscript_dated_1685-6.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:The_birth_of_Rustam,_signed_Hajji_Muhammad,_Safavid_Iran,_from_a_manuscript_dated_1685-6.jpg",o:"The birth of Rustam, signed Hajji Muhammad, Safavid Iran, from a manuscript dated 1685-6",d:"1685-1686",a:"Christies.com",l:"Public domain",w:3200,h:2354},
+  "rostam-4":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/The_Slaying_of_the_White_Div_by_Rostam.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:The_Slaying_of_the_White_Div_by_Rostam.jpg",o:"The Slaying of the White Div by Rostam",d:"1440s",a:"Timurid court of Herat.",l:"Public domain",w:555,h:918},
+  "muhammad-8":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Muhammad_ibn_Sulayman_al-Jazuli_-_Right_Side_of_a_Double-page_Composition_Featuring_the_Mosque_Compound_in_Medina_with_the_Tombs_of_Muhammad%2C_Abu_Bakr%2C_and_'Umar_-_Walters_W58315B_-_Full_Page.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Muhammad_ibn_Sulayman_al-Jazuli_-_Right_Side_of_a_Double-page_Composition_Featuring_the_Mosque_Compound_in_Medina_with_the_Tombs_of_Muhammad,_Abu_Bakr,_and_%27Umar_-_Walters_W58315B_-_Full_Page.jpg",o:"Right Side of a Double-page Composition Featuring the Mosque Compound in Medina with the Tombs of Muhammad, Abu Bakr, and 'Umar",d:"11th century AH/AD 17th century",a:"Muhammad al-Jazuli",l:"Public domain",w:1171,h:1800},
+  "muhammad-6":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Siyer-i_Nebi_-_Muhammad_bei_der_Befreiung_Mekkas.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Siyer-i_Nebi_-_Muhammad_bei_der_Befreiung_Mekkas.jpg",o:"Siyer-i Nebi - Muhammad bei der Befreiung Mekkas",d:"circa 1594",a:"Lütfi Abdullah",l:"Public domain",w:544,h:813},
+  "husayn-4":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Abbas_ibn_Ali.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Abbas_ibn_Ali.jpg",o:"Abbas ibn Ali",d:"1750",l:"Public domain",w:5813,h:8388},
+  "rostam-3":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/%22Rustam_Fights_the_Dragon_(Rustam's_Third_Course)%22%2C_Folio_from_a_Shahnama_(Book_of_Kings)_MET_DP215910.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:%22Rustam_Fights_the_Dragon_(Rustam%27s_Third_Course)%22,_Folio_from_a_Shahnama_(Book_of_Kings)_MET_DP215910.jpg",o:"\"Rustam Fights the Dragon (Rustam's Third Course)\", Folio from a Shahnama (Book of Kings)",d:"circa 1330",a:"Ferdowsi",l:"CC0",w:2390,h:3874},
+  "rostam-5":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/%22Rustam_rescues_Bizhan_from_the_Pit%22%2C_Folio_from_a_Shahnama_(Book_of_Kings)_MET_DP215759.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:%22Rustam_rescues_Bizhan_from_the_Pit%22,_Folio_from_a_Shahnama_(Book_of_Kings)_MET_DP215759.jpg",o:"\"Rustam rescues Bizhan from the Pit\", Folio from a Shahnama (Book of Kings)",d:"1560–80",a:"Ferdowsi",l:"CC0",w:2415,h:3860},
+  "zarathustra-7":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Drawing_of_the_Eastern_Wall_of_the_Sogdian_Wirkak%E2%80%99s_Sarcophagus.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Drawing_of_the_Eastern_Wall_of_the_Sogdian_Wirkak%E2%80%99s_Sarcophagus.jpg",o:"Drawing of the Eastern Wall of the Sogdian Wirkak’s Sarcophagus",d:"580",l:"Public domain",w:500,h:612},
+  "husayn-5":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Imam_Hossein_above_Ali_Akbar%2C_A_Scene_of_Karbala_Battle%2C_glazed_Tiles%2Cin_the_Imamzadeh_Aga_Seied_Hosseinand_Aga_Seied_Ebrahim_Fashkali_Mahale%2C_Langerud%2CIran.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Imam_Hossein_above_Ali_Akbar,_A_Scene_of_Karbala_Battle,_glazed_Tiles,in_the_Imamzadeh_Aga_Seied_Hosseinand_Aga_Seied_Ebrahim_Fashkali_Mahale,_Langerud,Iran.jpg",o:"Imam Hossein above Ali Akbar, A Scene of Karbala Battle, glazed Tiles,in the Imamzadeh Aga Seied Hosseinand Aga Seied Ebrahim Fashkali Mahale, Langerud,Iran",a:"Shadparisa",l:"CC BY-SA 4.0",w:800,h:600},
+  "husayn-8":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Husayn_Mosque%2C_Karbala%2C_Iraq_1765.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Husayn_Mosque,_Karbala,_Iraq_1765.jpg",o:"Husayn Mosque, Karbala, Iraq 1765",d:"1765",a:"Carsten Niebuhr",l:"Public domain",w:1034,h:1070},
+  "zarathustra-4":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/ZoroastrianPriest_Banier1741a.png?width=960",p:"https://commons.wikimedia.org/wiki/File:ZoroastrianPriest_Banier1741a.png",o:"ZoroastrianPriest Banier1741a",d:"1741",a:"Banier, M. l'abbé (Antoine), 1673-1741",l:"Public domain",w:1097,h:987},
+  "rostam-2":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Rakhsh_Kills_a_Lion_while_Rustam_Sleeps.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Rakhsh_Kills_a_Lion_while_Rustam_Sleeps.jpg",o:"Rakhsh Kills a Lion while Rustam Sleeps",d:"between 1590 and 1600",l:"Public domain",w:4512,h:6960},
+  "rostam-8":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/The_death_of_the_hero_Rustam_and_his_horse_Rakhsh%2C_Folio_from_the_Great_Mongol_Shahnameh.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:The_death_of_the_hero_Rustam_and_his_horse_Rakhsh,_Folio_from_the_Great_Mongol_Shahnameh.jpg",o:"The death of the hero Rustam and his horse Rakhsh, Folio from the Great Mongol Shahnameh",d:"between circa 1330 and circa 1340",l:"Public domain",w:4000,h:2669},
+  "muhammad-3":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Siyer-i-Nebi_Mohamed_and_Abu_Bakr_in_Thaur_cave.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Siyer-i-Nebi_Mohamed_and_Abu_Bakr_in_Thaur_cave.jpg",o:"Siyer-i-Nebi Mohamed and Abu Bakr in Thaur cave",d:"1595",l:"Public domain",w:559,h:605},
+  "rostam-1":{t:"https://commons.wikimedia.org/wiki/Special:FilePath/Young_Rostam_Chooses_Rakhsh_as_His_Steed.jpg?width=960",p:"https://commons.wikimedia.org/wiki/File:Young_Rostam_Chooses_Rakhsh_as_His_Steed.jpg",o:"Young Rostam Chooses Rakhsh as His Steed",d:"1333",l:"Public domain",w:913,h:1206}
+};
+/* ---- end period plates ---- */
+/* =====================================================================
+   helpers
+   ===================================================================== */
+const $ = function (s, el) { return (el || document).querySelector(s); };
+const esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); };
+const pct = function (x) { return Math.round(x * 100) + '%'; };
+const FAMHEX = { vocation: '#6f5535', formation: '#4f6249', encounter: '#405f75', wonder: '#3a7a7d', discourse: '#655078', passion: '#8b3a31', glory: '#b0842a' };
+function famHex(id) { return FAMHEX[id] || '#6a6153'; }
+function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function roman(n) { const r = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']; return r[n] || String(n); }
+function firstWord(s) { return String(s).split(/[ ,]/)[0]; }
+
+/* =====================================================================
+   index
+   ===================================================================== */
+FIGURES.forEach(function (f) {
+  f.pan.sort(function (a, b) { return a.ch - b.ch; });
+  f.pan.forEach(function (p, i) {
+    p.fig = f; p.i = i; p.id = f.id + '-' + i;
+    // A verified plate is an extant work: take art:'sourced' from the plate map
+    // so the panel record cannot keep claiming "ai"/"gap" behind a real object.
+    if (PLATES[p.id]) p.art = 'sourced';
+  });
+  f.n = f.pan.length;
+  f.sourced = f.pan.filter(function (p) { return p.art === 'sourced'; }).length;
+});
+const ALL = [].concat.apply([], FIGURES.map(function (f) { return f.pan; }));
+const FAMOUS = [];
+ALL.forEach(function (p) { const t = TYPE[p.type]; if (!t) { FAMOUS.push(p); } });
+if (FAMOUS.length) { console.warn('Unfiled scene types:', FAMOUS.map(function (p) { return p.title + ' -> ' + p.type; })); }
+
+const state = {
+  view: 'board',
+  trad: new Set(TRAD_ORDER),
+  q: '',
+  show: 'all',
+  type: null,
+  compact: false,
+  withInset: false,
+  sel: null,
+  pair: null
+};
+
+/* =====================================================================
+   procedural plates
+   Each panel gets an engraved vignette: tradition wash, a horizon,
+   and the device of its scene family. Stand-ins, not images.
+   ===================================================================== */
+function figureAt(x, y, sc) {
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ')">'
+    + '<circle cx="0" cy="-25" r="4" fill="none" stroke="currentColor" stroke-width="1.1"/>'
+    + '<path d="M0 -21 L0 -8 M0 -8 L-4.5 3 M0 -8 L4.5 3 M0 -17 L-5.5 -10 M0 -17 L5.5 -10" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/>'
+    + '</g>';
+}
+
+function famDevice(fam, h, hor, ink, hue) {
+  let d = '';
+  if (fam === 'vocation') {
+    const sx = 32 + (h % 44);
+    d += '<circle cx="' + sx + '" cy="22" r="7.5" fill="none" stroke="' + hue + '" stroke-opacity=".75" stroke-width="1"/>';
+    for (let i = 0; i < 9; i++) {
+      const a = (i / 9) * Math.PI * 2;
+      d += '<path d="M' + (sx + Math.cos(a) * 11).toFixed(1) + ' ' + (22 + Math.sin(a) * 11).toFixed(1)
+        + 'L' + (sx + Math.cos(a) * 16).toFixed(1) + ' ' + (22 + Math.sin(a) * 16).toFixed(1)
+        + '" stroke="' + hue + '" stroke-opacity=".45" stroke-width=".7"/>';
+    }
+    d += '<path d="M4 90 L' + (sx - 5) + ' ' + hor + ' M116 90 L' + (sx + 5) + ' ' + hor + '" stroke="' + ink + '" stroke-opacity=".42" stroke-width=".9"/>';
+    d += '<path d="M' + (sx - 25) + ' 84 L' + (sx - 6) + ' ' + hor + '" stroke="' + ink + '" stroke-opacity=".14" stroke-width=".7" stroke-dasharray="2 3"/>';
+    d += figureAt(sx, hor + 1, .8);
+  } else if (fam === 'formation') {
+    d += '<path d="M16 90V47Q60 7 104 47v43" fill="none" stroke="' + ink + '" stroke-opacity=".5" stroke-width="1.1"/>';
+    d += '<path d="M23 90V49Q60 15 97 49v41" fill="none" stroke="' + ink + '" stroke-opacity=".26" stroke-width=".7"/>';
+    d += '<path d="M30 90V51Q60 24 90 51v39z" fill="' + ink + '" opacity=".055"/>';
+    d += figureAt(60, 74, .78);
+  } else if (fam === 'encounter') {
+    d += figureAt(41, 76, .92);
+    d += figureAt(79, 76, .92);
+    d += '<path d="M47 54q13-7 26 0" fill="none" stroke="' + hue + '" stroke-opacity=".55" stroke-width=".9"/>';
+    d += '<path d="M53 47h2 M59 45h2 M65 47h2" stroke="' + hue + '" stroke-opacity=".5" stroke-width="1.1"/>';
+  } else if (fam === 'wonder') {
+    for (let i = 1; i <= 3; i++) {
+      d += '<circle cx="60" cy="31" r="' + (i * 9) + '" fill="none" stroke="' + hue + '" stroke-opacity="' + (.5 - i * .1).toFixed(2) + '" stroke-width=".8"' + (i === 2 ? ' stroke-dasharray="2 3"' : '') + '/>';
+    }
+    d += '<path d="M47 77q1-13 13-13t13 13" fill="none" stroke="' + ink + '" stroke-opacity=".55" stroke-width="1.1"/>';
+    d += '<path d="M52 76v-8 M58 77v-11 M64 77v-11 M70 76v-8" stroke="' + ink + '" stroke-opacity=".34" stroke-width=".8"/>';
+  } else if (fam === 'discourse') {
+    d += '<rect x="31" y="35" width="58" height="27" fill="none" stroke="' + ink + '" stroke-opacity=".5" stroke-width="1"/>';
+    d += '<circle cx="31" cy="48.5" r="3.4" fill="none" stroke="' + ink + '" stroke-opacity=".5" stroke-width=".9"/>';
+    d += '<circle cx="89" cy="48.5" r="3.4" fill="none" stroke="' + ink + '" stroke-opacity=".5" stroke-width=".9"/>';
+    for (let i = 0; i < 4; i++) {
+      d += '<path d="M39 ' + (41 + i * 5) + 'H81" stroke="' + ink + '" stroke-opacity="' + (.3 - i * .05).toFixed(2) + '" stroke-width=".7"/>';
+    }
+    d += '<path d="M43 25q17-12 34 0" fill="none" stroke="' + hue + '" stroke-opacity=".55" stroke-width=".9"/>';
+  } else if (fam === 'passion') {
+    for (let i = 0; i < 7; i++) {
+      d += '<path d="M' + (12 + i * 15) + ' 18 l-11 52" stroke="' + ink + '" stroke-opacity=".085" stroke-width=".9"/>';
+    }
+    d += '<circle cx="60" cy="46" r="15.5" fill="none" stroke="' + ink + '" stroke-opacity=".6" stroke-width="1.2"/>';
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4;
+      d += '<path d="M60 46L' + (60 + Math.cos(a) * 14.5).toFixed(1) + ' ' + (46 + Math.sin(a) * 14.5).toFixed(1) + '" stroke="' + ink + '" stroke-opacity=".38" stroke-width=".8"/>';
+    }
+    d += '<circle cx="60" cy="46" r="2.4" fill="' + hue + '" opacity=".85"/>';
+  } else {
+    d += '<path d="M60 10Q36 45 60 80Q84 45 60 10Z" fill="none" stroke="' + hue + '" stroke-opacity=".68" stroke-width="1.1"/>';
+    for (let i = 0; i < 14; i++) {
+      const a = (i / 14) * Math.PI * 2;
+      d += '<path d="M' + (60 + Math.cos(a) * 21).toFixed(1) + ' ' + (45 + Math.sin(a) * 26).toFixed(1)
+        + 'L' + (60 + Math.cos(a) * 29).toFixed(1) + ' ' + (45 + Math.sin(a) * 36).toFixed(1)
+        + '" stroke="' + hue + '" stroke-opacity=".3" stroke-width=".7"/>';
+    }
+    d += '<path d="M24 22h6M27 19v6 M92 66h6M95 63v6" stroke="' + ink + '" stroke-opacity=".45" stroke-width=".8"/>';
+    d += '<circle cx="60" cy="45" r="3" fill="' + hue + '" opacity=".7"/>';
+  }
+  return d;
+}
+
+function typeOverlay(typeId, h, hor, ink, hue) {
+  let d = '';
+  if (typeId === 'vocation.theophany') {
+    for (let i = 0; i < 4; i++) {
+      const x = 44 + i * 11;
+      d += '<path d="M' + x + ' 5 L' + (x + 3) + ' ' + (hor - 16) + '" stroke="' + hue + '" stroke-opacity=".34" stroke-width=".9"/>';
+    }
+  } else if (typeId === 'formation.temptation') {
+    d += '<g color="' + ink + '" opacity=".5">' + figureAt(98, hor + 1, .7) + '</g>';
+  } else if (typeId === 'passion.execution') {
+    d += '<path d="M60 10V78" stroke="' + ink + '" stroke-opacity=".3" stroke-width="1.6"/>';
+  } else if (typeId === 'wonder.portent' || typeId === 'wonder.raising') {
+    d += '<path d="M89 16v10M84 21h10" stroke="' + hue + '" stroke-opacity=".75" stroke-width="1"/>';
+    d += '<path d="M29 13v6M26 16h6" stroke="' + hue + '" stroke-opacity=".45" stroke-width=".8"/>';
+  } else if (typeId === 'wonder.healing') {
+    d += '<path d="M41 29l4 4m0-4l-4 4M80 60l3 3m0-3l-3 3" stroke="' + hue + '" stroke-opacity=".5" stroke-width=".9"/>';
+  } else if (typeId === 'discourse.parable') {
+    d += '<path d="M38 72h44" stroke="' + ink + '" stroke-opacity=".2" stroke-width=".8" stroke-dasharray="1 3"/>';
+  }
+  return d;
+}
+
+function plateSVG(typeId, seed, hue) {
+  const h = hash(String(seed) + '|' + typeId);
+  const fam = (TYPE[typeId] || { fam: 'vocation' }).fam;
+  const ink = '#221c15';
+  const hor = 55 + (h % 9) - 4;
+  let s = '<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">';
+  s += '<rect width="120" height="90" fill="' + hue + '" opacity=".085"/>';
+  for (let i = 0; i < 3; i++) {
+    s += '<path d="M0 ' + (8 + ((h >> (i * 3)) % 76)) + 'H120" stroke="' + ink + '" stroke-opacity=".045" stroke-width=".6"/>';
+  }
+  s += '<path d="M0 ' + hor + 'H120" stroke="' + ink + '" stroke-opacity=".3" stroke-width=".7"/>';
+  for (let i = 0; i < 10; i++) {
+    const x = 3 + i * 12 + ((h >> i) % 6);
+    s += '<path d="M' + x + ' ' + (hor + 2) + 'l-2.4 5" stroke="' + ink + '" stroke-opacity=".15" stroke-width=".7"/>';
+  }
+  s += '<g color="' + ink + '">' + famDevice(fam, h, hor, ink, hue) + typeOverlay(typeId, h, hor, ink, hue) + '</g>';
+  if (fam !== 'passion') {
+    s += '<rect x=".6" y=".6" width="118.8" height="88.8" fill="none" stroke="' + ink + '" stroke-opacity=".2" stroke-width=".8"/>';
+  } else {
+    s += '<rect x=".6" y=".6" width="118.8" height="88.8" fill="none" stroke="' + ink + '" stroke-opacity=".32" stroke-width=".8"/>';
+  }
+  s += '</svg>';
+  return s;
+}
+
+/* If a remote plate will not load, fall back to the drawn stand-in rather
+   than leaving an empty box. Wikimedia throttles bursts of hotlinked images. */
+function plateFallback(img) {
+  const dr = img.closest('.dr-plate');
+  if (dr) {
+    const p = ALL.find(function (x) { return x.id === state.sel; });
+    if (p) dr.innerHTML = plateSVG(p.type, p.id + p.title, TRAD[p.fig.tr].hue);
+    return;
+  }
+  const card = img.closest('.card');
+  if (!card) return;
+  const p = ALL.find(function (x) { return x.id === card.getAttribute('data-id'); });
+  if (!p) return;
+  const wrap = card.querySelector('.plate');
+  if (wrap) {
+    wrap.innerHTML = plateSVG(p.type, p.id + p.title, TRAD[p.fig.tr].hue);
+    wrap.classList.remove('imgplate');
+  }
+  const st = card.querySelector('.stamp.img');
+  if (st) { st.className = 'stamp gap'; st.textContent = 'GAP'; }
+  card.setAttribute('title', p.title + ' — plate could not be fetched');
+}
+
+/* =====================================================================
+   filters, counts, tabs
+   ===================================================================== */
+function figMatches(f, q) {
+  if (!q) return true;
+  const hay = [f.name, f.kind, f.corpus, f.blurb, f.dates, f.region].join(' ').toLowerCase();
+  if (hay.indexOf(q) >= 0) return true;
+  return f.pan.some(function (p) {
+    const t = TYPE[p.type] || { label: '' };
+    return (p.title + ' ' + t.label + ' ' + p.desc + ' ' + p.motifs.join(' ') + ' ' + p.medium + ' ' + p.src).toLowerCase().indexOf(q) >= 0;
+  });
+}
+
+function passPanel(p) {
+  if (state.show === 'spine' && p.mode === 'inset') return false;
+  if (state.show === 'source' && p.art !== 'sourced') return false;
+  if (state.show === 'plate' && !PLATES[p.id]) return false;
+  if (state.type && p.type !== state.type) return false;
+  return true;
+}
+
+function renderCounts() {
+  const sourced = ALL.filter(function (p) { return p.art === 'sourced'; }).length;
+  const items = [
+    ['figures', FIGURES.length],
+    ['traditions', TRAD_ORDER.length],
+    ['panels', ALL.length],
+    ['scene types', TYPES.length],
+    ['period plates', Object.keys(PLATES).length]
+  ];
+  $('#counts').innerHTML = items.map(function (it) {
+    return '<div class="count"><b>' + it[1] + '</b><span>' + it[0] + '</span></div>';
+  }).join('');
+}
+
+function renderFilters() {
+  let h = '<span class="lbl">Tradition</span>';
+  TRAD_ORDER.forEach(function (tr) {
+    h += '<button class="chip' + (state.trad.has(tr) ? '' : ' off') + '" data-trad="' + tr + '" style="color:' + TRAD[tr].hue + '">'
+      + '<span class="dot"></span><span style="color:var(--ink2)">' + esc(TRAD[tr].name) + '</span></button>';
+  });
+  h += '<span class="lbl" style="margin-left:10px">Find</span>';
+  h += '<input class="search" id="q" placeholder="figure, scene, motif…" value="' + esc(state.q) + '">';
+  h += '<div class="seg" id="showseg">'
+    + '<button data-show="all" class="' + (state.show === 'all' ? 'on' : '') + '">All panels</button>'
+    + '<button data-show="spine" class="' + (state.show === 'spine' ? 'on' : '') + '">Spine only</button>'
+    + '<button data-show="source" class="' + (state.show === 'source' ? 'on' : '') + '">Cited art</button>'
+    + '<button data-show="plate" class="' + (state.show === 'plate' ? 'on' : '') + '">Period plates</button></div>';
+  h += '<button class="chip' + (state.compact ? ' act' : '') + '" id="compactbtn" style="color:var(--ink2)">Compact rows</button>';
+  if (state.type) {
+    const t = TYPE[state.type];
+    h += '<span class="filtertag" style="color:' + famHex(t.fam) + '">Scene: <b style="font-weight:400">' + esc(t.label) + '</b><button data-clear="1" title="Clear">×</button></span>';
+  }
+  h += '<div class="filterleg">' + FAMILIES.map(function (f) {
+    return '<span><i style="background:' + f.hue + '"></i>' + esc(f.label.split(' ')[0]) + '</span>';
+  }).join('') + '</div>';
+  $('#filterbar').innerHTML = h;
+}
+
+/* =====================================================================
+   board
+   ===================================================================== */
+function cardHTML(p) {
+  const t = TYPE[p.type] || { code: '?', fam: 'vocation', label: '?' };
+  const pt = PLATES[p.id];
+  const stamp = pt ? '<span class="stamp img">plate</span>'
+    : (p.art === 'sourced' ? '' : '<span class="stamp ' + p.art + '">' + (p.art === 'ai' ? 'AI' : 'GAP') + '</span>');
+  const art = pt
+    ? '<img src="' + pt.t + '" alt="' + esc((pt.o || p.title) + ' — ' + p.title) + '" loading="lazy" decoding="sync" referrerpolicy="no-referrer" onerror="plateFallback(this)">'
+    : plateSVG(p.type, p.id + p.title, TRAD[p.fig.tr].hue);
+  return '<button class="card' + (p.mode === 'inset' ? ' mode-inset' : '') + (state.sel === p.id ? ' sel' : '') + '" data-id="' + p.id + '" title="' + esc(p.title + ' — ' + t.label + ' — ' + (pt ? pt.o : p.src)) + '">'
+    + stamp
+    + '<span class="plate' + (pt ? ' imgplate' : '') + '">' + art + '</span>'
+    + '<span class="body"><span class="ttl">' + esc(p.title) + '</span>'
+    + '<span class="foot"><span class="ty" style="background:' + famHex(t.fam) + '">' + t.code + '</span>'
+    + '<span class="md">' + esc(p.medium) + '</span></span></span></button>';
+}
+
+function rowHTML(f) {
+  const vis = f.pan.filter(passPanel);
+  if (!vis.length) return '';
+  let spans = '';
+  const groups = [];
+  let cur = vis[0].ch, start = 0;
+  vis.forEach(function (p, i) {
+    if (p.ch !== cur) { groups.push([cur, start, i]); cur = p.ch; start = i; }
+  });
+  groups.push([cur, start, vis.length]);
+  groups.forEach(function (g) {
+    const title = f.chapters[g[0] - 1] || ('Chapter ' + g[0]);
+    spans += '<div class="chap" style="grid-column:' + (g[1] + 1) + ' / span ' + (g[2] - g[1]) + '"><b>' + roman(g[0]) + '</b> · ' + esc(title) + '</div>';
+  });
+  const cov = Math.round(f.sourced / f.n * 100);
+  return '<div class="row">'
+    + '<div class="rowlabel"><div class="nm">' + esc(f.name) + '</div>'
+    + '<div class="k" style="color:' + TRAD[f.tr].hue + '">' + esc(f.kind) + ' · ' + esc(f.dates) + '</div>'
+    + '<div class="d">' + esc(f.corpus) + '</div>'
+    + '<div class="cover"><span class="bar"><i style="width:' + cov + '%"></i></span><span class="txt">' + f.sourced + '/' + f.n + ' cited</span></div></div>'
+    + '<div class="rowbody' + (state.compact ? ' compact' : '') + '" style="--n:' + vis.length + '">' + spans + vis.map(cardHTML).join('') + '</div>'
+    + '</div>';
+}
+
+function renderBoard() {
+  const q = state.q.trim().toLowerCase();
+  let html = '';
+  TRAD_ORDER.forEach(function (tr) {
+    if (!state.trad.has(tr)) return;
+    const figs = FIGURES.filter(function (f) { return f.tr === tr && figMatches(f, q); });
+    if (!figs.length) return;
+    html += '<div class="band"><h2 style="color:' + TRAD[tr].hue + '">' + esc(TRAD[tr].name) + '</h2><span class="rule"></span><span class="n">' + figs.length + ' ' + (figs.length === 1 ? 'figure' : 'figures') + '</span></div>';
+    figs.forEach(function (f) { html += rowHTML(f); });
+  });
+  $('#board').innerHTML = html || '<div class="empty">No figure matches that. Clear the filters or try another word.</div>';
+  $('#boardnote').innerHTML = '<b>How to read the board.</b> Each row is one life; columns run left to right through its chapters (I, II, III…), and each card is a scene with its type code, its medium and a plate. '
+    + '<b>plate</b> marks a panel carrying a photographed object from a real work — opening it prints the object, its date and its licence. The rest are procedural stand-ins drawn from the scene type and tradition: <b>AI</b> waits for a generated plate, <b>GAP</b> still needs its source located. '
+    + 'Images are served from Wikimedia Commons and credited in the panel; nothing is redistributed with the prototype.';
+}
+
+/* =====================================================================
+   drawer
+   ===================================================================== */
+function promptFor(p) {
+  const f = p.fig, t = TYPE[p.type];
+  return 'PLATE ' + (p.i + 1) + ' — ' + p.title + '\n'
+    + 'Tradition: ' + TRAD[f.tr].name + '. Figure: ' + f.name + ' (' + f.dates + ').\n'
+    + 'Scene: ' + p.desc + '\n'
+    + 'Scene type: ' + t.label + ' (' + t.fam + '). Motifs: ' + (p.motifs.join(', ') || 'none fixed') + '.\n'
+    + 'Imitate the medium: ' + p.medium + ', tight engraverly framing, single narrative action, no modern objects.\n'
+    + 'Authority: ' + p.src + '. Do not invent inscriptions or attributes not named in the source.';
+}
+
+function artStamp(art) {
+  if (art === 'sourced') return '<span class="st sourced">cited work</span>';
+  if (art === 'ai') return '<span class="st ai">awaiting ai plate</span>';
+  return '<span class="st gap">source not located</span>';
+}
+
+function renderDrawer() {
+  const p = ALL.find(function (x) { return x.id === state.sel; });
+  if (!p) return;
+  const f = p.fig, t = TYPE[p.type], fam = FAM[t.fam];
+  const same = ALL.filter(function (x) { return x.type === p.type && x.id !== p.id; })
+    .sort(function (a, b) { return (a.fig.tr === f.tr ? 1 : 0) - (b.fig.tr === f.tr ? 1 : 0); })
+    .slice(0, 4);
+  const chTitle = f.chapters[p.ch - 1] || ('Chapter ' + p.ch);
+  $('#drkind').textContent = TRAD[f.tr].name + ' · ' + f.kind;
+  const pt = PLATES[p.id];
+  const plcap = '<span class="dr-plate">'
+    + '<img src="' + pt.t + '" alt="' + esc(pt.o) + '" referrerpolicy="no-referrer" onerror="plateFallback(this)">'
+    + '<span class="plcap"><b>' + esc(pt.o) + '</b>' + (pt.d ? ' · ' + esc(pt.d) : '') + (pt.a ? ' · ' + esc(pt.a) : '')
+    + ' <a href="' + pt.p + '" target="_blank" rel="noopener">Commons</a>'
+    + '<span class="lic">' + esc(pt.l) + ' · ' + pt.w + '×' + pt.h + '</span></span></span>';
+  $('#drbody').innerHTML =
+    '<div class="dr-plate">' + (pt ? plcap : plateSVG(p.type, p.id + p.title, TRAD[f.tr].hue)) + '</div>'
+    + '<div class="dr-tags">'
+    + '<span class="tag tr" style="color:' + TRAD[f.tr].hue + '">' + esc(TRAD[f.tr].name) + '</span>'
+    + '<span class="tag" style="color:' + famHex(t.fam) + ';border-color:' + famHex(t.fam) + '">' + t.code + ' · ' + esc(t.label) + '</span>'
+    + '<span class="tag">' + (p.mode === 'inset' ? 'inset' : 'spine') + '</span>'
+    + '<span class="tag">' + esc(p.beat) + '</span></div>'
+    + '<h2>' + esc(p.title) + '</h2>'
+    + '<div class="chapname">' + esc(f.name) + ' · ' + roman(p.ch) + '. ' + esc(chTitle) + ' · panel ' + (p.i + 1) + ' of ' + f.n + '</div>'
+    + '<p class="desc">' + esc(p.desc) + '</p>'
+    + '<div class="dr-sec"><div class="k">Scene type</div><div class="v">' + esc(t.def) + '</div>'
+    + '<div style="margin-top:6px"><button class="linkbtn" data-filtertype="' + t.id + '">Show every ' + esc(t.label.toLowerCase()) + ' panel in the atlas</button></div></div>'
+    + '<div class="dr-sec"><div class="k">Source</div>'
+    + '<div class="srcbox"><span class="wk">' + esc(p.src) + '</span><br>Plate convention: ' + esc(p.medium) + '.' + (p.note ? '<br>' + esc(p.note) : '') + '<br>'
+    + (pt ? '<span class="st sourced">plate: ' + esc(pt.o) + (pt.d ? ', ' + esc(pt.d) : '') + '</span>' : artStamp(p.art)) + '</div>'
+    + (!pt && p.art !== 'sourced' ? '<div class="k" style="margin-top:10px">Generation brief</div><div class="promptbox">' + esc(promptFor(p)) + '</div>' : '')
+    + '</div>'
+    + '<div class="dr-sec"><div class="k">Motifs</div><div class="v">' + (p.motifs.length ? p.motifs.map(function (m) { return esc(m); }).join(' · ') : '<span style="color:var(--muted)">none recorded</span>') + '</div></div>'
+    + '<div class="dr-sec"><div class="k">Structural position</div><div class="v">' + (p.mode === 'inset' ? 'An inset: the scene teaches rather than advances, and can be lifted out without breaking the plot.' : 'On the spine: remove it and the next scene no longer follows.') + ' Act: ' + esc(p.beat) + '.</div></div>'
+    + (same.length ? '<div class="dr-sec"><div class="k">The same scene type elsewhere</div><div class="neigh">' + same.map(function (x) {
+      return '<button data-open="' + x.id + '">' + esc(x.title) + ' — <i>' + esc(x.fig.name) + '</i> <span style="color:var(--muted)">(' + esc(TRAD[x.fig.tr].short) + ')</span></button>';
+    }).join('') + '</div></div>' : '')
+    + '<div class="dr-sec"><div class="k">Figure</div><div class="v">' + esc(f.blurb) + '</div><div class="v" style="margin-top:6px;color:var(--muted);font-size:11px">' + esc(f.corpus) + '</div></div>';
+  $('#drawer').scrollTop = 0;
+}
+
+function openPanel(id) {
+  state.sel = id;
+  renderDrawer();
+  $('#drawer').classList.add('on');
+  $('#drawer').setAttribute('aria-hidden', 'false');
+  $('#scrim').classList.add('on');
+  document.querySelectorAll('.card.sel').forEach(function (c) { c.classList.remove('sel'); });
+  const c = document.querySelector('.card[data-id="' + id + '"]');
+  if (c) c.classList.add('sel');
+}
+
+function closeDrawer() {
+  $('#drawer').classList.remove('on');
+  $('#drawer').setAttribute('aria-hidden', 'true');
+  $('#scrim').classList.remove('on');
+  document.querySelectorAll('.card.sel').forEach(function (c) { c.classList.remove('sel'); });
+}
+
+function stepPanel(dir) {
+  const p = ALL.find(function (x) { return x.id === state.sel; });
+  if (!p) return;
+  const i = p.fig.pan.indexOf(p) + dir;
+  if (i >= 0 && i < p.fig.pan.length) openPanel(p.fig.pan[i].id);
+}
+
+/* =====================================================================
+   taxonomy
+   ===================================================================== */
+function typeCounts() {
+  const counts = {};
+  TYPES.forEach(function (t) { counts[t.id] = { n: 0, trs: {}, figs: {} }; });
+  ALL.forEach(function (p) {
+    const c = counts[p.type]; if (!c) return;
+    c.n++;
+    c.trs[p.fig.tr] = (c.trs[p.fig.tr] || 0) + 1;
+    c.figs[p.fig.id] = p.fig.name;
+  });
+  return counts;
+}
+
+function renderTaxonomy() {
+  const counts = typeCounts();
+  let h = '';
+  FAMILIES.forEach(function (fam) {
+    const ts = TYPES.filter(function (t) { return t.fam === fam.id; });
+    h += '<div class="fam"><div class="famhead"><span class="sw" style="background:' + fam.hue + '"></span>'
+      + '<h3>' + esc(fam.label) + '</h3><span class="gl">' + esc(fam.gloss) + '</span>'
+      + '<span class="n">' + ts.length + ' types</span></div><div class="types">';
+    ts.forEach(function (t) {
+      const c = counts[t.id];
+      const dots = TRAD_ORDER.map(function (tr) {
+        return '<span class="tdot" style="background:' + TRAD[tr].hue + ';opacity:' + (c.trs[tr] ? 1 : .16) + '" title="' + esc(TRAD[tr].name + ': ' + (c.trs[tr] || 0)) + '"></span>';
+      }).join('');
+      h += '<button class="tcard' + (state.type === t.id ? ' on' : '') + '" data-type="' + t.id + '" title="Filter the board by ' + esc(t.label) + '">'
+        + '<span class="gl">' + plateSVG(t.id, t.id, famHex(fam.id)) + '</span>'
+        + '<span style="min-width:0"><span class="code' + (c.n ? '' : ' empty') + '">' + t.code + ' · ' + (c.n ? c.n + ' panel' + (c.n === 1 ? '' : 's') : 'unused slot') + '</span>'
+        + '<span class="lb" style="display:block">' + esc(t.label) + '</span>'
+        + '<span class="df" style="display:block">' + esc(t.def) + '</span>'
+        + '<span class="cnt">' + dots + '<span class="num">' + (c.n ? Object.keys(c.trs).length + ' of 6 traditions' : 'held open') + '</span></span>'
+        + '</span></button>';
+    });
+    h += '</div></div>';
+  });
+  $('#tax').innerHTML = h;
+  renderTaxMatrix(counts);
+}
+
+function renderTaxMatrix(counts) {
+  const max = Math.max.apply(null, TYPES.map(function (t) { return counts[t.id].n; }));
+  let h = '<table class="mx"><thead><tr><th></th>';
+  TRAD_ORDER.forEach(function (tr) { h += '<th><span>' + TRAD[tr].short + '</span></th>'; });
+  h += '</tr></thead><tbody>';
+  FAMILIES.forEach(function (fam) {
+    h += '<tr><th colspan="7" style="padding-top:9px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:' + fam.hue + '">' + esc(fam.label) + '</th></tr>';
+    TYPES.filter(function (t) { return t.fam === fam.id; }).forEach(function (t) {
+      const c = counts[t.id];
+      h += '<tr data-type="' + t.id + '" title="' + esc(t.label + ' — ' + t.def) + '"><th><i style="background:' + fam.hue + '"></i>' + esc(t.label) + '</th>';
+      TRAD_ORDER.forEach(function (tr) {
+        const n = c.trs[tr] || 0;
+        const a = n ? .1 + .55 * (n / max) : 0;
+        h += '<td class="c" style="background:' + (n ? 'rgba(34,28,21,' + a.toFixed(3) + ')' : 'transparent') + ';color:' + (a > .32 ? '#fdfaf3' : 'var(--ink2)') + '">' + (n || '') + '</td>';
+      });
+      h += '</tr>';
+    });
+  });
+  h += '</tbody></table>';
+  h += '<p class="note" style="margin-top:10px;max-width:80ch">Empty rows are slots the vocabulary holds open: types the taxonomy expects to need, which this sample of thirteen lives does not yet fill. They are counted in the 39 but excluded from every pattern reading.</p>';
+  $('#taxmatrix').innerHTML = h;
+}
+
+/* =====================================================================
+   structure analysis
+   ===================================================================== */
+function seqPanels(f) {
+  return f.pan.filter(function (p) { return state.withInset || p.mode !== 'inset'; });
+}
+function seqOf(f) { return seqPanels(f).map(function (p) { return p.type; }); }
+
+function lcs(A, B) {
+  const m = A.length, n = B.length;
+  const dp = [];
+  for (let i = 0; i <= m; i++) { dp.push(new Array(n + 1).fill(0)); }
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      dp[i][j] = A[i - 1] === B[j - 1] ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
+    }
+  }
+  const pairs = [];
+  let i = m, j = n;
+  while (i > 0 && j > 0) {
+    if (A[i - 1] === B[j - 1]) { pairs.push([i - 1, j - 1]); i--; j--; }
+    else if (dp[i - 1][j] >= dp[i][j - 1]) i--;
+    else j--;
+  }
+  pairs.reverse();
+  return { len: dp[m][n], pairs: pairs };
+}
+
+function positions(seq, t) {
+  const out = [];
+  seq.forEach(function (x, i) { if (x === t) out.push(seq.length > 1 ? i / (seq.length - 1) : 0); });
+  return out;
+}
+
+function simPair(fa, fb) {
+  const A = seqOf(fa), B = seqOf(fb);
+  const sa = new Set(A), sb = new Set(B);
+  const shared = [].concat(A).filter(function (x) { return sb.has(x); }).filter(function (x, i, arr) { return arr.indexOf(x) === i; });
+  const union = new Set(A.concat(B));
+  const jac = union.size ? shared.length / union.size : 0;
+  const L = lcs(A, B);
+  const lcsc = (A.length + B.length) ? (2 * L.pairs.length) / (A.length + B.length) : 0;
+  let align = 0;
+  if (shared.length) {
+    let total = 0;
+    shared.forEach(function (t) {
+      const pa = positions(A, t), pb = positions(B, t);
+      let best = 1;
+      pa.forEach(function (x) { pb.forEach(function (y) { best = Math.min(best, Math.abs(x - y)); }); });
+      total += best;
+    });
+    align = 1 - total / shared.length;
+  }
+  return {
+    a: fa, b: fb, A: A, B: B, pairs: L.pairs, shared: shared,
+    jac: jac, lcs: lcsc, align: align,
+    score: .4 * jac + .35 * lcsc + .25 * align
+  };
+}
+
+function allPairs() {
+  const out = [];
+  for (let i = 0; i < FIGURES.length; i++) {
+    for (let j = i + 1; j < FIGURES.length; j++) out.push(simPair(FIGURES[i], FIGURES[j]));
+  }
+  return out;
+}
+
+function convergence() {
+  const counts = typeCounts();
+  return TYPES.map(function (t) {
+    const c = counts[t.id];
+    return { t: t, n: c.n, trs: TRAD_ORDER.filter(function (tr) { return c.trs[tr]; }), figs: Object.keys(c.figs).map(function (k) { return c.figs[k]; }) };
+  }).filter(function (x) { return x.n > 0; }).sort(function (a, b) { return b.trs.length - a.trs.length || b.n - a.n; });
+}
+
+function transitions() {
+  const map = {};
+  FIGURES.forEach(function (f) {
+    const seq = seqOf(f);
+    for (let i = 0; i < seq.length - 1; i++) {
+      const k = seq[i] + '>' + seq[i + 1];
+      if (!map[k]) map[k] = { a: seq[i], b: seq[i + 1], n: 0, trs: {} };
+      map[k].n++;
+      map[k].trs[f.tr] = 1;
+    }
+  });
+  return Object.keys(map).map(function (k) { return map[k]; }).sort(function (x, y) { return y.n - x.n; });
+}
+
+function seqChips(panels, matchedIdx, markInset) {
+  return panels.map(function (p, i) {
+    const t = TYPE[p.type] || { code: '?', fam: 'vocation', label: '?' };
+    const isMatched = matchedIdx && matchedIdx.indexOf(i) >= 0;
+    const isInset = markInset && p.mode === 'inset';
+    return '<span class="sq' + (isMatched ? ' matched' : '') + (isInset ? ' inset' : '') + '"'
+      + ' style="background:' + famHex(t.fam) + ';' + (isInset ? 'color:' + famHex(t.fam) + ';' : '') + '"'
+      + ' title="' + esc(p.title + ' — ' + t.label + (p.mode === 'inset' ? ' (inset)' : '')) + '">' + t.code + '</span>';
+  }).join('');
+}
+
+function readings(pairs) {
+  const conv = convergence();
+  const deep = conv.filter(function (c) { return c.trs.length >= 4; });
+  const cross = pairs.filter(function (p) { return p.a.tr !== p.b.tr; }).sort(function (a, b) { return b.score - a.score; });
+  const best = cross[0];
+  const insets = ALL.filter(function (p) { return p.mode === 'inset'; });
+  const trans = transitions().filter(function (t) { return TYPE[t.a] && TYPE[t.b]; });
+  const sourced = ALL.filter(function (p) { return p.art === 'sourced'; }).length;
+  const li = [];
+  li.push('<b>' + deep.length + ' of ' + TYPES.length + '</b> scene types appear in four or more traditions. The widest are '
+    + deep.slice(0, 3).map(function (c) { return esc(c.t.label.toLowerCase()); }).join(', ') + ' — the closest thing here to a shared grammar.');
+  if (best) {
+    li.push('The strongest cross-tradition resemblance is <b>' + esc(best.a.name) + ' × ' + esc(best.b.name) + '</b> at ' + pct(best.score)
+      + ', carried by ' + best.shared.slice(0, 3).map(function (t) { return esc((TYPE[t] || {}).label || t); }).join(', ') + '.');
+  }
+  li.push('<b>' + insets.length + ' of ' + ALL.length + ' panels (' + pct(insets.length / ALL.length) + ')</b> are insets rather than plot: parables, hymns, prayers, visions that can be lifted out without breaking the spine.');
+  if (trans.length) {
+    li.push('The commonest transition is <b>' + esc((TYPE[trans[0].a] || {}).label) + ' → ' + esc((TYPE[trans[0].b] || {}).label)
+      + '</b>, ' + trans[0].n + ' times across ' + Object.keys(trans[0].trs).length + ' traditions.');
+  }
+  li.push('<b>' + pct(sourced / ALL.length) + ' of panels</b> already cite an extant work; ' + ALL.filter(function (p) { return p.art === 'ai'; }).length
+    + ' wait for a generated plate and ' + ALL.filter(function (p) { return p.art === 'gap'; }).length + ' still need their source located.');
+  const withPlate = ALL.filter(function (p) { return PLATES[p.id]; });
+  const ratios = TRAD_ORDER.map(function (tr) {
+    const all = ALL.filter(function (p) { return p.fig.tr === tr; });
+    return { tr: tr, n: all.filter(function (p) { return PLATES[p.id]; }).length, all: all.length };
+  }).filter(function (x) { return x.all && x.n; });
+  const thin = ratios.slice().sort(function (a, b) { return a.n / a.all - b.n / b.all; }).slice(0, 2);
+  if (withPlate.length) {
+    li.push('<b>' + withPlate.length + ' of ' + ALL.length + ' panels</b> (' + pct(withPlate.length / ALL.length) + ') now carry a photographed object.'
+      + ' Coverage is uneven and follows the accidents of survival: the thinnest traditions are '
+      + thin.map(function (x) { return esc(TRAD[x.tr].name) + ' (' + x.n + ' of ' + x.all + ')'; }).join(' and ') + '.');
+  }
+  return '<ul class="rules">' + li.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+}
+
+function renderPatterns() {
+  const figs = FIGURES.slice().sort(function (a, b) {
+    return TRAD_ORDER.indexOf(a.tr) - TRAD_ORDER.indexOf(b.tr);
+  });
+  const pairs = allPairs();
+  const ranked = pairs.slice().sort(function (a, b) { return b.score - a.score; });
+  const conv = convergence();
+  const trans = transitions().filter(function (t) { return TYPE[t.a] && TYPE[t.b]; });
+  let h = '';
+
+  h += '<div class="seg insetseg" id="inseg">'
+    + '<button data-inset="0" class="' + (!state.withInset ? 'on' : '') + '">Spine only</button>'
+    + '<button data-inset="1" class="' + (state.withInset ? 'on' : '') + '">Spine + parables</button></div>';
+
+  h += '<div class="sect" style="border-top:none;padding-top:0"><h3>What the archive says</h3><p class="note">Computed from the ' + ALL.length + ' filed panels. Switch the toggle above to see how parables change the shape of every story.</p>' + readings(pairs) + '</div>';
+
+  h += '<div class="sect"><h3>Sequence signatures</h3><p class="note">One row per life, read left to right. Each square is a scene type; the colour is its family, the code its name. Dotted squares are insets — parables and teaching asides. Similar-looking rows are the hypothesis worth testing.</p>';
+  h += '<div class="legendrow">' + FAMILIES.map(function (f) { return '<span><i style="background:' + f.hue + '"></i>' + esc(f.label) + '</span>'; }).join('') + '</div>';
+  h += '<div class="sig">';
+  figs.forEach(function (f) {
+    h += '<div class="nm"><i style="background:' + TRAD[f.tr].hue + '"></i>' + esc(f.name) + '</div>'
+      + '<div class="sigrow">' + seqChips(seqPanels(f), null, true) + '</div>';
+  });
+  h += '</div></div>';
+
+  h += '<div class="sect"><h3>Resemblance matrix</h3><p class="note">Pairwise structural similarity: 40% shared vocabulary, 35% longest common ordering, 25% where in the story the shared scenes fall. Click any cell to compare the two sequences side by side.</p><div class="duo"><div class="duo-main">';
+  h += '<div style="overflow-x:auto"><table class="mx"><thead><tr><th></th>'
+    + figs.map(function (f) { return '<th title="' + esc(f.name) + '"><span>' + esc(firstWord(f.name)) + '</span></th>'; }).join('')
+    + '</tr></thead><tbody>';
+  figs.forEach(function (fa) {
+    h += '<tr><th><i style="background:' + TRAD[fa.tr].hue + '"></i>' + esc(fa.name) + '</th>';
+    figs.forEach(function (fb) {
+      if (fa === fb) { h += '<td class="c" style="background:rgba(34,28,21,.07);color:var(--rule2)">·</td>'; return; }
+      const r = simPair(fa, fb);
+      const a = Math.pow(r.score, 1.5) * .8;
+      h += '<td class="c" data-pair="' + fa.id + '|' + fb.id + '" style="background:rgba(139,58,49,' + a.toFixed(3) + ');color:' + (a > .42 ? '#fdfaf3' : 'var(--ink2)') + ';cursor:pointer" title="' + esc(fa.name + ' × ' + fb.name + ' — ' + pct(r.score)) + '">' + Math.round(r.score * 100) + '</td>';
+    });
+    h += '</tr>';
+  });
+  h += '</tbody></table></div>';
+  h += '<div id="cmp"></div></div>';
+
+  h += '<div class="duo-side"><h3>Closest pairs</h3><p class="note">Every pair ranked. A high score means the same scenes arrive in the same order — not that the stories mean the same thing.</p><div class="pairs">';
+  ranked.slice(0, 6).forEach(function (r) {
+    h += '<button class="pair" data-pair="' + r.a.id + '|' + r.b.id + '">'
+      + '<span class="top"><span class="who">' + esc(r.a.name) + ' × ' + esc(r.b.name) + '</span><span class="sc">' + Math.round(r.score * 100) + '</span></span>'
+      + '<span class="ex">' + (r.shared.length ? 'shared: ' + r.shared.slice(0, 3).map(function (t) { return esc((TYPE[t] || {}).label || t); }).join(', ') : 'no shared scene types') + '</span>'
+      + '<span class="bar2"><span style="width:' + (r.jac * 40) + '%;background:' + famHex('encounter') + '"></span><span style="width:' + (r.lcs * 35) + '%;background:' + famHex('passion') + '"></span><span style="width:' + (r.align * 25) + '%;background:' + famHex('glory') + '"></span></span>'
+      + '</button>';
+  });
+  h += '</div></div></div></div>';
+
+  h += '<div class="sect"><h3>Cross-tradition convergence</h3><p class="note">Scene types ranked by how many traditions use them. The right-hand column is the local idiom: types that occur in only one tradition.</p><div class="grid2">';
+  h += '<div><table class="grammar" style="width:100%"><thead><tr><th>Scene type</th><th>Traditions</th><th>Panels</th></tr></thead><tbody>';
+  conv.slice(0, 16).forEach(function (c) {
+    h += '<tr data-type="' + c.t.id + '" style="cursor:pointer" title="Filter the board by ' + esc(c.t.label) + '"><td><span style="display:inline-block;width:7px;height:7px;border-radius:1px;background:' + famHex(c.t.fam) + ';margin-right:6px"></span>' + esc(c.t.label) + '</td>'
+      + '<td>' + TRAD_ORDER.map(function (tr) { return '<span class="tdot" style="background:' + TRAD[tr].hue + ';opacity:' + (c.trs.indexOf(tr) >= 0 ? 1 : .13) + ';margin-right:2px"></span>'; }).join('') + '</td>'
+      + '<td class="n">' + c.n + '</td></tr>';
+  });
+  h += '</tbody></table></div>';
+  const local = conv.filter(function (c) { return c.trs.length === 1 && c.n >= 2; });
+  h += '<div><table class="grammar" style="width:100%"><thead><tr><th>Local idiom</th><th>Tradition</th><th>Panels</th></tr></thead><tbody>';
+  local.forEach(function (c) {
+    h += '<tr data-type="' + c.t.id + '" style="cursor:pointer"><td><span style="display:inline-block;width:7px;height:7px;border-radius:1px;background:' + famHex(c.t.fam) + ';margin-right:6px"></span>' + esc(c.t.label) + '</td>'
+      + '<td style="font-size:10px;color:' + TRAD[c.trs[0]].hue + '">' + esc(TRAD[c.trs[0]].short) + '</td><td class="n">' + c.n + '</td></tr>';
+  });
+  h += '</tbody></table></div></div></div>';
+
+  h += '<div class="sect"><h3>Transition grammar</h3><p class="note">Which scene type tends to follow which, counted over every spine in the archive. This is the level at which a cross-cultural syntax would show up.</p>';
+  h += '<table class="grammar"><thead><tr><th>Transition</th><th>Count</th><th>Traditions</th></tr></thead><tbody>';
+  trans.slice(0, 12).forEach(function (t) {
+    h += '<tr><td>' + esc(TYPE[t.a].label) + '<span class="arrow">→</span>' + esc(TYPE[t.b].label) + '</td><td class="n">' + t.n + '</td><td class="n">' + Object.keys(t.trs).length + '</td></tr>';
+  });
+  h += '</tbody></table></div>';
+
+  h += '<div class="sect"><h3>Act rhythm</h3><p class="note">Each story folded into five acts — call, test, turn, crisis, glory — with the scene families stacked inside each act. Tall columns are crowded acts; empty ones are where a tradition simply does not dwell.</p>';
+  h += '<div class="acts"><div class="hd nm">Figure</div>' + ['Call', 'Test', 'Turn', 'Crisis', 'Glory'].map(function (x) { return '<div class="hd">' + x + '</div>'; }).join('') + '<div class="hd">n</div>';
+  const BEATS = ['call', 'test', 'turn', 'crisis', 'glory'];
+  figs.forEach(function (f) {
+    h += '<div class="nm" style="font-size:11px">' + esc(f.name) + '</div>';
+    BEATS.forEach(function (b) {
+      const ps = f.pan.filter(function (p) { return p.beat === b; });
+      const max = ps.length || 1;
+      h += '<div class="actbar" title="' + esc(f.name + ' · ' + b + ' · ' + ps.length + ' panels') + '">'
+        + FAMILIES.map(function (fm) {
+          const c = ps.filter(function (p) { return TYPE[p.type].fam === fm.id; }).length;
+          return c ? '<span style="height:' + (c / max * 100) + '%;background:' + famHex(fm.id) + '"></span>' : '';
+        }).join('') + '</div>';
+    });
+    h += '<div class="tot">' + f.n + '</div>';
+  });
+  h += '</div></div>';
+
+  $('#patterns').innerHTML = h;
+  renderCmp();
+}
+
+function renderCmp() {
+  const host = $('#cmp');
+  if (!host) return;
+  if (!state.pair) {
+    host.innerHTML = '<div class="cmp" style="border-style:dashed;background:transparent"><div class="sub">Select a cell in the matrix, or a pair below, to align two stories scene by scene.</div></div>';
+    return;
+  }
+  const fa = FIGURES.find(function (f) { return f.id === state.pair[0]; });
+  const fb = FIGURES.find(function (f) { return f.id === state.pair[1]; });
+  if (!fa || !fb) return;
+  const r = simPair(fa, fb);
+  const ma = new Set(r.pairs.map(function (p) { return p[0]; }));
+  const mb = new Set(r.pairs.map(function (p) { return p[1]; }));
+  host.innerHTML = '<div class="cmp">'
+    + '<h4>' + esc(fa.name) + ' × ' + esc(fb.name) + '</h4>'
+    + '<div class="sub">' + esc(TRAD[fa.tr].name) + ' · ' + fa.n + ' panels &nbsp;—&nbsp; ' + esc(TRAD[fb.tr].name) + ' · ' + fb.n + ' panels</div>'
+    + '<div class="cmpscores"><div>overall<b>' + pct(r.score) + '</b></div><div>shared vocabulary<b>' + pct(r.jac) + '</b></div><div>common order<b>' + pct(r.lcs) + '</b></div><div>positional fit<b>' + pct(r.align) + '</b></div></div>'
+    + '<div class="cmpline"><div class="nm">' + esc(fa.name) + '</div><div class="sigrow">' + seqChips(seqPanels(fa), Array.from(ma), true) + '</div></div>'
+    + '<div class="cmpline"><div class="nm">' + esc(fb.name) + '</div><div class="sigrow">' + seqChips(seqPanels(fb), Array.from(mb), true) + '</div></div>'
+    + '<div class="chipset">' + r.shared.map(function (t) { return '<span class="tchip shared">' + esc((TYPE[t] || {}).label || t) + '</span>'; }).join('')
+    + (r.shared.length ? '' : '<span class="tchip miss">no shared scene types</span>') + '</div>'
+    + '<div class="sub" style="margin-top:10px">Outlined squares are the pairs the alignment matched, in order. A high positional fit with a low vocabulary overlap is usually coincidence; both high is a structural argument.</div>'
+    + '</div>';
+}
+
+/* =====================================================================
+   wiring
+   ===================================================================== */
+function setView(v) {
+  state.view = v;
+  document.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('on', b.dataset.view === v); });
+  $('#view-board').classList.toggle('hidden', v !== 'board');
+  $('#view-taxonomy').classList.toggle('hidden', v !== 'taxonomy');
+  $('#view-patterns').classList.toggle('hidden', v !== 'patterns');
+  $('#filterbar').style.display = v === 'board' ? '' : 'none';
+  if (v === 'patterns') renderPatterns();
+  if (v === 'taxonomy') renderTaxonomy();
+}
+
+function filterByType(id) {
+  state.type = id;
+  setView('board');
+  renderFilters();
+  renderBoard();
+  renderTaxonomy();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+$('#tabs').addEventListener('click', function (e) {
+  const b = e.target.closest('.tab');
+  if (b) setView(b.dataset.view);
+});
+
+$('#filterbar').addEventListener('click', function (e) {
+  const tr = e.target.closest('[data-trad]');
+  if (tr) {
+    const k = tr.dataset.trad;
+    if (state.trad.has(k)) state.trad.delete(k); else state.trad.add(k);
+    if (!state.trad.size) TRAD_ORDER.forEach(function (t) { state.trad.add(t); });
+    renderFilters(); renderBoard();
+    return;
+  }
+  const sh = e.target.closest('[data-show]');
+  if (sh) { state.show = sh.dataset.show; renderFilters(); renderBoard(); return; }
+  if (e.target.closest('#compactbtn')) { state.compact = !state.compact; renderFilters(); renderBoard(); return; }
+  if (e.target.closest('[data-clear]')) { state.type = null; renderFilters(); renderBoard(); renderTaxonomy(); return; }
+});
+
+$('#filterbar').addEventListener('input', function (e) {
+  if (e.target.id === 'q') { state.q = e.target.value; renderBoard(); }
+});
+
+$('#patterns').addEventListener('click', function (e) {
+  const ins = e.target.closest('[data-inset]');
+  if (ins) { state.withInset = ins.dataset.inset === '1'; renderPatterns(); }
+});
+
+document.addEventListener('click', function (e) {
+  const card = e.target.closest('.card');
+  if (card) { openPanel(card.dataset.id); return; }
+  const op = e.target.closest('[data-open]');
+  if (op) { openPanel(op.dataset.open); return; }
+  const pair = e.target.closest('[data-pair]');
+  if (pair) {
+    state.pair = pair.dataset.pair.split('|');
+    renderCmp();
+    const cmp = $('#cmp');
+    if (cmp) cmp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  const ty = e.target.closest('[data-type]');
+  if (ty) { filterByType(ty.dataset.type); return; }
+  const ft = e.target.closest('[data-filtertype]');
+  if (ft) { closeDrawer(); filterByType(ft.dataset.filtertype); }
+});
+
+$('#drclose').addEventListener('click', closeDrawer);
+$('#scrim').addEventListener('click', closeDrawer);
+$('#drprev').addEventListener('click', function () { stepPanel(-1); });
+$('#drnext').addEventListener('click', function () { stepPanel(1); });
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') closeDrawer();
+  if (state.sel && !$('#drawer').classList.contains('on')) return;
+  if (e.key === 'ArrowRight') stepPanel(1);
+  if (e.key === 'ArrowLeft') stepPanel(-1);
+});
+
+/* =====================================================================
+   boot
+   ===================================================================== */
+renderCounts();
+renderFilters();
+renderBoard();
+renderTaxonomy();
+renderPatterns();
+console.log('Panel Atlas:', FIGURES.length, 'figures,', ALL.length, 'panels,', TYPES.length, 'scene types.');
+</script>
+</body>
+</html>

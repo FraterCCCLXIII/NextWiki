@@ -27,6 +27,8 @@ export const KOSMO_TOOLS: Record<
   settlement: { file: "settlement-lab.html", title: "Settlement Lab", group: "atlas" },
   contraption: { file: "contraption-sim.html", title: "Contraption simulator", group: "atlas" },
   graph: { file: "graph.html", title: "Graph & calculator", group: "atlas" },
+  "lineage-world": { file: "lineage-world.html", title: "Lineage of mankind", group: "atlas" },
+  "genome-map": { file: "genome-map.html", title: "Map of the human genome", group: "atlas" },
   flight: { file: "flight/index.html", title: "Orbital Flight Deck", group: "atlas" },
   "flight-deck": { file: "flight/deck.html", title: "Flight deck console", group: "atlas" },
   "flight-dynamics": { file: "flight/dynamics.html", title: "Flight dynamics", group: "atlas" },

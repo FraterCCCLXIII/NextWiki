@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" role="img" aria-labelledby="bpTitle bpDesc">
+  <title id="bpTitle">Ground plan of Angkor Wat</title>
+  <desc id="bpDesc">Schematic plan of the temple: square moat and west causeway, outer gallery, three concentric enclosures, the quincunx of five towers at the centre, libraries, and reflecting pools.</desc>
+  <defs>
+    <pattern id="grat" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0V30M0 30H30" fill="none" stroke="#cfc3aa" stroke-width=".5"/>
+    </pattern>
+    <pattern id="sand" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#c8b99c" stroke-width=".8" opacity=".4"/>
+    </pattern>
+    <style>
+      .water{fill:#b7cbc4;fill-opacity:.55;stroke:#5d6f6a;stroke-width:1.2}
+      .island{fill:#f1e7d3;stroke:#2f2820;stroke-width:1.6}
+      .gallery{fill:#e9ddc5;stroke:#2f2820;stroke-width:1.5}
+      .hair{fill:none;stroke:#5b5142;stroke-width:.8}
+      .dash{fill:none;stroke:#8a7a63;stroke-width:.9;stroke-dasharray:6 5}
+      .tower{fill:#e2d3b6;stroke:#2f2820;stroke-width:1.4}
+      .tower-in{fill:none;stroke:#6a5f51;stroke-width:.8}
+      .mono{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;fill:#6a5f51;letter-spacing:.08em}
+      .sm{font-family:"Helvetica Neue",Arial,sans-serif;font-size:10px;fill:#6a5f51}
+      .tag circle{fill:#8e4227;stroke:#f6efe2;stroke-width:1.2}
+      .tag text{fill:#f6efe2;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;text-anchor:middle}
+      .hits{fill:none;stroke:#8e4227;stroke-width:.9;opacity:.85}
+    </style>
+  </defs>
+  <rect width="900" height="660" fill="#f6efe2"/>
+  <rect width="900" height="660" fill="url(#grat)"/>
+
+  <!-- moat -->
+  <rect class="water" x="118" y="92" width="700" height="470"/>
+  <rect class="island" fill="url(#sand)" x="172" y="146" width="592" height="362"/>
+
+  <!-- west causeway -->
+  <rect class="island" x="96" y="304" width="80" height="44"/>
+  <rect class="island" x="172" y="304" width="150" height="44"/>
+  <path class="hair" d="M100 312 H320 M100 340 H320"/>
+
+  <!-- outer gallery -->
+  <rect class="gallery" x="196" y="170" width="544" height="314"/>
+  <rect class="hair" x="214" y="188" width="508" height="278"/>
+  <rect class="gallery" x="196" y="300" width="46" height="54"/>
+  <rect class="gallery" x="482" y="146" width="44" height="24"/>
+  <rect class="gallery" x="482" y="484" width="44" height="24"/>
+  <rect class="gallery" x="722" y="300" width="30" height="54"/>
+
+  <!-- second enclosure -->
+  <rect class="gallery" x="292" y="236" width="368" height="182"/>
+  <rect class="hair" x="306" y="250" width="340" height="154"/>
+
+  <!-- third enclosure / quincunx base -->
+  <rect class="gallery" x="366" y="276" width="220" height="118"/>
+  <rect class="hair" x="380" y="288" width="192" height="94"/>
+
+  <!-- towers -->
+  <g>
+    <circle class="tower" cx="480" cy="318" r="26"/>
+    <circle class="tower-in" cx="480" cy="318" r="15"/>
+    <circle class="tower" cx="404" cy="292" r="17"/>
+    <circle class="tower" cx="556" cy="292" r="17"/>
+    <circle class="tower" cx="404" cy="356" r="17"/>
+    <circle class="tower" cx="556" cy="356" r="17"/>
+  </g>
+  <path class="hair" d="M480 292 V344 M454 318 H506"/>
+
+  <!-- libraries -->
+  <rect class="tower" x="322" y="196" width="44" height="26"/>
+  <rect class="tower" x="590" y="196" width="44" height="26"/>
+  <rect class="tower" x="322" y="424" width="44" height="26"/>
+  <rect class="tower" x="590" y="424" width="44" height="26"/>
+
+  <!-- reflecting pools -->
+  <rect class="water" x="234" y="206" width="52" height="36"/>
+  <rect class="water" x="668" y="206" width="52" height="36"/>
+
+  <!-- tags -->
+  <g class="tag" id="tag-1"><line class="hits" x1="196" y1="70" x2="196" y2="112"/><circle cx="188" cy="58" r="11"/><text x="188" y="62">1</text></g>
+  <g class="tag" id="tag-2"><line class="hits" x1="70" y1="230" x2="110" y2="302"/><circle cx="70" cy="216" r="11"/><text x="70" y="220">2</text></g>
+  <g class="tag" id="tag-3"><line class="hits" x1="752" y1="120" x2="700" y2="176"/><circle cx="764" cy="110" r="11"/><text x="764" y="114">3</text></g>
+  <g class="tag" id="tag-4"><line class="hits" x1="612" y1="470" x2="562" y2="360"/><circle cx="622" cy="482" r="11"/><text x="622" y="486">4</text></g>
+  <g class="tag" id="tag-5"><line class="hits" x1="470" y1="480" x2="478" y2="346"/><circle cx="466" cy="492" r="11"/><text x="466" y="496">5</text></g>
+  <g class="tag" id="tag-6"><line class="hits" x1="290" y1="556" x2="340" y2="470"/><circle cx="282" cy="568" r="11"/><text x="282" y="572">6</text></g>
+  <g class="tag" id="tag-7"><line class="hits" x1="690" y1="560" x2="636" y2="454"/><circle cx="700" cy="572" r="11"/><text x="700" y="576">7</text></g>
+  <g class="tag" id="tag-8"><line class="hits" x1="120" y1="560" x2="240" y2="248"/><circle cx="110" cy="572" r="11"/><text x="110" y="576">8</text></g>
+
+  <!-- north + scale -->
+  <g transform="translate(846 92)">
+    <path d="M0 -22 L8 8 L0 2 L-8 8 Z" fill="#2f2820"/>
+    <text y="26" text-anchor="middle" class="mono">N</text>
+  </g>
+  <g transform="translate(330 620)">
+    <path d="M0 0 H160" stroke="#2f2820" stroke-width="1.2"/>
+    <path d="M0 -4 V4 M80 -3 V3 M160 -4 V4" stroke="#2f2820" stroke-width="1.2"/>
+    <text x="0" y="14" class="mono">0</text>
+    <text x="146" y="14" class="mono">200 m</text>
+  </g>
+  <text x="850" y="636" text-anchor="end" class="mono">PLAN 04 · ANGKOR WAT · SCHEMATIC</text>
+</svg>

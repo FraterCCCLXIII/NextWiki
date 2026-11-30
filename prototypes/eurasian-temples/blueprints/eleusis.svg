@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" role="img" aria-labelledby="bpTitle bpDesc">
+  <title id="bpTitle">Ground plan of the sanctuary of Demeter and Kore at Eleusis</title>
+  <desc id="bpDesc">Schematic plan showing the Telesterion with its inner column grid and anaktoron, the stoas, the Greater and Lesser Propylaia, the Plutonion, the temple of Artemis, the Well of Kallichoron and the Roman shops.</desc>
+  <defs>
+    <pattern id="grat" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0V30M0 30H30" fill="none" stroke="#cfc3aa" stroke-width=".5"/>
+    </pattern>
+    <pattern id="earth" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#c8b99c" stroke-width=".8" opacity=".5"/>
+    </pattern>
+    <style>
+      .mass{fill:#e9ddc5;stroke:#2f2820;stroke-width:1.3}
+      .mass-lt{fill:#f1e7d3;stroke:#2f2820;stroke-width:1.1}
+      .roof{fill:#c4703f;fill-opacity:.22;stroke:#2f2820;stroke-width:1.3}
+      .wall{fill:none;stroke:#2f2820;stroke-width:1.8}
+      .hair{fill:none;stroke:#5b5142;stroke-width:.7}
+      .dash{fill:none;stroke:#8a7a63;stroke-width:.9;stroke-dasharray:6 5}
+      .col{fill:#2f2820}
+      .lbl{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;fill:#2f2820;font-weight:600;letter-spacing:.02em}
+      .sm{font-family:"Helvetica Neue",Arial,sans-serif;font-size:10px;fill:#6a5f51}
+      .mono{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;fill:#6a5f51;letter-spacing:.08em}
+      .tag circle{fill:#8e4227;stroke:#f6efe2;stroke-width:1.2}
+      .tag text{fill:#f6efe2;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;text-anchor:middle}
+      .hits{fill:none;stroke:#8e4227;stroke-width:.9;opacity:.85}
+    </style>
+  </defs>
+  <rect width="900" height="660" fill="#f6efe2"/>
+  <rect width="900" height="660" fill="url(#grat)"/>
+
+  <!-- sacred way -->
+  <path class="dash" d="M900 166 L706 166 L632 190 L556 238 L486 292"/>
+  <text class="mono" x="700" y="158" text-anchor="end">SACRED WAY</text>
+
+  <!-- precinct -->
+  <path class="mass" fill="url(#earth)" d="M128 236 L300 128 L566 118 L700 168 L742 302 L726 470 L560 536 L300 520 L160 430 Z"/>
+  <path class="wall" d="M128 236 L300 128 L566 118 L700 168 L742 302 L726 470 L560 536 L300 520 L160 430 Z"/>
+
+  <!-- stoa west -->
+  <rect class="mass-lt" x="168" y="230" width="60" height="240"/>
+  <g class="col">
+    <circle cx="198" cy="246" r="4"/><circle cx="198" cy="272" r="4"/><circle cx="198" cy="298" r="4"/>
+    <circle cx="198" cy="324" r="4"/><circle cx="198" cy="350" r="4"/><circle cx="198" cy="376" r="4"/>
+    <circle cx="198" cy="402" r="4"/><circle cx="198" cy="428" r="4"/><circle cx="198" cy="454" r="4"/>
+  </g>
+
+  <!-- stoa south -->
+  <rect class="mass-lt" x="300" y="452" width="248" height="58"/>
+  <g class="col">
+    <circle cx="320" cy="481" r="4"/><circle cx="356" cy="481" r="4"/><circle cx="392" cy="481" r="4"/>
+    <circle cx="428" cy="481" r="4"/><circle cx="464" cy="481" r="4"/><circle cx="500" cy="481" r="4"/>
+    <circle cx="532" cy="481" r="4"/>
+  </g>
+
+  <!-- bouleuterion / shops block -->
+  <rect class="mass-lt" x="248" y="430" width="52" height="40"/>
+  <rect class="roof" x="236" y="196" width="264" height="264"/>
+  <text class="sm" x="248" y="188">TELESTERION</text>
+
+  <!-- steps -->
+  <g class="hair">
+    <path d="M470 200 L494 200 L494 430 L470 430"/>
+    <path d="M478 204 L486 204 L486 426 L478 426"/>
+    <path d="M240 430 L240 448 L470 448 L470 430"/>
+    <path d="M244 440 L244 456 L466 456"/>
+  </g>
+
+  <!-- telesterion walls -->
+  <rect class="mass" x="236" y="196" width="234" height="234"/>
+  <rect class="hair" x="248" y="208" width="210" height="210"/>
+
+  <!-- interior columns -->
+  <g class="col">
+    <circle cx="272" cy="232" r="5"/><circle cx="308" cy="232" r="5"/><circle cx="344" cy="232" r="5"/><circle cx="398" cy="232" r="5"/><circle cx="434" cy="232" r="5"/>
+    <circle cx="272" cy="268" r="5"/><circle cx="308" cy="268" r="5"/><circle cx="344" cy="268" r="5"/><circle cx="398" cy="268" r="5"/><circle cx="434" cy="268" r="5"/>
+    <circle cx="272" cy="304" r="5"/><circle cx="308" cy="304" r="5"/><circle cx="434" cy="304" r="5"/>
+    <circle cx="272" cy="340" r="5"/><circle cx="308" cy="340" r="5"/><circle cx="434" cy="340" r="5"/>
+    <circle cx="272" cy="376" r="5"/><circle cx="308" cy="376" r="5"/><circle cx="344" cy="376" r="5"/><circle cx="398" cy="376" r="5"/><circle cx="434" cy="376" r="5"/>
+    <circle cx="272" cy="404" r="5"/><circle cx="308" cy="404" r="5"/><circle cx="344" cy="404" r="5"/><circle cx="398" cy="404" r="5"/><circle cx="434" cy="404" r="5"/>
+  </g>
+
+  <!-- anaktoron -->
+  <rect class="mass-lt" x="332" y="292" width="46" height="48"/>
+  <rect class="hair" x="338" y="298" width="34" height="36"/>
+
+  <!-- greater propylaia -->
+  <rect class="roof" x="596" y="150" width="68" height="54"/>
+  <rect class="mass-lt" x="572" y="156" width="24" height="42"/>
+  <g class="col">
+    <circle cx="610" cy="160" r="4"/><circle cx="632" cy="160" r="4"/><circle cx="652" cy="160" r="4"/>
+    <circle cx="610" cy="194" r="4"/><circle cx="632" cy="194" r="4"/><circle cx="652" cy="194" r="4"/>
+  </g>
+
+  <!-- lesser propylaia -->
+  <rect class="mass-lt" x="516" y="212" width="72" height="50"/>
+  <g class="col">
+    <circle cx="530" cy="226" r="3.5"/><circle cx="552" cy="226" r="3.5"/><circle cx="572" cy="226" r="3.5"/>
+    <circle cx="530" cy="248" r="3.5"/><circle cx="552" cy="248" r="3.5"/><circle cx="572" cy="248" r="3.5"/>
+  </g>
+
+  <!-- plutonion -->
+  <ellipse class="hair" cx="700" cy="300" rx="30" ry="20"/>
+  <path class="dash" d="M670 288 C676 268 724 268 730 290"/>
+  <text class="sm" x="700" y="336" text-anchor="middle">cave</text>
+
+  <!-- temple of artemis propylaia -->
+  <rect class="roof" x="684" y="402" width="58" height="44"/>
+  <g class="col">
+    <circle cx="694" cy="412" r="3.5"/><circle cx="712" cy="412" r="3.5"/><circle cx="730" cy="412" r="3.5"/>
+    <circle cx="694" cy="436" r="3.5"/><circle cx="712" cy="436" r="3.5"/><circle cx="730" cy="436" r="3.5"/>
+  </g>
+
+  <!-- roman shops -->
+  <g class="mass-lt">
+    <rect x="560" y="474" width="26" height="22"/><rect x="590" y="478" width="26" height="22"/>
+    <rect x="620" y="482" width="26" height="22"/><rect x="650" y="486" width="26" height="22"/>
+    <rect x="680" y="488" width="26" height="22"/>
+  </g>
+  <text class="sm" x="560" y="514">Roman shops</text>
+
+  <!-- well -->
+  <circle class="hair" cx="556" cy="322" r="10"/>
+  <circle class="col" cx="556" cy="322" r="3"/>
+
+  <!-- tags -->
+  <g class="tag" id="tag-1"><line class="hits" x1="132" y1="162" x2="238" y2="244"/><circle cx="122" cy="155" r="11"/><text x="122" y="159">1</text></g>
+  <g class="tag" id="tag-2"><line class="hits" x1="400" y1="110" x2="356" y2="290"/><circle cx="400" cy="96" r="11"/><text x="400" y="100">2</text></g>
+  <g class="tag" id="tag-3"><line class="hits" x1="646" y1="100" x2="636" y2="150"/><circle cx="646" cy="86" r="11"/><text x="646" y="90">3</text></g>
+  <g class="tag" id="tag-4"><line class="hits" x1="790" y1="236" x2="588" y2="230"/><circle cx="802" cy="236" r="11"/><text x="802" y="240">4</text></g>
+  <g class="tag" id="tag-5"><line class="hits" x1="790" y1="330" x2="728" y2="304"/><circle cx="802" cy="330" r="11"/><text x="802" y="334">5</text></g>
+  <g class="tag" id="tag-6"><line class="hits" x1="788" y1="428" x2="744" y2="424"/><circle cx="800" cy="428" r="11"/><text x="800" y="432">6</text></g>
+  <g class="tag" id="tag-7"><line class="hits" x1="532" y1="556" x2="552" y2="334"/><circle cx="524" cy="568" r="11"/><text x="524" y="572">7</text></g>
+  <g class="tag" id="tag-8"><line class="hits" x1="410" y1="588" x2="470" y2="494"/><circle cx="400" cy="600" r="11"/><text x="400" y="604">8</text></g>
+
+  <!-- north + scale + caption -->
+  <g transform="translate(846 78)">
+    <path d="M0 -22 L8 8 L0 2 L-8 8 Z" fill="#2f2820"/>
+    <text y="26" text-anchor="middle" class="mono">N</text>
+  </g>
+  <g transform="translate(56 620)">
+    <path d="M0 0 H120" stroke="#2f2820" stroke-width="1.2"/>
+    <path d="M0 -4 V4 M40 -3 V3 M80 -3 V3 M120 -4 V4" stroke="#2f2820" stroke-width="1.2"/>
+    <text x="0" y="16" class="mono">0</text>
+    <text x="112" y="16" class="mono">100 m</text>
+    <text x="0" y="-9" class="mono">APPROX.</text>
+  </g>
+  <text x="850" y="628" text-anchor="end" class="mono">PLAN 01 · ELEUSIS · SCHEMATIC</text>
+</svg>

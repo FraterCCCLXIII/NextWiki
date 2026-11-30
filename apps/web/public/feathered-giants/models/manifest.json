@@ -1,0 +1,137 @@
+{
+  "therizinosaurus": {
+    "file": "models/therizinosaurus.glb",
+    "name": "Therizinosaurus",
+    "author": "Tim",
+    "license": "CC BY (Sketchfab licence, checked via API)",
+    "source": "https://sketchfab.com/3d-models/7f13ea8b20a248d3ba2862e856098ff7",
+    "faces": 35332,
+    "bytes": 9013144
+  },
+  "deinocheirus": {
+    "file": "models/deinocheirus.glb",
+    "name": "Amazing Dinoworld 2 Deinocheirus",
+    "author": "Jurassic Radassic",
+    "license": "CC BY (Sketchfab licence, checked via API)",
+    "source": "https://sketchfab.com/3d-models/4703539a0ee64f29b4735368bee351c1",
+    "faces": 54688,
+    "bytes": 6425412
+  },
+  "gigantoraptor": {
+    "file": "models/gigantoraptor.glb",
+    "name": "gigantoraptor",
+    "author": "seth the yutyrannus",
+    "license": "CC BY (Sketchfab licence, checked via API)",
+    "source": "https://sketchfab.com/3d-models/e51509d66d464104aef1b72c298a40cf",
+    "faces": 83568,
+    "bytes": 4608244
+  },
+  "dakotaraptor": {
+    "file": "models/dakotaraptor.glb",
+    "name": "Dakotaraptor",
+    "author": "Gigan_FK",
+    "license": "CC BY (Sketchfab licence, checked via API)",
+    "source": "https://sketchfab.com/3d-models/703573e6919140f9a8c5930192bb133c",
+    "faces": 18774,
+    "bytes": 2778444
+  },
+  "utahraptor": {
+    "file": "models/utahraptor.glb",
+    "name": "utahraptor",
+    "author": "seth the yutyrannus",
+    "license": "CC BY (Sketchfab licence, checked via API)",
+    "source": "https://sketchfab.com/3d-models/82ac27761214441f8b31cf50d79fc72c",
+    "faces": 92356,
+    "bytes": 5922312
+  },
+  "austroraptor": {
+    "file": "models/austroraptor.glb",
+    "name": "austroraptor (not animated)",
+    "author": "seth the yutyrannus",
+    "license": "CC BY (Sketchfab licence, checked via API)",
+    "source": "https://sketchfab.com/3d-models/9525eca500ad45ab85bbb6dd8589fa92",
+    "faces": 15128,
+    "bytes": 4695504
+  },
+  "megaraptor": {
+    "file": "models/megaraptor.glb",
+    "name": "megaraptor",
+    "author": "victory_why",
+    "license": "CC BY (Sketchfab licence, checked via API)",
+    "source": "https://sketchfab.com/3d-models/e7af2211fc3047809d520c1d20236104",
+    "faces": 24864,
+    "bytes": 1478148
+  },
+  "microraptor": {
+    "file": "models/microraptor.glb",
+    "name": "microraptor",
+    "author": "seth the yutyrannus",
+    "license": "CC BY (Sketchfab licence, checked via API)",
+    "source": "https://sketchfab.com/3d-models/1abac0f2cd8b4d7491a60c289856e533",
+    "faces": 70788,
+    "bytes": 4199344
+  },
+  "kelenken": {
+    "file": "models/kelenken.glb",
+    "name": "Dinoraul's Kelenken",
+    "author": "Sammy the Citipati",
+    "license": "CC BY (Sketchfab licence, checked via API)",
+    "source": "https://sketchfab.com/3d-models/f7663a692042441e8428253f82ba745e",
+    "faces": 50734,
+    "bytes": 2723364
+  },
+  "phorusrhacos": {
+    "file": "models/phorusrhacos.glb",
+    "name": "phorusrhacos",
+    "author": "seth the yutyrannus",
+    "license": "CC BY (Sketchfab licence, checked via API)",
+    "source": "https://sketchfab.com/3d-models/e8504d8fd896469297b4634923cf6b3b",
+    "faces": 25334,
+    "bytes": 1854768
+  },
+  "aepyornis-maximus": {
+    "file": "models/aepyornis-maximus.glb",
+    "name": "Elephant Bird",
+    "author": "Weird Animal Maker",
+    "license": "CC BY (Sketchfab licence, checked via API)",
+    "source": "https://sketchfab.com/3d-models/3c7af1d6522c463aa1d35a68dd96ed63",
+    "faces": 193166,
+    "bytes": 18647752
+  },
+  "quetzalcoatlus": {
+    "file": "models/quetzalcoatlus.glb",
+    "name": "Quetzalcoatlus",
+    "author": "kenchoo",
+    "license": "CC BY (Sketchfab licence, checked via API)",
+    "source": "https://sketchfab.com/3d-models/9c11a18eabe740e2850a0ab1c4c90eba",
+    "faces": 16014,
+    "bytes": 3876372
+  },
+  "hatzegopteryx": {
+    "file": "models/hatzegopteryx.glb",
+    "name": "Witton Hatz assembled",
+    "author": "Prestosuchus2",
+    "license": "CC BY (Sketchfab licence, checked via API)",
+    "source": "https://sketchfab.com/3d-models/3fdf6eb359f84dbe85a906a37f5b710f",
+    "faces": 74360,
+    "bytes": 2117788
+  },
+  "pteranodon": {
+    "file": "models/pteranodon.glb",
+    "name": "Pteranodon (Animated)",
+    "author": "Chistodrako._.",
+    "license": "CC BY (Sketchfab licence, checked via API)",
+    "source": "https://sketchfab.com/3d-models/7d7683df41d1405283f160e81a5dff1b",
+    "faces": 13494,
+    "bytes": 7485240
+  },
+  "thalassodromeus": {
+    "file": "models/thalassodromeus.glb",
+    "name": "Dinoraul's Thalassodromeus 2",
+    "author": "Sammy the Citipati",
+    "license": "CC BY (Sketchfab licence, checked via API)",
+    "source": "https://sketchfab.com/3d-models/be765f047af04312b9b7a4357b624b3b",
+    "faces": 46002,
+    "bytes": 2447920
+  }
+}

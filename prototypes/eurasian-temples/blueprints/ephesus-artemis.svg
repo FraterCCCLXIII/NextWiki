@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" role="img" aria-labelledby="bpTitle bpDesc">
+  <title id="bpTitle">Ground plan of the Temple of Artemis at Ephesus</title>
+  <desc id="bpDesc">Schematic dipteral plan: a stepped platform, a double peristyle of one hundred and twenty-seven Ionic columns, a closed cella entered from the east, and the monumental altar to the east.</desc>
+  <defs>
+    <pattern id="grat" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0V30M0 30H30" fill="none" stroke="#cfc3aa" stroke-width=".5"/>
+    </pattern>
+    <style>
+      .mass{fill:#e9ddc5;stroke:#2f2820;stroke-width:1.3}
+      .mass-lt{fill:#f1e7d3;stroke:#2f2820;stroke-width:1.1}
+      .roof{fill:#c4703f;fill-opacity:.2;stroke:#2f2820;stroke-width:1.3}
+      .step{fill:none;stroke:#5b5142;stroke-width:.8}
+      .hair{fill:none;stroke:#5b5142;stroke-width:.7}
+      .dash{fill:none;stroke:#8a7a63;stroke-width:.9;stroke-dasharray:6 5}
+      .col{fill:#2f2820}
+      .sm{font-family:"Helvetica Neue",Arial,sans-serif;font-size:10px;fill:#6a5f51}
+      .mono{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;fill:#6a5f51;letter-spacing:.08em}
+      .tag circle{fill:#8e4227;stroke:#f6efe2;stroke-width:1.2}
+      .tag text{fill:#f6efe2;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;text-anchor:middle}
+      .hits{fill:none;stroke:#8e4227;stroke-width:.9;opacity:.85}
+    </style>
+  </defs>
+  <rect width="900" height="660" fill="#f6efe2"/>
+  <rect width="900" height="660" fill="url(#grat)"/>
+
+  <!-- sacred way -->
+  <path class="dash" d="M900 500 L800 480 L760 420 L748 320"/>
+  <text class="mono" x="898" y="520" text-anchor="end">SACRED WAY</text>
+
+  <!-- platform steps -->
+  <g class="step">
+    <rect x="150" y="168" width="596" height="316"/>
+    <rect x="158" y="176" width="580" height="300"/>
+    <rect x="166" y="184" width="564" height="284"/>
+  </g>
+  <rect class="mass" x="174" y="192" width="548" height="268"/>
+
+  <!-- outer peristyle -->
+  <g class="col">
+    <circle cx="198" cy="210" r="5"/><circle cx="222" cy="210" r="5"/><circle cx="248" cy="210" r="5"/><circle cx="276" cy="210" r="5"/><circle cx="306" cy="210" r="5"/><circle cx="336" cy="210" r="5"/><circle cx="366" cy="210" r="5"/><circle cx="396" cy="210" r="5"/><circle cx="426" cy="210" r="5"/><circle cx="456" cy="210" r="5"/><circle cx="486" cy="210" r="5"/><circle cx="516" cy="210" r="5"/><circle cx="546" cy="210" r="5"/><circle cx="576" cy="210" r="5"/><circle cx="606" cy="210" r="5"/><circle cx="636" cy="210" r="5"/><circle cx="666" cy="210" r="5"/><circle cx="698" cy="210" r="5"/>
+    <circle cx="198" cy="442" r="5"/><circle cx="222" cy="442" r="5"/><circle cx="248" cy="442" r="5"/><circle cx="276" cy="442" r="5"/><circle cx="306" cy="442" r="5"/><circle cx="336" cy="442" r="5"/><circle cx="366" cy="442" r="5"/><circle cx="396" cy="442" r="5"/><circle cx="426" cy="442" r="5"/><circle cx="456" cy="442" r="5"/><circle cx="486" cy="442" r="5"/><circle cx="516" cy="442" r="5"/><circle cx="546" cy="442" r="5"/><circle cx="576" cy="442" r="5"/><circle cx="606" cy="442" r="5"/><circle cx="636" cy="442" r="5"/><circle cx="666" cy="442" r="5"/><circle cx="698" cy="442" r="5"/>
+    <circle cx="198" cy="240" r="5"/><circle cx="198" cy="272" r="5"/><circle cx="198" cy="306" r="5"/><circle cx="198" cy="340" r="5"/><circle cx="198" cy="374" r="5"/><circle cx="198" cy="410" r="5"/>
+    <circle cx="698" cy="240" r="5"/><circle cx="698" cy="272" r="5"/><circle cx="698" cy="306" r="5"/><circle cx="698" cy="340" r="5"/><circle cx="698" cy="374" r="5"/><circle cx="698" cy="410" r="5"/>
+  </g>
+
+  <!-- inner peristyle -->
+  <g class="col">
+    <circle cx="226" cy="240" r="4.2"/><circle cx="252" cy="240" r="4.2"/><circle cx="280" cy="240" r="4.2"/><circle cx="310" cy="240" r="4.2"/><circle cx="340" cy="240" r="4.2"/><circle cx="370" cy="240" r="4.2"/><circle cx="400" cy="240" r="4.2"/><circle cx="430" cy="240" r="4.2"/><circle cx="460" cy="240" r="4.2"/><circle cx="490" cy="240" r="4.2"/><circle cx="520" cy="240" r="4.2"/><circle cx="550" cy="240" r="4.2"/><circle cx="580" cy="240" r="4.2"/><circle cx="610" cy="240" r="4.2"/><circle cx="640" cy="240" r="4.2"/><circle cx="670" cy="240" r="4.2"/>
+    <circle cx="226" cy="412" r="4.2"/><circle cx="252" cy="412" r="4.2"/><circle cx="280" cy="412" r="4.2"/><circle cx="310" cy="412" r="4.2"/><circle cx="340" cy="412" r="4.2"/><circle cx="370" cy="412" r="4.2"/><circle cx="400" cy="412" r="4.2"/><circle cx="430" cy="412" r="4.2"/><circle cx="460" cy="412" r="4.2"/><circle cx="490" cy="412" r="4.2"/><circle cx="520" cy="412" r="4.2"/><circle cx="550" cy="412" r="4.2"/><circle cx="580" cy="412" r="4.2"/><circle cx="610" cy="412" r="4.2"/><circle cx="640" cy="412" r="4.2"/><circle cx="670" cy="412" r="4.2"/>
+    <circle cx="226" cy="270" r="4.2"/><circle cx="226" cy="300" r="4.2"/><circle cx="226" cy="330" r="4.2"/><circle cx="226" cy="360" r="4.2"/><circle cx="226" cy="390" r="4.2"/>
+    <circle cx="670" cy="270" r="4.2"/><circle cx="670" cy="300" r="4.2"/><circle cx="670" cy="330" r="4.2"/><circle cx="670" cy="360" r="4.2"/><circle cx="670" cy="390" r="4.2"/>
+  </g>
+
+  <!-- cella -->
+  <rect class="mass-lt" x="300" y="268" width="348" height="116"/>
+  <rect class="hair" x="312" y="280" width="324" height="92"/>
+  <rect class="mass" x="652" y="304" width="14" height="44"/>
+  <text class="sm" x="312" y="262">CELLA · ARTEMIS INSIDE</text>
+
+  <!-- old croesus platform -->
+  <rect class="dash" x="260" y="248" width="410" height="156"/>
+  <text class="mono" x="266" y="584">EARLIER PLATFORM BENEATH</text>
+
+  <!-- altar -->
+  <g>
+    <rect class="mass-lt" x="782" y="272" width="72" height="96"/>
+    <rect class="roof" x="794" y="284" width="48" height="72"/>
+    <path class="hair" d="M782 272 L770 272 L770 368 L782 368"/>
+  </g>
+
+  <!-- tags -->
+  <g class="tag" id="tag-1"><line class="hits" x1="168" y1="120" x2="186" y2="176"/><circle cx="158" cy="108" r="11"/><text x="158" y="112">1</text></g>
+  <g class="tag" id="tag-2"><line class="hits" x1="360" y1="120" x2="420" y2="240"/><circle cx="352" cy="108" r="11"/><text x="352" y="112">2</text></g>
+  <g class="tag" id="tag-3"><line class="hits" x1="470" y1="536" x2="474" y2="384"/><circle cx="470" cy="550" r="11"/><text x="470" y="554">3</text></g>
+  <g class="tag" id="tag-4"><line class="hits" x1="700" y1="536" x2="660" y2="348"/><circle cx="706" cy="550" r="11"/><text x="706" y="554">4</text></g>
+  <g class="tag" id="tag-5"><line class="hits" x1="842" y1="180" x2="824" y2="270"/><circle cx="842" cy="166" r="11"/><text x="842" y="170">5</text></g>
+  <g class="tag" id="tag-6"><line class="hits" x1="120" y1="470" x2="196" y2="470"/><circle cx="108" cy="470" r="11"/><text x="108" y="474">6</text></g>
+  <g class="tag" id="tag-7"><line class="hits" x1="812" y1="592" x2="780" y2="500"/><circle cx="822" cy="604" r="11"/><text x="822" y="608">7</text></g>
+
+  <!-- north + scale -->
+  <g transform="translate(846 92)">
+    <path d="M0 -22 L8 8 L0 2 L-8 8 Z" fill="#2f2820"/>
+    <text y="26" text-anchor="middle" class="mono">N</text>
+  </g>
+  <g transform="translate(56 604)">
+    <path d="M0 0 H120" stroke="#2f2820" stroke-width="1.2"/>
+    <path d="M0 -4 V4 M40 -3 V3 M80 -3 V3 M120 -4 V4" stroke="#2f2820" stroke-width="1.2"/>
+    <text x="0" y="16" class="mono">0</text>
+    <text x="108" y="16" class="mono">100 m</text>
+    <text x="0" y="-9" class="mono">APPROX.</text>
+  </g>
+  <text x="850" y="628" text-anchor="end" class="mono">PLAN 02 · EPHESUS · SCHEMATIC</text>
+</svg>

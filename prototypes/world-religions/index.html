@@ -1,0 +1,3889 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A Tree of World Religions</title>
+<style>
+  :root {
+    --paper: #f5efe4;
+    --card: #fffdf8;
+    --ink: #2e2a25;
+    --muted: #7c6d58;
+    --line: #dccdb4;
+    --rule: #cbbb9f;
+    --accent: #6f4e2f;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    padding: 11px 20px;
+    background: #fbf7ee;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand h1 { margin: 0; font-size: 19px; letter-spacing: .2px; }
+  .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); font-style: italic; }
+  .spacer { flex: 1; }
+  .tools { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .tools input {
+    width: 210px;
+    padding: 7px 10px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    outline: none;
+  }
+  .tools input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(111,78,47,.12); }
+  button {
+    font: inherit;
+    font-size: 12.5px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 7px 11px;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button.icon { min-width: 32px; font-size: 15px; line-height: 1; padding: 6px 8px; }
+  button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fffdf7; }
+  button[aria-pressed="true"]:hover { color: #fffdf7; }
+  button:disabled { opacity: .4; cursor: default; }
+  button:disabled:hover { border-color: var(--rule); color: var(--ink); }
+  select {
+    font: inherit;
+    font-size: 12.5px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 6px 7px;
+    cursor: pointer;
+  }
+  select:hover, select:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+
+  main { flex: 1; display: flex; min-height: 0; }
+  #stage {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 26% 16%, #fcf8ef 0%, var(--paper) 62%),
+      var(--paper);
+  }
+  #tree { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+  #tree.dragging { cursor: grabbing; }
+
+  .hint {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    background: rgba(251,247,238,.9);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 4px 8px;
+    pointer-events: none;
+  }
+  #findbar {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    display: none;
+    font-size: 12px;
+    color: var(--accent);
+    background: rgba(255,253,246,.94);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 5px 9px;
+  }
+  #findbar.on { display: block; }
+
+  aside {
+    flex: none;
+    width: 358px;
+    overflow-y: auto;
+    padding: 16px 18px 30px;
+    background: #fbf7ee;
+    border-left: 1px solid var(--line);
+  }
+  aside h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.24; }
+  aside h3 {
+    margin: 18px 0 6px;
+    font-size: 10.5px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  aside p { margin: 0 0 8px; font-size: 13px; line-height: 1.52; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; line-height: 1.45; }
+  .dates { font-size: 13px; color: var(--muted); font-style: italic; }
+  .note {
+    margin-top: 10px;
+    padding: 9px 11px;
+    font-size: 12.5px;
+    line-height: 1.48;
+    background: #f6efe2;
+    border-left: 2px solid var(--rule);
+    border-radius: 0 4px 4px 0;
+  }
+  .tagline {
+    display: inline-block;
+    margin: 0 0 9px;
+    padding: 2px 7px;
+    font-size: 10px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: #8a5a2c;
+    background: #f3e3cd;
+    border: 1px dashed #c79a6a;
+    border-radius: 3px;
+  }
+  .back {
+    display: inline-block;
+    margin: 0 0 10px;
+    font-size: 12px;
+    color: #6a4a2a;
+    cursor: pointer;
+    text-decoration: none;
+    border-bottom: 1px dotted #b99a74;
+  }
+  .back:hover { color: var(--accent); }
+  .fam-chip {
+    display: inline-block;
+    margin: 0 0 8px;
+    padding: 2px 8px;
+    font-size: 10.5px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: #fff;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .facts { margin: 10px 0 0; display: grid; gap: 5px; font-size: 12.5px; }
+  .facts div { display: grid; grid-template-columns: 96px 1fr; gap: 8px; }
+  .facts dt, .facts .k { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; padding-top: 1px; }
+  .facts .v { line-height: 1.4; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    text-align: left;
+    padding: 5px 9px;
+    font-size: 12.5px;
+    line-height: 1.25;
+    background: #fff;
+  }
+  .chip span { display: block; font-size: 10.5px; color: var(--muted); }
+  .legend { display: grid; gap: 5px; font-size: 12.5px; }
+  .legend button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    padding: 5px 8px;
+    background: transparent;
+    border-color: transparent;
+  }
+  .legend button:hover { background: #fff; border-color: var(--line); }
+  .legend button.on { background: #fff; border-color: var(--rule); }
+  .legend button em { font-style: normal; color: var(--muted); font-size: 11px; margin-left: auto; }
+  .swatch { width: 11px; height: 11px; border-radius: 2px; flex: none; }
+  .key { display: grid; gap: 6px; font-size: 12.5px; }
+  .key div { display: flex; align-items: center; gap: 9px; }
+  .key .ln { width: 26px; flex: none; height: 0; border-top: 2px solid #bda98c; }
+  .key .ln.dashed { border-top-style: dashed; border-top-color: #b08050; }
+  .key .ln.influence { border-top-style: dotted; border-top-color: #ad8b5e; }
+  .key .dagger { width: 26px; text-align: center; color: #8a7a66; flex: none; }
+  .src-list { margin: 6px 0 0; padding-left: 16px; font-size: 12px; line-height: 1.5; }
+  .src-list li { margin-bottom: 4px; }
+  .src-list a { color: #6a4a2a; }
+  .foot { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+
+  /* ---- tree ---- */
+  .edge { fill: none; stroke: #c0ac8c; stroke-width: 1.4; }
+  /* ---- cladogram & radial ---- */
+  .stem { fill: none; stroke-width: 1.5; }
+  .stem.gone, .rad.gone { stroke-dasharray: 3 2.5; opacity: .7; }
+  .cbar { fill: none; stroke-width: 1.2; }
+  .rad { fill: none; stroke-width: 1.2; opacity: .85; }
+  .arc { fill: none; stroke-width: 1; opacity: .55; }
+  .cl { font-size: 9.5px; fill: #5b4d3c; }
+  .card:hover .cl, .card.sel .cl { fill: #1d1913; font-weight: 700; }
+  .wedge { opacity: .16; }
+  .famname { font-size: 25px; font-weight: 700; fill: #4b3f31; opacity: .55; letter-spacing: .5px; }
+  .axis-line { fill: none; stroke: #bba98c; stroke-width: 1; }
+  .axis-text { font-size: 9.5px; fill: #8d7c66; }
+  .riv { fill: none; stroke-width: 2.1; }
+  .riv.syn { stroke-dasharray: 4 3; }
+  .riv.tip { stroke-width: 2.5; }
+  .riv.tip.gone { stroke-dasharray: 4 2.5; opacity: .75; }
+  .riv-label { font-size: 9.5px; fill: #4e4133; }
+  .riv-label.gone { fill: #a3543f; }
+  .card:hover .riv-label, .card.sel .riv-label { fill: #1d1913; font-weight: 700; }
+  .riv-fam { font-size: 19px; font-weight: 700; opacity: .9; }
+  .riv-count { font-size: 9px; fill: #9a8a72; }
+  .riv-grid { fill: none; stroke: #cbb997; stroke-width: 1; opacity: .16; }
+  .axis-name { font-size: 10.5px; fill: #8d7c66; letter-spacing: 2px; text-transform: uppercase; }
+  .edge.influence { stroke: #ad8b5e; stroke-width: 1; stroke-dasharray: 2 4; opacity: .8; }
+  .edge.dashed { stroke-dasharray: 5 5; stroke: #b08050; }
+  .card { cursor: pointer; }
+  .card .bg { fill: var(--card); stroke: var(--rule); stroke-width: 1; transition: stroke .12s, fill .12s; }
+  .card .nm { font-size: 12.5px; font-weight: 700; fill: var(--ink); }
+  .card .mt { font-size: 10.2px; fill: #8b7a63; }
+  .card.ext .bg { stroke-dasharray: 4 3; }
+  .card.ext .nm { fill: #6c6154; }
+  .card:hover .bg { stroke: var(--accent); stroke-width: 1.6; }
+  .card.sel .bg { stroke: var(--accent); stroke-width: 2.3; fill: #fdf3dc; }
+  .card .tog circle { fill: #fbf6ec; stroke: var(--rule); stroke-width: 1; }
+  .card .tog:hover circle { stroke: var(--accent); }
+  .card .tog text { font-size: 11px; fill: #7b6b57; text-anchor: middle; }
+  .card, .edge { transition: opacity .16s ease; }
+
+  #tree.pathmode .card:not(.path) { opacity: .3; }
+  #tree.pathmode .edge:not(.path) { opacity: .16; }
+  #tree.searching .card:not(.hit) { opacity: .1; }
+  #tree.searching .edge:not(.hit) { opacity: .06; }
+  #tree.filtering .card:not(.famhit) { opacity: .1; }
+  #tree.filtering .edge:not(.famhit) { opacity: .06; }
+  #tree.searching .card.hit .bg { stroke: #9c5f24; stroke-width: 1.7; }
+
+  /* ---- timeline view ---- */
+  .axis-line { stroke: #c9b699; stroke-width: 1; }
+  .axis-tick { stroke: #bda98c; stroke-width: 1; }
+  .axis-label { font-size: 10.5px; fill: #8a7a63; }
+  .axis-caption { font-size: 10px; fill: #a2937b; font-style: italic; }
+  .grid { stroke: #e7dbc8; stroke-width: 1; stroke-dasharray: 2 6; }
+  .bar { transition: opacity .16s ease; }
+  .bar-label { font-size: 9.5px; fill: #fffdf7; pointer-events: none; }
+  .bar-label.out { font-size: 10px; fill: #55493a; }
+  .card.ext .bar { stroke: #8b7a63; stroke-width: .8; stroke-dasharray: 3 2; }
+  .card:hover .bar { stroke: #2e2a25; stroke-width: 1.4; }
+  .card.sel .bar { stroke: #2e2a25; stroke-width: 2; }
+  .edge.drop { stroke: #c0ac8c; stroke-width: 1.2; }
+
+  @media (max-width: 900px) {
+    main { flex-direction: column; }
+    aside { width: auto; max-height: 46vh; border-left: 0; border-top: 1px solid var(--line); }
+    .tools input { width: 140px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>A Tree of World Religions</h1>
+    <p id="stats">Loading the branches…</p>
+  </div>
+  <div class="spacer"></div>
+  <div class="tools">
+    <select id="view" aria-label="Graph view" title="Change the kind of graph">
+      <option value="tree">Tree view</option>
+      <option value="timeline">Timeline view</option>
+      <option value="clado">Time cladogram</option>
+      <option value="fan">Fan (sunburst)</option>
+      <option value="radial">Radial circle</option>
+      <option value="river">River (fishtail)</option>
+    </select>
+    <button id="time-align" aria-pressed="false" title="Place every node at its date on a shared time scale">Time scale</button>
+    <input id="search" type="search" placeholder="Search traditions, places, dates" aria-label="Search the tree" />
+    <button class="icon" id="zoom-out" title="Zoom out" aria-label="Zoom out">&minus;</button>
+    <button class="icon" id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+    <button id="fit">Fit all</button>
+    <button id="expand">Expand all</button>
+    <button id="collapse">Families</button>
+  </div>
+</header>
+
+<main>
+  <div id="stage">
+    <svg id="tree" role="img" aria-label="A tree of world religious traditions">
+      <g id="vp"></g>
+    </svg>
+    <div id="findbar"></div>
+    <div class="hint">drag to pan &middot; scroll to zoom &middot; click a card to open or close its branch, and read its outline</div>
+  </div>
+  <aside id="panel"></aside>
+</main>
+
+<script>
+/* ==================================================================
+   HOW THIS FILE IS ORGANISED
+   One nested literal holds the whole tree. Each node may carry:
+     name, yr (date or era), rg (region), ad (adherents, approximate),
+     fam (branch colour — inherited), note (panel text), w (Wikipedia
+     article slug), ext (no longer practised), syn (descent is
+     contested, partial or syncretic — drawn with a dashed line).
+   ================================================================== */
+
+const COL = {
+  root: "#8a7257",
+  trad: "#5f7a4e",
+  anci: "#8a7043",
+  iran: "#a2543f",
+  ind:  "#b5762b",
+  east: "#4e7f7a",
+  abr:  "#6f4e7d",
+  new:  "#6b6e8c"
+};
+const FAM = {
+  trad: "Indigenous & traditional",
+  anci: "Ancient Near East & Mediterranean",
+  iran: "Iranian",
+  ind:  "Indian (Dharmic)",
+  east: "East Asian",
+  abr:  "Abrahamic",
+  new:  "Modern & new movements"
+};
+
+const TREE = {
+  name: "World religious traditions",
+  yr: "c. 40,000 BCE – present",
+  rg: "Worldwide",
+  fam: "root",
+  open: true,
+  w: "Religion",
+  note: "Every tradition here grew out of older practice and the people who carried it, so this diagram draws lines of teaching, scripture, institution and rite — not claims about truth. Where traditions borrow, split or merge, the edge follows the most widely accepted account of the descent, and a dashed edge marks a line that is partial, disputed or syncretic. The three periods below the root are not traditions but periods: they gather the practices the named branches came out of, which is why their edges are dashed.",
+  kids: [
+    {
+      name: "Indigenous & traditional religions",
+      yr: "c. 40,000 BCE – present",
+      rg: "Africa, the Americas, Oceania, the Arctic, Europe",
+      ad: "c. 400–600 million (very uncertain)",
+      fam: "trad",
+      w: "Folk_religion",
+      note: "Place-based traditions, most of them oral, most without a founder, a fixed canon or even a name for themselves until outsiders supplied one. They are not survivals: many are living faiths with millions of adherents, and several have been reshaped by mission, colonialism and migration.",
+      kids: [
+        {
+          name: "African traditional religions",
+          yr: "c. 3000 BCE – present",
+          rg: "Sub-Saharan Africa",
+          ad: "c. 100–150 million",
+          w: "Traditional_African_religion",
+          note: "A family of related cosmologies across hundreds of peoples, usually built around a remote high god, a tier of nature and ancestor spirits, divination, and rites of healing and initiation.",
+          kids: [
+            {
+              name: "Yoruba religion",
+              yr: "c. 1000 CE – present",
+              rg: "Nigeria, Benin, Togo",
+              ad: "c. 5–10 million in Africa",
+              w: "Yoruba_religion",
+              note: "Ifá divination, the orisha (deities such as Ọ̀ṣun, Ṣàngó and Ọ̀rúnmìlà) and a creator god, Olódùmarè. Carried across the Atlantic, where it took new forms.",
+              kids: [
+                {
+                  name: "Santería (Regla de Ocha)",
+                  yr: "19th c.",
+                  rg: "Cuba",
+                  ad: "c. 1–3 million",
+                  w: "Santería",
+                  note: "Yoruba orisha practice continued among enslaved and free Africans in Cuba, with Catholic saints as a public face and initiatory houses (ilé) as its structure."
+                },
+                {
+                  name: "Candomblé",
+                  yr: "19th c.",
+                  rg: "Bahia, Brazil",
+                  w: "Candomblé",
+                  note: "Brazilian orixá worship organised in terreiro houses, with several nations (Ketu, Jeje, Angola) preserving distinct African roots."
+                },
+                {
+                  name: "Umbanda",
+                  yr: "c. 1908",
+                  rg: "Rio de Janeiro, Brazil",
+                  ad: "c. 500,000 (self-declared)",
+                  syn: true,
+                  w: "Umbanda",
+                  note: "A Brazilian synthesis of Yoruba orishas, Kardecist spiritism, Catholic devotion and Indigenous and Kongo elements."
+                }
+              ]
+            },
+            {
+              name: "West African Vodun",
+              yr: "c. 1600 CE – present",
+              rg: "Benin, Togo, Ghana",
+              ad: "c. 1–4 million",
+              w: "West_African_Vodun",
+              note: "Vodun (spirit) traditions of Dahomey and the Gold Coast, centred on ancestors, tutelary spirits and possession. The word and much of the practice crossed to the Americas.",
+              kids: [
+                {
+                  name: "Haitian Vodou",
+                  yr: "18th c.",
+                  rg: "Haiti",
+                  ad: "c. 2–3 million",
+                  w: "Haitian_Vodou",
+                  note: "Developed in colonial Saint-Domingue from Fon, Kongo and other African practice with Catholic elements; its lwa are served by houngan and mambo."
+                },
+                {
+                  name: "Louisiana Voodoo",
+                  yr: "19th c.",
+                  rg: "New Orleans",
+                  w: "Louisiana_Voodoo",
+                  note: "A related African-diaspora tradition of the lower Mississippi, shaped by Haitian arrivals and local Catholic and conjure practice."
+                }
+              ]
+            },
+            {
+              name: "Akan religion",
+              yr: "c. 1000 CE – present",
+              rg: "Ghana, Ivory Coast",
+              w: "Akan_religion",
+              note: "Worship of Nyame, the supreme sky god, and the abosom (lesser spirits), with ancestor veneration and the akom healing and possession rites."
+            },
+            {
+              name: "Kongo religion",
+              yr: "c. 1000 CE – present",
+              rg: "Congo basin, Angola",
+              w: "Kongo_religion",
+              note: "Nkisi power objects, ancestor veneration and a cosmology of the living, the dead and the not-yet-born.",
+              kids: [
+                {
+                  name: "Palo",
+                  yr: "16th c.",
+                  rg: "Cuba",
+                  w: "Palo_(religion)",
+                  note: "Kongo-derived initiatory tradition in Cuba, built on prendas or ngangas: consecrated vessels holding spirit power."
+                },
+                {
+                  name: "Kumina",
+                  yr: "19th c.",
+                  rg: "Jamaica",
+                  w: "Kumina",
+                  note: "Kongo-descended Jamaican practice of drumming, dancing and spirit possession, brought by indentured Africans after emancipation."
+                }
+              ]
+            },
+            {
+              name: "Dogon religion",
+              yr: "c. 1500 CE – present",
+              rg: "Bandiagara, Mali",
+              w: "Dogon_religion",
+              note: "A cosmos explained through the Nommo, the pale fox and the sigi festival cycle — long studied by outsiders, and in places over-systematised by them."
+            },
+            {
+              name: "Zulu traditional religion",
+              yr: "c. 1600 CE – present",
+              rg: "Southern Africa",
+              w: "Zulu_traditional_religion",
+              note: "Belief in a first ancestor, uMvelinqangi, and the amadlozi (ancestral spirits), approached through diviners (izangoma) and herbalists (inyanga)."
+            }
+          ]
+        },
+        {
+          name: "Native American religions",
+          yr: "c. 10,000 BCE – present",
+          rg: "North America",
+          w: "Native_American_religion",
+          note: "Dozens of distinct traditions, nearly all rooted in particular landscapes, kinship with animals and plants, and oral narrative rather than doctrine.",
+          kids: [
+            {
+              name: "Lakota spirituality",
+              yr: "c. 1700 – present",
+              rg: "Great Plains",
+              w: "Lakota_mythology",
+              note: "Wakan Tanka, the sacred Powers, approached through the Seven Rites, notably the sun dance and the sweat lodge; the pipe is central to prayer.",
+              kids: [
+                {
+                  name: "Native American Church",
+                  yr: "1880s; chartered 1918",
+                  rg: "Plains, Oklahoma",
+                  ad: "c. 250,000",
+                  syn: true,
+                  w: "Native_American_Church",
+                  note: "The peyote religion: an all-night rite of prayer, singing and sacramental peyote combining Plains tradition with Christian language, legally protected since 1994."
+                }
+              ]
+            },
+            {
+              name: "Diné (Navajo) spirituality",
+              yr: "c. 1400 – present",
+              rg: "Southwest",
+              w: "Diné_Bahaneʼ",
+              note: "The emergence story, the Holy People and the aim of hózhǫ́ — balance and beauty — restored through chantways performed by hataałii."
+            },
+            {
+              name: "Longhouse religion",
+              yr: "1799",
+              rg: "Haudenosaunee, New York",
+              w: "Longhouse_Religion",
+              note: "Gaiwiio, the Code of Handsome Lake: a prophetic reform of Haudenosaunee practice blending older ceremony with Quaker and Christian moral teaching."
+            },
+            {
+              name: "Mesoamerican religion",
+              yr: "c. 1500 BCE – 16th c. CE",
+          ext: true,
+              rg: "Mexico, Guatemala",
+              w: "Mesoamerican_religion",
+              note: "A shared sacred world of calendrical divination, blood sacrifice and reciprocal debt to the gods, elaborated by Olmec, Zapotec, Toltec, Maya and Mexica.",
+              kids: [
+                {
+                  name: "Aztec (Mexica) religion",
+                  yr: "14th–16th c.",
+                  ext: true,
+                  rg: "Central Mexico",
+                  w: "Aztec_religion",
+                  note: "Huitzilopochtli, Tlaloc and a pantheon ordered around sun, rain and maize; the tonalpohualli calendar and human offerings sustained the cosmos."
+                },
+                {
+                  name: "Maya religion",
+                  yr: "c. 1000 BCE – present",
+                  rg: "Yucatán, highland Guatemala",
+                  w: "Maya_religion",
+                  note: "Creator deities, the Hero Twins of the Popol Vuh and a 260-day calendar; still practised, heavily entwined with Catholicism."
+                }
+              ]
+            },
+            {
+              name: "Andean religion",
+              yr: "c. 1000 BCE – present",
+              rg: "Peru, Bolivia, Ecuador",
+              ad: "c. 30 million (overlapping with Catholicism)",
+              w: "Andean_religions",
+              note: "Pachamama (the earth mother), the apus (mountain lords) and Inti the sun, with reciprocity (ayni) as the governing ethic."
+            },
+            {
+              name: "Mapuche religion",
+              yr: "c. 1000 CE – present",
+              rg: "Chile, Argentina",
+              w: "Mapuche_religion",
+              note: "A cosmology of ngen (spirits of place), the machi (shaman-diviner) and a four-part world, sustained by the ngillatun ceremony."
+            },
+            {
+              name: "Ghost Dance",
+              yr: "1889–1890",
+              rg: "Great Basin and Plains",
+              ext: true,
+              w: "Ghost_Dance",
+              note: "Wovoka’s prophecy of a restored world through ritual dance, taken up across the Plains and ending at Wounded Knee in 1890."
+            }
+          ]
+        },
+        {
+          name: "Circumpolar & Inner Asian shamanism",
+          yr: "c. 8000 BCE – present",
+          rg: "Arctic, Siberia, Central Asia",
+          w: "Shamanism",
+          note: "Traditions in which a practitioner travels in ecstasy between the worlds on behalf of the community — a family of techniques and roles rather than a single religion.",
+          kids: [
+            {
+              name: "Inuit religion",
+              yr: "c. 2000 BCE – present",
+              rg: "Arctic Canada, Greenland, Alaska",
+              w: "Inuit_religion",
+              note: "A world of inua (owners or souls) governed by Sedna of the sea and Silla of the sky, with taboo (piqujait) keeping order and the angakkuq mediating crises."
+            },
+            {
+              name: "Sámi shamanism",
+              yr: "c. 1000 BCE – present",
+              rg: "Sápmi (northern Scandinavia)",
+              w: "Sámi_shamanism",
+              note: "The noaidi’s drum, joik song and offerings to the sieidi; suppressed by missionaries, and central to modern Sámi identity."
+            },
+            {
+              name: "Siberian shamanism",
+              yr: "c. 2000 BCE – present",
+              rg: "Siberia",
+              w: "Shamanism_in_Siberia",
+              note: "The classic ethnography of shamanism: drum and costume, sickness as election, and journeys to recover souls. Suppressed under Soviet rule and partly revived since."
+            },
+            {
+              name: "Tengrism",
+              yr: "c. 500 BCE – present",
+              rg: "Mongolian and Turkic steppe",
+              w: "Tengrism",
+              note: "Worship of Tengri, the eternal sky, with the khagan as its earthly representative; the state cult of the Göktürk and Mongol empires.",
+              kids: [
+                {
+                  name: "Mongolian shamanism",
+                  rg: "Mongolia, Buryatia",
+                  w: "Mongolian_shamanism",
+                  note: "Ongon spirit cults, the tengeri and the ovoo cairn offerings, revived openly since 1990."
+                },
+                {
+                  name: "Modern Tengrism",
+                  yr: "1990s",
+                  rg: "Central Asia",
+                  syn: true,
+                  w: "Tengrism",
+                  note: "Post-Soviet national revivals in Kazakhstan, Kyrgyzstan, Mongolia and Turkey, presenting Tengrism as an indigenous identity as much as a faith."
+                }
+              ]
+            },
+            {
+              name: "Ainu spirituality",
+              rg: "Hokkaido, Japan",
+              w: "Ainu_people",
+              note: "The kamuy (spirits) dwell in animals, plants and objects; the bear-sending ceremony (iyomante) honoured the kamuy who gave itself as food."
+            }
+          ]
+        },
+        {
+          name: "Oceanian religions",
+          yr: "c. 50,000 BCE – present",
+          rg: "Australia, Pacific",
+          w: "Religion_in_Oceania",
+          note: "The Pacific produced some of the oldest continuous religious practice on earth and some of the newest, born from the collision with colonial power.",
+          kids: [
+            {
+              name: "Aboriginal Australian religion",
+              yr: "c. 50,000 BCE – present",
+              rg: "Australia",
+              w: "Aboriginal_Australian_religion",
+              note: "The Dreaming: the continuing creation in which ancestral beings shaped land, law and kinship; held in song, dance, painting and story rather than scripture."
+            },
+            {
+              name: "Māori religion",
+              yr: "13th c. – present",
+              rg: "Aotearoa New Zealand",
+              w: "Māori_religion",
+              note: "Ranginui and Papatūānuku, the separation of sky and earth, tapu and mana, and an oral corpus preserved in whakapapa and waiata.",
+              kids: [
+                {
+                  name: "Ringatū",
+                  yr: "1864",
+                  rg: "North Island, New Zealand",
+                  w: "Ringatū",
+                  note: "Founded by the prophet Te Kooti Arikirangi, whose biblical and Māori teaching gave a defeated people a new covenant."
+                },
+                {
+                  name: "Rātana",
+                  yr: "1918",
+                  rg: "New Zealand",
+                  ad: "c. 40,000",
+                  w: "Rātana",
+                  note: "T. W. Ratana’s healing ministry, combining Māori spirituality with Christian claims; a small church with a permanent political voice in New Zealand."
+                }
+              ]
+            },
+            {
+              name: "Hawaiian religion",
+              yr: "13th c. – present",
+              rg: "Hawai‘i",
+              w: "Hawaiian_religion",
+              note: "A pantheon of akua — Kāne, Kū, Lono, Kanaloa — with the kapu system, temple precincts (heiau) and genealogy (mo‘okū‘auhau). The 1819 abolition of kapu began its collapse; practice and sovereignty movements revived it."
+            },
+            {
+              name: "Melanesian cargo cults",
+              yr: "1930s – present",
+              rg: "Papua New Guinea, Vanuatu",
+              syn: true,
+              w: "John_Frum",
+              note: "Movements of prophetic hope around the arrival of cargo, from John Frum on Tanna to the Prince Philip Movement — usually read as a critique of colonial power rather than simple confusion."
+            }
+          ]
+        },
+        {
+          name: "European paganism",
+          yr: "c. 2000 BCE – 12th c. CE; revived since",
+          ext: true,
+          rg: "Europe",
+          w: "Paganism",
+          note: "The pre-Christian religions of Europe, extinguished by conversion between the 4th and 14th centuries and reconstructed from the 18th century onward.",
+          kids: [
+            {
+              name: "Celtic polytheism",
+              yr: "c. 500 BCE – 4th c. CE",
+              rg: "Gaul, Britain, Ireland",
+              ext: true,
+              w: "Celtic_polytheism",
+              note: "Lugus, Brigantia, the Dagda and the Morrígan; a druidic class that left no writings, known through Roman accounts, Irish and Welsh literature and archaeology.",
+              kids: [
+                {
+                  name: "Modern Druidry",
+                  yr: "1792",
+                  rg: "Britain, US",
+                  syn: true,
+                  w: "Celtic_neopaganism",
+                  note: "Iolo Morganwg’s revived gorsedd ceremony and the orders that followed: seasonal ritual, scholarship and environmental spirituality."
+                }
+              ]
+            },
+            {
+              name: "Germanic paganism",
+              yr: "c. 500 BCE – 11th c.",
+              rg: "Scandinavia, Germany, England",
+              ext: true,
+              w: "Germanic_paganism",
+              note: "A world of gods, giants and fate, with sacrifice (blót) and veneration of ancestors; converted between the 7th and 11th centuries.",
+              kids: [
+                {
+                  name: "Norse religion",
+                  yr: "c. 500–1100 CE",
+                  rg: "Scandinavia",
+                  ext: true,
+                  w: "Norse_religion",
+                  note: "Óðinn, Þórr and Freyr, the Vanir and the æsir, Ragnarök and Valhöll; our texts, the Eddas, were written by Christians in the 13th century.",
+                  kids: [
+                    {
+                      name: "Heathenry",
+                      yr: "1970s",
+                      rg: "Iceland, Scandinavia, US, UK",
+                      syn: true,
+                      w: "Heathenry_(new_religious_movement)",
+                      note: "Reconstruction of Norse religion around blót and sumbel, kinship and honour, with a hard internal argument about racism and inclusion."
+                    }
+                  ]
+                },
+                {
+                  name: "Anglo-Saxon paganism",
+                  yr: "5th–7th c.",
+                  rg: "England",
+                  ext: true,
+                  w: "Anglo-Saxon_paganism",
+                  note: "Woden, Thunor and Frīg, with burial rites and the ship burial at Sutton Hoo; displaced by the Gregorian mission from 597."
+                }
+              ]
+            },
+            {
+              name: "Slavic paganism",
+              yr: "c. 500–1168 CE",
+              rg: "Eastern Europe",
+              ext: true,
+              w: "Slavic_paganism",
+              note: "Perun the thunderer and Veles of the underworld; the temple at Arkona was destroyed in 1168, ending organised cult in the west Slavic lands.",
+              kids: [
+                {
+                  name: "Rodnovery",
+                  yr: "19th–20th c.",
+                  rg: "Russia, Ukraine, Poland",
+                  syn: true,
+                  w: "Slavic_Native_Faith",
+                  note: "Slavic native faith movements: sometimes ecological and scholarly, sometimes bound up with nationalism."
+                }
+              ]
+            },
+            {
+              name: "Baltic & Finnish paganism",
+              yr: "c. 500–14th c.",
+              rg: "Lithuania, Latvia, Finland",
+              ext: true,
+              w: "Baltic_mythology",
+              note: "The last pagan state religion in Europe: Lithuania was not converted until 1387. Its sacred groves, thunder god Perkūnas and folk calendar survived long in custom.",
+              kids: [
+                {
+                  name: "Romuva & Dievturība",
+                  yr: "20th c.",
+                  rg: "Lithuania, Latvia",
+                  syn: true,
+                  w: "Romuva_(religion)",
+                  note: "Baltic revival movements, recognised by the state in the 1990s, gathering folk song, seasonal rite and pre-Christian reconstruction."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      name: "Ancient Near Eastern & Mediterranean religions",
+      yr: "c. 3500 BCE – 4th c. CE",
+      ext: true,
+      rg: "Mesopotamia, Egypt, the Levant, Anatolia, Greece, Rome",
+      fam: "anci",
+      w: "Ancient_religion",
+      note: "The temple and city cults of the ancient Mediterranean. Almost all were extinguished as public religions between the 4th and 6th centuries CE, but their festivals, images and ideas passed into the Abrahamic faiths — and into revival movements in the present.",
+      kids: [
+        {
+          name: "Mesopotamian religion",
+          yr: "c. 3500 BCE – 3rd c. CE",
+          rg: "Sumer, Babylonia, Assyria",
+          ext: true,
+          w: "Ancient_Mesopotamian_religion",
+          note: "Temple cities served Enlil, Inanna and later Marduk; the king was a steward, and divination, exorcism and the New Year akitu festival ordered public life.",
+          kids: [
+            {
+              name: "Babylonian religion",
+              yr: "c. 1800–539 BCE",
+              rg: "Babylonia",
+              ext: true,
+              w: "Babylonian_religion",
+              note: "Marduk rose to head the pantheon; the Enuma Elish creation epic and priestly astronomy became foundations of later astrology."
+            },
+            {
+              name: "Assyrian religion",
+              yr: "c. 2000 BCE – 3rd c. CE",
+              rg: "Assyria",
+              ext: true,
+              w: "Ancient_Mesopotamian_religion",
+              note: "Ashur as national god of an empire built on his mandate; the last temple cults lingered at Harran into late antiquity."
+            }
+          ]
+        },
+        {
+          name: "Ancient Egyptian religion",
+          yr: "c. 3100 BCE – 4th c. CE",
+          rg: "Nile valley",
+          ext: true,
+          w: "Ancient_Egyptian_religion",
+          note: "Ma‘at (order) held against isfet (chaos), local gods fused into national ones, and an elaborate mortuary cult aimed at eternal life. The last temples closed under Theodosius I.",
+          kids: [
+            {
+              name: "Atenism",
+              yr: "14th c. BCE",
+              rg: "Amarna",
+              ext: true,
+              w: "Atenism",
+              note: "Akhenaten’s short-lived promotion of the sun disc Aten — often called the first monotheism, though how exclusive it really was is debated."
+            },
+            {
+              name: "Kemetism",
+              yr: "1970s",
+              rg: "Egypt and diaspora",
+              syn: true,
+              w: "Kemetism",
+              note: "Modern reconstruction of Egyptian religion: small, but a clear case of an ancient cult revived."
+            }
+          ]
+        },
+        {
+          name: "Canaanite religion",
+          yr: "c. 2000 BCE – 4th c. CE",
+          rg: "The Levant",
+          ext: true,
+          w: "Canaanite_religion",
+          note: "El the father of the gods, Baal the storm, Asherah and Anat, known chiefly from the Ugaritic tablets. Israelite religion emerged from this world while reworking it.",
+          kids: [
+            {
+              name: "Phoenician & Punic religion",
+              yr: "c. 1000 BCE – 4th c. CE",
+              rg: "Lebanon, Carthage",
+              ext: true,
+              w: "Phoenician_religion",
+              note: "Melqart, Tanit and Baal Hammon, with tophet sanctuaries whose child offerings remain fiercely debated."
+            }
+          ]
+        },
+        {
+          name: "Anatolian & Hittite religion",
+          yr: "c. 1600–1180 BCE",
+          rg: "Hittite empire",
+          ext: true,
+          w: "Hittite_mythology",
+          note: "A thousand deities of conquered peoples gathered into an imperial pantheon, with the weather god Tarhunt and festivals that held the state together."
+        },
+        {
+          name: "Ancient Greek religion",
+          yr: "c. 800 BCE – 4th c. CE",
+          rg: "Greece, Aegean",
+          ext: true,
+          w: "Ancient_Greek_religion",
+          note: "Sacrifice, festival and civic cult more than belief; Homer and Hesiod gave a shared family of gods, while the mystery cults offered a personal hope of salvation.",
+          kids: [
+            {
+              name: "Hellenistic religion",
+              yr: "323 BCE – 4th c. CE",
+              rg: "Eastern Mediterranean",
+              ext: true,
+              w: "Hellenistic_religion",
+              note: "Ruler cult, Tyche (fortune) and oriental deities carried Greek forms across Alexander’s successor kingdoms."
+            },
+            {
+              name: "Roman religion",
+              yr: "c. 700 BCE – 4th c. CE",
+              rg: "Italy, the empire",
+              ext: true,
+              w: "Religion_in_ancient_Rome",
+              note: "Cultus rather than creed: contracts with the gods, pontifical law, and household and ancestral rites of the Lares and Penates.",
+              kids: [
+                {
+                  name: "Imperial cult",
+                  yr: "1st c. BCE – 4th c. CE",
+                  rg: "Roman empire",
+                  ext: true,
+                  w: "Imperial_cult_(ancient_Rome)",
+                  note: "Sacrifice to the genius of the emperor — a loyalty test as much as a devotion, and the point of friction with Christians and Jews."
+                }
+              ]
+            },
+            {
+              name: "Hellenism (modern)",
+              yr: "1990s",
+              rg: "Greece and diaspora",
+              syn: true,
+              w: "Hellenism_(religion)",
+              note: "Reconstructionist worship of the Twelve, recognised as a religion in Greece in 2017."
+            }
+          ]
+        },
+        {
+          name: "Etruscan religion",
+          yr: "c. 800–100 BCE",
+          rg: "Etruria",
+          ext: true,
+          w: "Etruscan_religion",
+          note: "A revealed religion of sacred books and haruspicy — reading the will of the gods in entrails and lightning — much of which entered Roman practice."
+        },
+        {
+          name: "Gnosticism",
+          yr: "1st–4th c. CE",
+          ext: true,
+          rg: "Mediterranean, Near East",
+          w: "Gnosticism",
+          note: "Not one church but a family of currents holding that the material world was made by a lesser power and that salvation is the soul’s awakening (gnosis) through a revealed redeemer.",
+          kids: [
+            {
+              name: "Sethianism",
+              yr: "2nd–4th c. CE",
+              rg: "Egypt, Mediterranean",
+              ext: true,
+              w: "Sethianism",
+              note: "Gnostic schools centred on Seth as revealer, preserved in the Nag Hammadi library found in 1945."
+            },
+            {
+              name: "Valentinianism",
+              yr: "2nd–4th c. CE",
+              rg: "Rome, Alexandria",
+              ext: true,
+              w: "Valentinianism",
+              note: "Valentinus’s aeons and threefold humanity: the most philosophically ambitious Gnostic school."
+            },
+            {
+              name: "Manichaeism",
+              yr: "3rd c. – c. 14th c. CE",
+              rg: "Persia to China",
+              ext: true,
+              w: "Manichaeism",
+              note: "Mani’s dualist church of Light and Darkness, once stretching from the Roman west to China; extinct as an organised religion."
+            },
+            {
+              name: "Mandaeism",
+              yr: "1st–3rd c. CE – present",
+              rg: "Iraq, Iran, diaspora",
+              ad: "c. 60,000–100,000",
+              syn: true,
+              w: "Mandaeism",
+              note: "The last surviving Gnostic religion: rebirth through living water and the teaching of John the Baptist, with a Persianate cosmology. Its origin is disputed between the Jordan valley and Babylonia."
+            },
+            {
+              name: "Catharism",
+              yr: "12th–14th c.",
+              rg: "Languedoc, Italy",
+              ext: true,
+              syn: true,
+              w: "Catharism",
+              note: "The dualist good men of southern France, extinguished by the Albigensian Crusade and the Inquisition; how far they inherited ancient Gnosticism is contested."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      name: "Iranian religions",
+      yr: "c. 2000 BCE – present",
+      rg: "Iran, Central Asia, India",
+      fam: "iran",
+      w: "Iranian_religions",
+      note: "Traditions of the Iranian peoples, built around the choice between truth (asha) and falsehood (druj), fire and purity, and — in Zoroastrianism — an ethical dualism that left its mark on Judaism, Christianity and Islam.",
+      kids: [
+        {
+          name: "Proto-Indo-Iranian religion",
+          yr: "c. 2000 BCE",
+          rg: "Eurasian steppe",
+          ext: true,
+          w: "Proto-Indo-Iranian_religion",
+          note: "The reconstructed ancestor of Vedic and Iranian religion: a sky father (*dyeu-phter, from whom both Dyaus and Zeus and Jupiter descend), cosmic order, and a rite of sacrifice, drink and hymn."
+        },
+        {
+          name: "Zoroastrianism",
+          yr: "c. 1200 BCE – present",
+          rg: "Iran, then India",
+          ad: "c. 110,000–200,000",
+          w: "Zoroastrianism",
+          note: "Zarathustra’s teaching of Ahura Mazda and the Amesha Spentas, of a good creation contested by Angra Mainyu until a final renovation (Frashokereti). It puts free choice and individual moral responsibility at the centre, and holds to bodily resurrection — a combination widely thought to have shaped the Abrahamic faiths.",
+          kids: [
+            {
+              name: "Zurvanism",
+              yr: "3rd–7th c. CE",
+              rg: "Sasanian Iran",
+              ext: true,
+              w: "Zurvanism",
+              note: "A Zoroastrian current making Zurvan, Time, the father of both twin spirits — an attempt to solve the problem of evil."
+            },
+            {
+              name: "Parsis",
+              yr: "8th c. – present",
+              rg: "Gujarat, Mumbai",
+              ad: "c. 50,000–70,000",
+              w: "Parsis",
+              note: "Zoroastrians who migrated to Gujarat, with fire temples, the dakhma (tower of silence) and a disproportionately large role in modern Indian commerce and science."
+            },
+            {
+              name: "Mithraism",
+              yr: "1st–4th c. CE",
+              rg: "Roman empire",
+              ext: true,
+              syn: true,
+              w: "Mithraism",
+              note: "A Roman mystery cult, largely of soldiers, of Mithras slaying the bull — Iranian in name and imagery, but a distinct western creation."
+            }
+          ]
+        },
+        {
+          name: "Yazidism",
+          yr: "12th c. – present",
+          rg: "Northern Iraq, Syria, Caucasus",
+          ad: "c. 700,000–1 million",
+          w: "Yazidism",
+          note: "A Kurdish-speaking religion of the Peacock Angel (Melek Taus), a cycle of rebirth, hereditary castes and the shrine at Lalish. Its roots lie in a Sufi-influenced Kurdish milieu rather than in Zoroastrianism, as is often claimed."
+        },
+        {
+          name: "Yarsanism",
+          yr: "14th c. – present",
+          rg: "Western Iran, Iraq",
+          ad: "c. 500,000–1 million",
+          w: "Yarsanism",
+          note: "Ahl-e Haqq: the divine essence manifested in a succession of incarnations, with the mystical poetry of the Kalam-e Saranjam."
+        }
+      ]
+    },
+    {
+      name: "Indian (Dharmic) religions",
+      yr: "c. 2500 BCE – present",
+      rg: "South Asia",
+      ad: "c. 1.8 billion",
+      fam: "ind",
+      w: "Indian_religions",
+      note: "Traditions that share karma, saṃsāra, dharma and liberation as organising ideas — though not all of them accept every one. A family resemblance, not a common creed.",
+      kids: [
+        {
+          name: "Indus Valley religion",
+          yr: "c. 2500–1500 BCE",
+          rg: "Harappa, Mohenjo-daro",
+          ext: true,
+          syn: true,
+          w: "Indus_Valley_Civilisation",
+          note: "Known only from seals, figurines and water tanks; the Pashupati seal and the later prominence of bathing may show continuity, but the evidence is indirect."
+        },
+        {
+          name: "Vedic religion",
+          yr: "c. 1500–500 BCE",
+          rg: "Punjab, Ganges plain",
+          ext: true,
+          w: "Historical_Vedic_religion",
+          note: "The religion of the Rigveda: sacrifice (yajña) offered to the Devas — Agni, Indra, Varuna — by hereditary priests whose hymns were preserved orally with extraordinary precision.",
+          kids: [
+            {
+              name: "Brahmanism",
+              yr: "c. 900–400 BCE",
+              ext: true,
+              rg: "Northern India",
+              w: "Brahmanism",
+              note: "Priestly systematisation of Vedic ritual in the Brahmanas, while the Upanishads turned sacrifice inward towards the self (ātman) and ultimate reality (brahman). The epics and Puranas grew from the same milieu, and the devotional schools that followed are what we now call Hinduism.",
+              kids: [
+                {
+                  name: "Hinduism",
+          yr: "c. 500 BCE – present",
+          rg: "India and diaspora",
+          ad: "c. 1.1–1.2 billion",
+          w: "Hinduism",
+          note: "Not a single church but an umbrella of traditions sharing texts (Vedas, Upanishads, epics, Puranas), practices (puja, pilgrimage, festival, yoga) and a wide spectrum of theology, from non-dualism to devotional theism. The name itself is a modern, partly colonial category.",
+          kids: [
+            {
+              name: "Vaishnavism",
+              rg: "India and diaspora",
+              ad: "c. 600–700 million",
+              w: "Vaishnavism",
+              note: "Devotion to Vishnu and his avatars — above all Krishna and Rama — in the Bhagavad Gita, the Tamil hymns of the Alvars, and the schools of Ramanuja and Madhva."
+            },
+            {
+              name: "Shaivism",
+              rg: "India, Nepal, Java, Cambodia",
+              ad: "c. 250 million",
+              w: "Shaivism",
+              note: "Shiva as supreme: non-dual recognition in Kashmir, the hymns of the Tamil Nayanars, and a royal cult in Nepal and Champa."
+            },
+            {
+              name: "Shaktism",
+              rg: "Bengal, Assam, south India",
+              ad: "c. 30 million",
+              w: "Shaktism",
+              note: "The Goddess — Durga, Kali, Lakshmi, Saraswati — as ultimate reality, with tantric ritual and the ten Mahavidyas."
+            },
+            {
+              name: "Smartism",
+              rg: "India",
+              w: "Smarta_tradition",
+              note: "Adi Shankara’s non-dual (Advaita) orthodoxy: five deities worshipped as forms of one Brahman, with Vedic learning at its centre."
+            },
+            {
+              name: "Bhakti movement",
+              yr: "c. 700–1700 CE",
+              rg: "India",
+              w: "Bhakti_movement",
+              note: "A wave of devotional poetry in vernacular languages, from Andal and Basava to Kabir and Mirabai, that opened religious life beyond Sanskrit and the priesthood. It crosses every later Hindu school, and partly seeded Sikhism."
+            },
+            {
+              name: "Ayyavazhi",
+              yr: "19th c.",
+              rg: "Tamil Nadu",
+              ad: "c. 8 million (adherent claim)",
+              syn: true,
+              w: "Ayyavazhi",
+              note: "A Tamil devotional tradition around Ayya Vaikundar, counted by many as a Hindu sect and by its adherents as a separate religion."
+            }
+          ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          name: "Śramaṇa movements",
+          yr: "c. 800–400 BCE",
+          ext: true,
+          rg: "Ganges plain",
+          w: "Śramaṇa",
+          note: "Renunciant movements that rejected Vedic authority and caste, teaching karma, rebirth and a liberation won by one’s own effort — the matrix of Jainism, Buddhism and several schools now lost.",
+          kids: [
+            {
+              name: "Jainism",
+              yr: "c. 600 BCE – present",
+              rg: "India",
+              ad: "c. 4–5 million",
+              w: "Jainism",
+              note: "Mahavira’s teaching of radical non-violence (ahiṃsā), asceticism and the many-sidedness of truth (anekāntavāda). Karma is a substance to be shed, and liberation is the soul’s isolation in bliss.",
+              kids: [
+                {
+                  name: "Digambara",
+                  rg: "Southern and central India",
+                  w: "Digambara",
+                  note: "Sky-clad monks holding that women must be reborn as men to attain liberation, with a canon of their own."
+                },
+                {
+                  name: "Śvētāmbara",
+                  rg: "Western India",
+                  w: "Śvētāmbara",
+                  note: "White-clad monks and nuns, custodians of the Śvetāmbara canon and its vast commentarial literature."
+                }
+              ]
+            },
+            {
+              name: "Buddhism",
+              yr: "c. 5th c. BCE – present",
+              rg: "Asia, now global",
+              ad: "c. 500 million",
+              w: "Buddhism",
+              note: "The Buddha’s diagnosis of suffering, its cause in craving, and the eightfold path out. Teaching (dharma) and community (saṅgha) spread from the Ganges plain across Asia, splitting over doctrine, discipline and practice.",
+              kids: [
+                {
+                  name: "Theravāda",
+                  rg: "Sri Lanka, Myanmar, Thailand, Laos, Cambodia",
+                  ad: "c. 150–190 million",
+                  w: "Theravāda",
+                  note: "The school of the elders: Pali canon, the arhat ideal and intensive monastic discipline — the dominant tradition of Southeast Asia."
+                },
+                {
+                  name: "Mahāyāna",
+                  rg: "China, Japan, Korea, Vietnam",
+                  ad: "c. 200 million+",
+                  w: "Mahāyāna",
+                  note: "The great vehicle: the bodhisattva path, emptiness (śūnyatā) and a vast sutra literature, carried north along the Silk Roads.",
+                  kids: [
+                    {
+                      name: "Chan Buddhism",
+                      yr: "6th c. CE",
+                      rg: "China",
+                      w: "Chan_Buddhism",
+                      note: "Meditation-centred school claiming a wordless transmission from the Buddha, with a strong tradition of encounter dialogue and manual labour.",
+                      kids: [
+                        {
+                          name: "Zen",
+                          yr: "12th c.",
+                          rg: "Japan",
+                          w: "Zen",
+                          note: "Japanese transmission of Chan: zazen, kōans, and the Rinzai and Sōtō houses, whose influence runs through tea, gardens and the arts."
+                        }
+                      ]
+                    },
+                    {
+                      name: "Pure Land",
+                      yr: "2nd c. CE",
+                      rg: "China, Japan, Vietnam",
+                      w: "Pure_Land_Buddhism",
+                      note: "Faith in Amitābha’s vow to save those who call on his name, reborn in Sukhāvatī — the most widely practised form of Buddhism in East Asia."
+                    },
+                    {
+                      name: "Tiantai / Tendai",
+                      yr: "6th c. CE",
+                      rg: "China, Japan",
+                      w: "Tiantai",
+                      note: "Zhiyi’s reading of the Lotus Sutra as the complete teaching: one vehicle, and one moment of mind containing all reality."
+                    },
+                    {
+                      name: "Nichiren Buddhism",
+                      yr: "1253",
+                      rg: "Japan, global",
+                      w: "Nichiren_Buddhism",
+                      note: "Nichiren’s exclusive devotion to the Lotus Sutra and the chant namu myōhō renge kyō, with a prophetic and reformist temper.",
+                      kids: [
+                        {
+                          name: "Soka Gakkai",
+                          yr: "1930",
+                          rg: "Japan, worldwide",
+                          ad: "c. 11 million",
+                          w: "Soka_Gakkai",
+                          note: "A lay Nichiren organisation, now global, teaching that personal transformation — human revolution — creates social change."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  name: "Vajrayāna",
+                  yr: "6th–7th c. CE",
+                  rg: "Tibet, Nepal, Mongolia, Japan",
+                  w: "Vajrayāna",
+                  note: "Tantric Buddhism: deity yoga, mantra, visualisation and the teacher’s transmission as fast means to awakening.",
+                  kids: [
+                    {
+                      name: "Tibetan Buddhism",
+                      yr: "7th–8th c.",
+                      rg: "Tibet, Himalayas, Mongolia",
+                      w: "Tibetan_Buddhism",
+                      note: "Four main schools — Nyingma, Kagyü, Sakya and Gelug — with the Dalai Lama as Gelug head, and an enormous commentarial and ritual canon."
+                    },
+                    {
+                      name: "Shingon",
+                      yr: "9th c.",
+                      rg: "Japan",
+                      w: "Shingon_Buddhism",
+                      note: "Kūkai’s esoteric school, teaching that the whole world is the body of the cosmic Buddha Mahāvairocana."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              name: "Ājīvika",
+              yr: "5th c. BCE – 14th c. CE",
+              rg: "India",
+              ext: true,
+              w: "Ājīvika",
+              note: "A strict determinism of fate (niyati): effort is useless, because every soul passes through a fixed number of births. Once a rival of Buddhism, now known mostly from its opponents."
+            },
+            {
+              name: "Cārvāka",
+              yr: "c. 600 BCE – 12th c. CE",
+              rg: "India",
+              ext: true,
+              w: "Charvaka",
+              note: "India’s materialist school: the world from the elements, perception the only valid knowledge, and nothing after death."
+            }
+          ]
+        },
+        {
+          name: "Sant tradition",
+          yr: "c. 1200–1600 CE",
+          rg: "North India",
+          w: "Sant_Mat",
+          note: "Poets and teachers of a formless, inward God beyond temple and caste, writing in the vernacular — the current in which Kabir and Nanak stand.",
+          kids: [
+            {
+              name: "Kabir Panth",
+              yr: "15th c.",
+              rg: "North India",
+              w: "Kabir_panth",
+              note: "Followers of the weaver-poet Kabir, who mocked both Hindu and Muslim ritual and taught the divine name."
+            },
+            {
+              name: "Radha Soami",
+              yr: "1861",
+              rg: "Punjab, worldwide",
+              w: "Radha_Soami_Satsang",
+              note: "Sant Mat movement of inner sound and light meditation with a living master, since divided into several branches."
+            }
+          ]
+        },
+        {
+          name: "Sikhism",
+          yr: "1469 – present",
+          rg: "Punjab and diaspora",
+          ad: "c. 25–30 million",
+          w: "Sikhism",
+          note: "Guru Nanak’s teaching of one formless God (Ik Onkar), the equality of all people, honest work and service, developed through ten gurus and fixed in the Guru Granth Sahib as eternal guru.",
+          kids: [
+            {
+              name: "Khalsa & Sikh sects",
+              yr: "1699",
+              rg: "Punjab",
+              w: "Khalsa",
+              note: "Guru Gobind Singh’s initiation of the committed community, and the later traditions of Nihangs, Namdharis and Nirankaris."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      name: "East Asian religions",
+      yr: "c. 2000 BCE – present",
+      rg: "China, Japan, Korea, Vietnam",
+      fam: "east",
+      w: "East_Asian_religions",
+      note: "Traditions that rarely demand exclusive allegiance: a Chinese family might keep ancestral tablets, consult a Daoist priest and admire Confucian ethics without any sense of contradiction. Here the unit of religion is practice, not membership.",
+      kids: [
+        {
+          name: "Chinese folk religion",
+          yr: "c. 2000 BCE – present",
+          rg: "China, Taiwan, Southeast Asia",
+          ad: "c. 400 million (very uncertain)",
+          w: "Chinese_folk_religion",
+          note: "Worship of Heaven (Tian), ancestors and a dense local pantheon — the City God, Mazu, Guandi, the Earth God — sustained by lineage halls, festivals and geomantic practice, with almost no formal doctrine.",
+          kids: [
+            {
+              name: "Taoism",
+              yr: "c. 400 BCE; organised 142 CE",
+              rg: "China, Taiwan, diaspora",
+              ad: "c. 10 million of record",
+              w: "Taoism",
+              note: "From the Daodejing and Zhuangzi to an organised religion of priests, liturgies, talismans and inner alchemy, aiming at harmony with the Dao and, in some lineages, physical immortality.",
+              kids: [
+                {
+                  name: "Zhengyi (Orthodox Unity)",
+                  yr: "2nd c. CE",
+                  rg: "Southern China, Taiwan",
+                  w: "Zhengyi_Dao",
+                  note: "The Celestial Masters’ lineage, hereditary and married, specialising in communal liturgy, exorcism and the registration of the living and the dead."
+                },
+                {
+                  name: "Quanzhen (Complete Reality)",
+                  yr: "12th c. CE",
+                  rg: "Northern China",
+                  w: "Quanzhen_School",
+                  note: "Monastic, celibate Daoism of inner alchemy (neidan) and ascetic practice, founded in the Jin dynasty."
+                }
+              ]
+            },
+            {
+              name: "Confucianism",
+              yr: "6th c. BCE – present",
+              rg: "China, Korea, Japan, Vietnam",
+              w: "Confucianism",
+              note: "A moral and ritual tradition rather than a faith in gods: ren (humaneness), li (ritual propriety) and the cultivation of the junzi, with ancestral rites at its heart. State orthodoxy from 136 BCE.",
+              kids: [
+                {
+                  name: "Neo-Confucianism",
+                  yr: "11th–12th c.",
+                  rg: "Song China, Korea, Japan",
+                  w: "Neo-Confucianism",
+                  note: "Zhu Xi’s synthesis of Confucian ethics with Buddhist and Daoist metaphysics — li and qi, the investigation of things — and the Four Books as the examination canon for six centuries."
+                },
+                {
+                  name: "New Confucianism",
+                  yr: "20th c.",
+                  rg: "China, Taiwan, diaspora",
+                  w: "New_Confucianism",
+                  note: "Modern attempts to restate Confucian ethics as a public philosophy and a resource for democracy and human rights."
+                }
+              ]
+            },
+            {
+              name: "Chinese Buddhism",
+              yr: "1st c. CE – present",
+              rg: "China, Taiwan",
+              w: "Chinese_Buddhism",
+              note: "Buddhism translated into Chinese categories — Daoist vocabulary, filial piety, Chan meditation — producing schools with no Indian equivalent and a canon of its own."
+            },
+            {
+              name: "Yiguandao",
+              yr: "20th c.",
+              rg: "Taiwan, Southeast Asia",
+              ad: "c. 3 million",
+              syn: true,
+              w: "Yiguandao",
+              note: "A redemptive movement of the Eternal Venerable Mother, drawing on Confucian, Buddhist and Daoist elements; banned on the mainland after 1949."
+            },
+            {
+              name: "Falun Gong",
+              yr: "1992",
+              rg: "China, diaspora",
+              syn: true,
+              w: "Falun_Gong",
+              note: "A qigong-derived discipline of moral cultivation, suppressed by the Chinese state since 1999 — an example of how new Chinese movements form outside the temple system."
+            }
+          ]
+        },
+        {
+          name: "Shinto",
+          yr: "c. 6th–8th c. CE",
+          rg: "Japan",
+          ad: "c. 100 million (nominal)",
+          w: "Shinto",
+          note: "The way of the kami: powers and presences of place, ancestor, storm and mountain, met at shrines through purification (harae), offering and festival (matsuri). Shinto was only named and systematised in response to Buddhism.",
+          kids: [
+            {
+              name: "State Shinto",
+              yr: "1868–1945",
+              rg: "Japan",
+              ext: true,
+              w: "State_Shinto",
+              note: "The Meiji state’s use of shrine ritual for national unity around the emperor as living kami; disestablished by the 1945 occupation directives."
+            },
+            {
+              name: "Sect Shinto",
+              yr: "19th c.",
+              rg: "Japan",
+              w: "Sect_Shinto",
+              note: "Thirteen legally recognised shrine-independent movements — the cradle of modern Japanese new religions.",
+              kids: [
+                {
+                  name: "Tenrikyo",
+                  yr: "1838",
+                  rg: "Japan, Brazil",
+                  ad: "c. 1–2 million",
+                  w: "Tenrikyo",
+                  note: "Miki Nakayama’s revelation of God the Parent and the joyous life, with its own scriptures, dance ritual and headquarters at Tenri."
+                },
+                {
+                  name: "Konkōkyō",
+                  yr: "1859",
+                  rg: "Japan",
+                  w: "Konkōkyō",
+                  note: "Bunjiro Kawate’s teaching of a single universal parent deity, to be met in daily work and gratitude."
+                },
+                {
+                  name: "Ōmoto",
+                  yr: "1892",
+                  rg: "Japan",
+                  w: "Ōmoto",
+                  note: "Nao Deguchi’s revelations of a coming world renewal, suppressed in 1921 and 1935, and influential on later Japanese spirituality.",
+                  kids: [
+                    {
+                      name: "Seicho-no-Ie",
+                      yr: "1930",
+                      rg: "Japan, Brazil",
+                      syn: true,
+                      w: "Seicho-no-Ie",
+                      note: "A New Thought-influenced movement teaching that all is mind and that right thought heals."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          name: "Korean religions",
+          yr: "c. 1000 BCE – present",
+          rg: "Korea",
+          w: "Korean_shamanism",
+          note: "Korean religion runs through shamanic ritual (gut) as much as through Buddhism and Confucianism, and produced several indigenous modern movements.",
+          kids: [
+            {
+              name: "Korean shamanism (Muism)",
+              rg: "Korea",
+              w: "Korean_shamanism",
+              note: "The mudang, usually women, mediate between the living and the spirits in gut rites of healing and the settling of grudges."
+            },
+            {
+              name: "Cheondoism",
+              yr: "1860",
+              rg: "Korea",
+              ad: "c. 1–3 million",
+              syn: true,
+              w: "Cheondoism",
+              note: "Choe Je-u’s Donghak teaching that each person bears Heaven within, combining Confucian ethics and Daoist cultivation with resistance to foreign power."
+            },
+            {
+              name: "Jeungsanism",
+              yr: "early 20th c.",
+              rg: "Korea",
+              syn: true,
+              w: "Jeung_San_Do",
+              note: "Movements around Kang Jeungsan’s claim to have reordered the cosmos, now divided into many branches."
+            },
+            {
+              name: "Won Buddhism",
+              yr: "1916",
+              rg: "Korea",
+              syn: true,
+              w: "Won_Buddhism",
+              note: "Sotaesan’s modernised Buddhism of the one mind, with a strong social and educational programme."
+            }
+          ]
+        },
+        {
+          name: "Vietnamese religions",
+          yr: "c. 16th c. – present",
+          rg: "Vietnam",
+          w: "Religion_in_Vietnam",
+          note: "Vietnamese religion layers ancestor veneration, Buddhist and Daoist practice and local goddess cults, and produced two notable 20th-century syncretisms.",
+          kids: [
+            {
+              name: "Đạo Mẫu",
+              yr: "16th c.",
+              rg: "Northern Vietnam",
+              w: "Đạo_Mẫu",
+              note: "The mother goddess religion, with mediums (thanh đồng) and lên đồng rituals honouring the Four Palaces."
+            },
+            {
+              name: "Cao Đài",
+              yr: "1926",
+              rg: "Vietnam",
+              ad: "c. 4–6 million",
+              syn: true,
+              w: "Cao_Đài",
+              note: "A syncretism uniting the teachings of Buddha, Confucius, Jesus and Laozi, revealed through spirit séances, with Victor Hugo among its saints."
+            },
+            {
+              name: "Hòa Hảo",
+              yr: "1939",
+              rg: "Mekong delta",
+              ad: "c. 1–2 million",
+              syn: true,
+              w: "Hòa_Hảo",
+              note: "Huỳnh Phú Sổ’s plain Buddhism for the peasantry: ancestor veneration, simple ethics and no clergy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      name: "Abrahamic religions",
+      yr: "c. 1200 BCE – present",
+      rg: "Middle East, Europe, the Americas, Africa, Asia",
+      ad: "c. 4.3 billion",
+      fam: "abr",
+      w: "Abrahamic_religions",
+      note: "The traditions that trace their faith to Abraham: one God, revelation through prophets, and scripture as the record of that revelation. They are roughly half of humanity, and they disagree with one another about almost everything else.",
+      kids: [
+        {
+          name: "Ancient Israelite religion",
+          yr: "c. 1200–586 BCE",
+          ext: true,
+          rg: "Judah, Israel",
+          w: "Yahwism",
+          note: "A Levantine cult that worshipped Yahweh alongside, and eventually instead of, other gods. It emerged from Canaanite religion and was transformed by the Babylonian exile.",
+          kids: [
+            {
+              name: "Second Temple Judaism",
+              yr: "c. 516 BCE – 70 CE",
+              rg: "Judaea, Galilee, diaspora",
+              ext: true,
+              w: "Second_Temple_Judaism",
+              note: "Torah, temple sacrifice, purity and apocalyptic expectation, riven by schools — Pharisees, Sadducees, Essenes and the Jesus movement. Its destruction in 70 CE set the mould of all later Judaism.",
+              kids: [
+                {
+                  name: "Judaism",
+                  yr: "c. 500 BCE – present",
+                  rg: "Israel and diaspora",
+                  ad: "c. 15 million",
+                  w: "Judaism",
+                  note: "Covenant, Torah, and a legal and liturgical tradition maintained by rabbis after the temple fell.",
+                  kids: [
+                    {
+                      name: "Rabbinic Judaism",
+                      yr: "70 CE",
+                      rg: "Worldwide",
+                      w: "Rabbinic_Judaism",
+                      note: "The tradition of the Talmud: halakhah, midrash and synagogue prayer, built by the sages of Yavneh and Babylon.",
+                      kids: [
+                        {
+                          name: "Orthodox Judaism",
+                          rg: "Worldwide",
+                          w: "Orthodox_Judaism",
+                          note: "The binding authority of halakhah, with the Talmud and its codes as the framework of daily life.",
+                          kids: [
+                            {
+                              name: "Haredi Judaism",
+                              rg: "Israel, US, Europe",
+                              ad: "c. 2 million",
+                              w: "Haredi_Judaism",
+                              note: "Strictly observant communities with their own educational systems — the fastest-growing Jewish population."
+                            },
+                            {
+                              name: "Hasidism",
+                              yr: "1740s",
+                              rg: "Eastern Europe, worldwide",
+                              w: "Hasidic_Judaism",
+                              note: "The Baal Shem Tov’s movement of joyful devotion, rebbe-centred courts and mystical teaching."
+                            },
+                            {
+                              name: "Modern Orthodoxy",
+                              rg: "Worldwide",
+                              w: "Modern_Orthodox_Judaism",
+                              note: "Full halakhic observance combined with engagement in secular learning and the modern state."
+                            }
+                          ]
+                        },
+                        {
+                          name: "Conservative Judaism",
+                          yr: "1880s",
+                          rg: "US, Israel",
+                          w: "Conservative_Judaism",
+                          note: "Halakhah is binding but historically developing; the Jewish Theological Seminary and the American community are its base."
+                        },
+                        {
+                          name: "Reform Judaism",
+                          yr: "1810s",
+                          rg: "Germany, US, UK",
+                          w: "Reform_Judaism",
+                          note: "Emerging from the Jewish Enlightenment, treating halakhah as guidance rather than law and emphasising ethical monotheism."
+                        },
+                        {
+                          name: "Reconstructionist Judaism",
+                          yr: "1922; 1968",
+                          rg: "US",
+                          w: "Reconstructionist_Judaism",
+                          note: "Mordecai Kaplan’s view of Judaism as the evolving civilisation of the Jewish people, with religion as one of its elements."
+                        },
+                        {
+                          name: "Humanistic Judaism",
+                          yr: "1963",
+                          rg: "US, Israel",
+                          w: "Humanistic_Judaism",
+                          note: "Secular Jewishness as culture and ethics, with no supernatural claims."
+                        }
+                      ]
+                    },
+                    {
+                      name: "Karaite Judaism",
+                      yr: "8th c.",
+                      rg: "Middle East, Eastern Europe, Israel",
+                      w: "Karaite_Judaism",
+                      note: "Scripture alone, rejecting the Talmud’s authority; distinct in prayer and law to this day."
+                    },
+                    {
+                      name: "Samaritanism",
+                      rg: "Nablus, Holon",
+                      ad: "c. 900",
+                      w: "Samaritanism",
+                      note: "An ancient Israelite tradition keeping the Pentateuch and Mount Gerizim, and rejecting the Jerusalem temple and the rabbinic tradition."
+                    },
+                    {
+                      name: "Early Christianity",
+                      yr: "30s CE",
+                      rg: "Judaea, Syria, the Mediterranean",
+                      w: "Early_Christianity",
+                      note: "A messianic Jewish movement that came to include gentiles, reading the Hebrew scriptures as prophecy fulfilled, and forming communities with bishops, eucharist and creed.",
+                      kids: [
+                        {
+                          name: "Church of the East",
+                          yr: "5th c.",
+                          rg: "Iraq, Iran, India, China",
+                          ad: "c. 500,000–1 million",
+                          w: "Church_of_the_East",
+                          note: "The Syriac church of the Sasanian empire and the Silk Road, which rejected the Council of Ephesus in 431 and once reached Tang China."
+                        },
+                        {
+                          name: "Oriental Orthodox",
+                          yr: "5th c.",
+                          rg: "Egypt, Ethiopia, Armenia, Syria, India",
+                          ad: "c. 60 million",
+                          w: "Oriental_Orthodox_Churches",
+                          note: "The non-Chalcedonian churches, holding to one incarnate nature of Christ.",
+                          kids: [
+                            {
+                              name: "Coptic Orthodox",
+                              rg: "Egypt",
+                              ad: "c. 10 million",
+                              w: "Coptic_Orthodox_Church_of_Alexandria",
+                              note: "The church of Alexandria, with a liturgy in Coptic and Arabic — the largest Christian body in the Middle East."
+                            },
+                            {
+                              name: "Ethiopian Tewahedo",
+                              rg: "Ethiopia, Eritrea",
+                              ad: "c. 35–50 million",
+                              w: "Ethiopian_Orthodox_Tewahedo_Church",
+                              note: "A national church with its own canon, including Enoch and Jubilees, a Ge‘ez liturgy and a deep monastic tradition."
+                            },
+                            {
+                              name: "Armenian Apostolic",
+                              rg: "Armenia, diaspora",
+                              ad: "c. 9 million",
+                              w: "Armenian_Apostolic_Church",
+                              note: "The first nation to adopt Christianity as a state religion, in 301, and a church inseparable from national identity."
+                            },
+                            {
+                              name: "Syriac Orthodox",
+                              rg: "Syria, India, diaspora",
+                              ad: "c. 1–2 million",
+                              w: "Syriac_Orthodox_Church",
+                              note: "West Syrian rite and the Malankara connection in Kerala, with an ancient scholarship in Syriac."
+                            }
+                          ]
+                        },
+                        {
+                          name: "Eastern Orthodox",
+                          yr: "1054",
+                          rg: "Greece, Russia, the Balkans, the Middle East",
+                          ad: "c. 220 million",
+                          w: "Eastern_Orthodox_Church",
+                          note: "The churches of the Byzantine commonwealth: deification (theosis), icons, the divine liturgy and a family of autocephalous national churches."
+                        },
+                        {
+                          name: "Catholic Church",
+                          yr: "1054",
+                          rg: "Worldwide",
+                          ad: "c. 1.4 billion",
+                          w: "Catholic_Church",
+                          note: "Communion with the bishop of Rome, with a developed sacramental theology, canon law, religious orders and papal claims of jurisdiction.",
+                          kids: [
+                            {
+                              name: "Eastern Catholic Churches",
+                              rg: "Middle East, Eastern Europe, India",
+                              syn: true,
+                              w: "Eastern_Catholic_Churches",
+                              note: "Eastern rites in communion with Rome, keeping their own liturgies and canon law."
+                            }
+                          ]
+                        },
+                        {
+                          name: "Protestantism",
+                          yr: "1517",
+                          rg: "Europe, the Americas, Africa, Asia",
+                          ad: "c. 900 million",
+                          w: "Protestantism",
+                          note: "The Reformation’s appeal to scripture, grace and faith against papal authority — splintering quickly into confessions and national churches as printing and politics pulled in different directions.",
+                          kids: [
+                            {
+                              name: "Lutheranism",
+                              rg: "Germany, Scandinavia, US",
+                              w: "Lutheranism",
+                              note: "Justification by faith alone, the Book of Concord, and a theology of law and gospel."
+                            },
+                            {
+                              name: "Reformed (Calvinist)",
+                              yr: "1530s",
+                              rg: "Switzerland, Netherlands, Scotland, US",
+                              w: "Calvinism",
+                              note: "God’s sovereignty, predestination and covenant theology, systematised in the Institutes and the Westminster Standards.",
+                              kids: [
+                                {
+                                  name: "Presbyterianism",
+                                  rg: "Scotland, US, Korea",
+                                  w: "Presbyterianism",
+                                  note: "Rule by elders in courts — session, presbytery, synod, assembly — with the Westminster Confession."
+                                }
+                              ]
+                            },
+                            {
+                              name: "Anglicanism",
+                              yr: "1534",
+                              rg: "England, worldwide",
+                              w: "Anglicanism",
+                              note: "The Church of England’s reformation of the middle way, with the Book of Common Prayer and the Thirty-Nine Articles."
+                            },
+                            {
+                              name: "Anabaptism",
+                              yr: "1525",
+                              rg: "Netherlands, Switzerland, Canada",
+                              w: "Anabaptism",
+                              note: "Adult baptism, discipleship and the separation of church and state, at first mercilessly persecuted.",
+                              kids: [
+                                {
+                                  name: "Mennonite & Amish",
+                                  rg: "US, Canada, Latin America",
+                                  w: "Mennonite",
+                                  note: "Dutch and Swiss Anabaptists and their plain-living offshoots, including the Old Order Amish."
+                                }
+                              ]
+                            },
+                            {
+                              name: "Baptists",
+                              yr: "1609",
+                              rg: "England, US, worldwide",
+                              w: "Baptists",
+                              note: "Believers’ baptism, congregational government and local church autonomy; the largest Protestant family in the United States."
+                            },
+                            {
+                              name: "Methodism",
+                              yr: "1738",
+                              rg: "Anglosphere, worldwide",
+                              ad: "c. 60–80 million",
+                              w: "Methodism",
+                              note: "Wesley’s societies of practical piety, hymnody and evangelism, organised for mission from the start.",
+                              kids: [
+                                {
+                                  name: "Pentecostalism",
+                                  yr: "1906",
+                                  rg: "Global South, the Americas",
+                                  ad: "c. 600 million+ with Charismatics",
+                                  w: "Pentecostalism",
+                                  note: "Spirit baptism, tongues and divine healing, from Azusa Street to the fastest-growing Christian movement of the 20th century."
+                                }
+                              ]
+                            },
+                            {
+                              name: "Religious Society of Friends",
+                              yr: "1650",
+                              rg: "Britain, US, Africa",
+                              w: "Quakers",
+                              note: "Quaker silence, the inner light, the equality of women and men, and a long record of anti-slavery and pacifism."
+                            },
+                            {
+                              name: "Unitarianism",
+                              yr: "16th c.",
+                              rg: "Transylvania, England, US",
+                              w: "Unitarianism",
+                              note: "Rejection of the Trinity and of eternal punishment in favour of a rational, moral religion.",
+                              kids: [
+                                {
+                                  name: "Unitarian Universalism",
+                                  yr: "1961",
+                                  rg: "US, worldwide",
+                                  syn: true,
+                                  w: "Unitarian_Universalism",
+                                  note: "A merged, non-creedal tradition of a free and responsible search for truth and meaning."
+                                }
+                              ]
+                            },
+                            {
+                              name: "Restorationism",
+                              yr: "19th c.",
+                              rg: "US, worldwide",
+                              w: "Restorationism",
+                              note: "Movements seeking to restore the primitive church, claiming new revelation or a recovered apostolic order.",
+                              kids: [
+                                {
+                                  name: "Mormonism (LDS)",
+                                  yr: "1830",
+                                  rg: "US, Latin America",
+                                  ad: "c. 17 million",
+                                  w: "Mormonism",
+                                  note: "Joseph Smith’s Book of Mormon, a restored priesthood and prophetic leadership, with extensive temple ritual and genealogy."
+                                },
+                                {
+                                  name: "Adventism",
+                                  yr: "1840s",
+                                  rg: "US, worldwide",
+                                  w: "Adventism",
+                                  note: "Millennial expectation after 1844, sabbath observance and health teaching.",
+                                  kids: [
+                                    {
+                                      name: "Seventh-day Adventist",
+                                      rg: "Worldwide",
+                                      ad: "c. 22 million",
+                                      w: "Seventh-day_Adventist_Church",
+                                      note: "Saturday worship, a global health and education network, and a prophetic identity formed by the Millerite disappointment."
+                                    },
+                                    {
+                                      name: "Jehovah\u2019s Witnesses",
+                                      yr: "1870s",
+                                      rg: "Worldwide",
+                                      ad: "c. 8.5 million publishers",
+                                      w: "Jehovah's_Witnesses",
+                                      note: "The Bible Students’ movement: house-to-house evangelism, an earthly paradise for the faithful, and refusal of military service."
+                                    }
+                                  ]
+                                },
+                                {
+                                  name: "Iglesia ni Cristo",
+                                  yr: "1914",
+                                  rg: "Philippines",
+                                  ad: "c. 3 million",
+                                  w: "Iglesia_ni_Cristo",
+                                  note: "Felix Manalo’s restorationist church, one of the largest independent Christian bodies in the Philippines."
+                                },
+                                {
+                                  name: "Rastafari",
+                                  yr: "1930s",
+                                  rg: "Jamaica, diaspora",
+                                  ad: "c. 700,000–1 million",
+                                  syn: true,
+                                  w: "Rastafari",
+                                  note: "Haile Selassie as divine, Africa as the promised land, Ital diet and reasoning sessions — a biblically argued critique of Babylon."
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          name: "Islam",
+          yr: "610 CE – present",
+          rg: "Middle East, Asia, Africa, global",
+          ad: "c. 1.9–2 billion",
+          syn: true,
+          w: "Islam",
+          note: "Muhammad’s recitation of the Qur’an, understood as the final prophetic revelation restoring the religion of Abraham. A legal and devotional tradition built on the Qur’an, the sunna and centuries of jurisprudence — formed in conversation with Jewish and Christian communities, and with Arabian paganism, rather than descending from either.",
+          kids: [
+            {
+              name: "Sunni Islam",
+              rg: "Most of the Muslim world",
+              ad: "c. 1.6–1.8 billion",
+              w: "Sunni_Islam",
+              note: "The majority tradition, basing authority on the Prophet’s sunna and the consensus of the community after the first four caliphs, with four surviving schools of law.",
+              kids: [
+                {
+                  name: "Hanafi",
+                  rg: "South Asia, Turkey, Central Asia, the Balkans",
+                  w: "Hanafi",
+                  note: "The most widely followed school, known for reasoning by analogy, and the legal basis of the Ottoman state."
+                },
+                {
+                  name: "Maliki",
+                  rg: "North and West Africa",
+                  w: "Maliki",
+                  note: "The practice of Medina as the preferred source, dominant from Morocco to Nigeria."
+                },
+                {
+                  name: "Shafi‘i",
+                  rg: "Egypt, East Africa, Southeast Asia, Yemen",
+                  w: "Shafi'i",
+                  note: "Al-Shafi‘i’s systematisation of legal method — Qur’an, sunna, consensus, analogy — which shaped the discipline itself."
+                },
+                {
+                  name: "Hanbali",
+                  rg: "Saudi Arabia, the Gulf",
+                  w: "Hanbali",
+                  note: "A traditionist school preferring scripture and the earliest community to rationalist jurisprudence.",
+                  kids: [
+                    {
+                      name: "Salafism & Wahhabism",
+                      yr: "18th–20th c.",
+                      rg: "Saudi Arabia, global",
+                      w: "Salafi_movement",
+                      note: "Movements to return to the practice of the first generations (salaf), reading later jurisprudence and much Sufism as corruption."
+                    }
+                  ]
+                },
+                {
+                  name: "Sufism",
+                  yr: "8th c. – present",
+                  rg: "Worldwide",
+                  ad: "c. 200–300 million (order affiliation)",
+                  syn: true,
+                  w: "Sufism",
+                  note: "The interior dimension of Islam: asceticism, remembrance (dhikr), poetry and master-disciple orders. It cuts across the Sunni and Shia divide rather than forming a sect of its own."
+                }
+              ]
+            },
+            {
+              name: "Shia Islam",
+              rg: "Iran, Iraq, Azerbaijan, Bahrain, Lebanon",
+              ad: "c. 200–250 million",
+              w: "Shia_Islam",
+              note: "Authority passes through Ali and the Prophet’s family; the imams are divinely guided leaders, and their suffering is the emotional centre of the tradition.",
+              kids: [
+                {
+                  name: "Twelver Shi‘ism",
+                  rg: "Iran, Iraq, Lebanon, Pakistan",
+                  w: "Twelver_Shia_Islam",
+                  note: "Belief in twelve imams, the last in occultation: the most numerous Shia tradition and the state religion of Iran.",
+                  kids: [
+                    {
+                      name: "Usuli",
+                      rg: "Iran, Iraq",
+                      w: "Usuli",
+                      note: "The dominant school, in which jurists exercise reasoned interpretation (ijtihad) on behalf of the hidden imam."
+                    },
+                    {
+                      name: "Shaykhi",
+                      yr: "19th c.",
+                      rg: "Iran, Iraq",
+                      w: "Shaykhi",
+                      note: "Ahmad al-Ahsa’i’s school of symbolic interpretation, whose expectations of a messianic figure produced the Babi movement.",
+                      kids: [
+                        {
+                          name: "Bábism",
+                          yr: "1844",
+                          rg: "Iran",
+                          ext: true,
+                          w: "Bábism",
+                          note: "The Báb’s declaration of a new revelation, violently suppressed; the community that survived it became the Bahá’í Faith."
+                        },
+                        {
+                          name: "Bahá’í Faith",
+                          yr: "1863",
+                          rg: "Worldwide",
+                          ad: "c. 8 million",
+                          w: "Bahá'í_Faith",
+                          note: "Bahá’u’lláh’s teaching of the unity of God, religion and humanity, with successive manifestations of God and a world-embracing elected administration."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  name: "Ismailism",
+                  rg: "Pakistan, India, Central Asia, East Africa",
+                  ad: "c. 15–20 million",
+                  w: "Isma'ilism",
+                  note: "A living imamate with a strong esoteric and philosophical tradition, in Fatimid Cairo and at Alamut.",
+                  kids: [
+                    {
+                      name: "Nizari Ismailism",
+                      rg: "Worldwide",
+                      ad: "c. 12–15 million",
+                      w: "Nizari_Ismaili",
+                      note: "Followers of the Aga Khan: an imamate with a modern programme of development and education."
+                    },
+                    {
+                      name: "Musta‘li Ismailism",
+                      rg: "India, Pakistan, Yemen",
+                      w: "Musta'li_Ismailism",
+                      note: "The Dawoodi Bohra and allied communities, with a distinctive Fatimid inheritance."
+                    },
+                    {
+                      name: "Druze",
+                      yr: "11th c.",
+                      rg: "Lebanon, Syria, Israel",
+                      ad: "c. 1–1.5 million",
+                      syn: true,
+                      w: "Druze",
+                      note: "An offshoot closed to converts, holding al-Hakim to be a divine manifestation, with esoteric texts and belief in reincarnation."
+                    }
+                  ]
+                },
+                {
+                  name: "Zaydism",
+                  rg: "Yemen",
+                  ad: "c. 8–10 million",
+                  w: "Zaydism",
+                  note: "The imamate of any descendant of Ali who rises in revolt; close to Sunni law in practice, and long the ruling tradition of highland Yemen."
+                },
+                {
+                  name: "Alawites",
+                  yr: "9th c.",
+                  rg: "Syria, Turkey",
+                  ad: "c. 3–4 million",
+                  syn: true,
+                  w: "Alawites",
+                  note: "An esoteric Shia tradition of allegorical reading, with a trinity of divine emanations and festivals shared with Christians."
+                },
+                {
+                  name: "Alevism",
+                  rg: "Turkey, the Balkans",
+                  ad: "c. 10–20 million",
+                  syn: true,
+                  w: "Alevism",
+                  note: "A Turkish devotional tradition of Ali, the cem ceremony, music and egalitarian communal practice, without mosques or obligatory prayer."
+                }
+              ]
+            },
+            {
+              name: "Ibadi Islam",
+              rg: "Oman, North Africa",
+              ad: "c. 2–3 million",
+              w: "Ibadi_Islam",
+              note: "Descended from the Kharijite rejection of both Ali and his opponents, now moderate and quietist, and the official tradition of Oman."
+            },
+            {
+              name: "Ahmadiyya",
+              yr: "1889",
+              rg: "South Asia, Africa, global",
+              ad: "c. 10–20 million",
+              syn: true,
+              w: "Ahmadiyya",
+              note: "Mirza Ghulam Ahmad’s claim to be the promised messiah; declared non-Muslim by Pakistan’s constitution in 1974 and persecuted since."
+            },
+            {
+              name: "Nation of Islam",
+              yr: "1930",
+              rg: "United States",
+              syn: true,
+              w: "Nation_of_Islam",
+              note: "An African American movement of black dignity and self-determination, later moving towards Sunni Islam under Warith Deen Mohammed."
+            }
+          ]
+        },
+      ]
+    },
+    {
+      name: "Modern & new religious movements",
+      yr: "18th c. – present",
+      rg: "Global",
+      fam: "new",
+      w: "New_religious_movement",
+      note: "Movements formed in the modern world and mostly outside older institutions: some revive ancient practice, some are entirely new. All of them meet the modern conditions of print, migration, science and the religious marketplace.",
+      kids: [
+        {
+          name: "Modern Paganism",
+          yr: "19th–20th c.",
+          rg: "Britain, Europe, US",
+          w: "Modern_paganism",
+          note: "Reconstructions and reinventions of pre-Christian religion, drawing on folklore, scholarship and romanticism.",
+          kids: [
+            {
+              name: "Wicca",
+              yr: "1954",
+              rg: "Britain, US, global",
+              ad: "c. 1–3 million",
+              w: "Wicca",
+              note: "Gerald Gardner’s witchcraft: initiatory covens, the Wheel of the Year, and a duotheistic Goddess and God.",
+              kids: [
+                {
+                  name: "Gardnerian & Alexandrian",
+                  yr: "1950s–60s",
+                  rg: "UK, US",
+                  w: "Gardnerian_Wicca",
+                  note: "The two founding lineage traditions of British traditional Wicca."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          name: "Spiritism",
+          yr: "1857",
+          rg: "France, Brazil, Philippines",
+          ad: "c. 13 million (mostly Brazil)",
+          w: "Spiritism",
+          note: "Allan Kardec’s doctrine of survival, reincarnation and mediumship, set out in the Book of the Spirits — unusual in treating channelled texts as philosophy, medicine and charity."
+        },
+        {
+          name: "Theosophy",
+          yr: "1875",
+          rg: "Global",
+          w: "Theosophy",
+          note: "Blavatsky’s synthesis of Hindu, Buddhist and Western esoteric ideas with a doctrine of spiritual evolution — genuine ecumenism mixed with the Orientalism of its period.",
+          kids: [
+            {
+              name: "Anthroposophy",
+              yr: "1913",
+              rg: "Europe, worldwide",
+              ad: "c. 100,000 (members)",
+              w: "Anthroposophy",
+              note: "Rudolf Steiner’s spiritual science, with Waldorf education, biodynamic farming and eurythmy."
+            },
+            {
+              name: "Agni Yoga",
+              yr: "1920",
+              rg: "Latvia, Russia, US",
+              w: "Agni_Yoga",
+              note: "Nicholas and Helena Roerich’s teaching of living ethics, blending Eastern thought with theosophical evolution."
+            },
+            {
+              name: "New Age",
+              yr: "1970s–80s",
+              rg: "Global",
+              syn: true,
+              w: "New_Age",
+              note: "A loose, networked spirituality of channelling, crystals, astrology, therapy and self-transformation — less an organisation than a market of practices."
+            }
+          ]
+        },
+        {
+          name: "New Thought",
+          yr: "1830s",
+          rg: "US, worldwide",
+          w: "New_Thought",
+          note: "Mind-cure teaching that thought shapes reality — the matrix of Christian Science, Unity, and much popular self-help spirituality.",
+          kids: [
+            {
+              name: "Christian Science",
+              yr: "1879",
+              rg: "US, global",
+              w: "Christian_Science",
+              note: "Mary Baker Eddy’s teaching that disease and sin are illusions of mortal mind, healed by prayer — a church that also founded a newspaper of record."
+            }
+          ]
+        },
+        {
+          name: "Scientology",
+          yr: "1954",
+          rg: "US, global",
+          syn: true,
+          w: "Scientology",
+          note: "L. Ron Hubbard’s applied religious philosophy of auditing and the thetan, organised as a church; legally a religion in the United States since 1993, and widely criticised as a cult."
+        },
+        {
+          name: "UFO religions",
+          yr: "20th c.",
+          rg: "Global",
+          syn: true,
+          w: "UFO_religion",
+          note: "From Raëlism to the mass suicides of Heaven’s Gate: a modern genre in which extraterrestrials take the role of gods and revelation arrives as technology."
+        }
+      ]
+    }
+  ]
+};
+
+/* ==================================================================
+   MORE SCHOOLS AND SECTS — keyed by the tradition they branch from,
+   merged into the tree at prep time so the main tree above stays
+   readable. Same fields as above.
+   ================================================================== */
+const EXTRA = {
+  "Buddhism": [
+    {
+      name: "Early Buddhist schools",
+      yr: "c. 300 BCE – 1st c. CE",
+      rg: "India",
+      ext: true,
+      w: "Early_Buddhist_schools",
+      note: "The first great split — Sthaviras against Mahāsāṃghikas — produced some twenty schools with rival canons and disciplinary codes; their ideas survive inside Theravāda and Mahāyāna.",
+      kids: [
+        { name: "Mahāsāṃghika", yr: "c. 340 BCE – 5th c. CE", rg: "India", ext: true, w: "Mahāsāṃghika", note: "The majority party after the first schism, whose transcendent view of the Buddha fed the later Mahāyāna doctrine of his three bodies." },
+        { name: "Sarvāstivāda", yr: "c. 300 BCE – 7th c. CE", rg: "India, Kashmir, Central Asia", ext: true, w: "Sarvāstivāda", note: "The scholastic tradition of the north-west: Abhidharma system-building, and the claim that dharmas exist in past, present and future." },
+        { name: "Dharmaguptaka", yr: "c. 250 BCE – 7th c. CE", rg: "India, Central Asia", ext: true, w: "Dharmaguptaka", note: "Its monastic rule became the standard Vinaya of Chinese, Korean and Vietnamese Buddhism — the school died, its discipline did not." }
+      ]
+    },
+    { name: "Navayana", yr: "1956", rg: "India", ad: "c. 4–8 million", syn: true, w: "Dalit_Buddhist_movement", note: "B. R. Ambedkar's rereading of Buddhism for Dalit emancipation, rejecting karma and rebirth as Brahmanical ideas; a mass movement since the 1956 conversions." }
+  ],
+  "Mahāyāna": [
+    { name: "Madhyamaka", yr: "2nd c. CE", rg: "India", w: "Madhyamaka", note: "Nāgārjuna's middle way: every phenomenon is empty of own-being, and emptiness is itself empty — the philosophical spine of most Mahāyāna schools." },
+    { name: "Yogācāra", yr: "4th c. CE", rg: "India", w: "Yogachara", note: "Asaṅga and Vasubandhu's consciousness-only school: experience is built by mind, and liberation is the turning round of the mind at its basis." },
+    { name: "Huayan", yr: "7th c. CE", rg: "China", w: "Huayan", note: "The Flower Ornament school of interpenetration: each moment of experience contains the whole universe, and one mind is the ground of all." },
+    { name: "Korean Buddhism", yr: "4th c. – present", rg: "Korea", ad: "c. 10 million", w: "Korean_Buddhism", note: "Buddhism carried from China in the fourth century and folded into the Korean state; its Seon (Chan) practice survived the Joseon suppression that closed the monasteries." }
+  ],
+  "Theravāda": [
+    { name: "Thai forest tradition", yr: "20th c.", rg: "Thailand, the West", w: "Thai_forest_tradition", note: "Ajahn Mun's revival of strict forest monasticism and meditation, which carried Theravāda practice to a worldwide lay audience." },
+    { name: "Burmese Vipassanā movement", yr: "19th–20th c.", rg: "Myanmar, global", syn: true, w: "Vipassana_movement", note: "Lay insight meditation taught from the Abhidhamma and the Satipaṭṭhāna sutta, spread by Ledi Sayadaw, Mahasi Sayadaw and Goenka's retreats." }
+  ],
+  "Zen": [
+    { name: "Rinzai", yr: "12th c.", rg: "Japan", w: "Rinzai_school", note: "Eisai's lineage of kōan practice and sudden insight, patronised by the samurai and formative for Japanese arts and letters." },
+    { name: "Sōtō", yr: "13th c.", rg: "Japan", w: "Sōtō", note: "Dōgen's school of shikantaza — just sitting — with a strong tradition of rural and lay practice." },
+    { name: "Ōbaku", yr: "17th c.", rg: "Japan", w: "Ōbaku", note: "The late Chinese import of Ingen, bringing Ming chanting, architecture and nembutsu practice into Japanese Zen." }
+  ],
+  "Pure Land": [
+    { name: "Jōdo-shū", yr: "1175", rg: "Japan", w: "Jōdo-shū", note: "Hōnen's exclusive nembutsu: rebirth in Amida's pure land by calling the name, without relying on one's own powers." },
+    { name: "Jōdo Shinshū", yr: "13th c.", rg: "Japan, the Americas", ad: "c. 10–20 million", w: "Jōdo_Shinshū", note: "Shinran's teaching of salvation by faith alone, with a married clergy and no monasticism — the largest Buddhist body in Japan." }
+  ],
+  "Nichiren Buddhism": [
+    { name: "Nichiren Shōshū", yr: "13th c.", rg: "Japan", w: "Nichiren_Shōshū", note: "The priestly lineage claiming direct succession from Nichiren, centred on the Dai-Gohonzon at Taisekiji." },
+    { name: "Risshō Kōsei Kai", yr: "1938", rg: "Japan, Brazil", ad: "c. 1–2 million", syn: true, w: "Risshō_Kōsei_Kai", note: "A lay movement of the Lotus Sutra and family counselling, founded by Niwano Nikkyō out of a spirit-healing group." }
+  ],
+  "Tibetan Buddhism": [
+    { name: "Nyingma", yr: "8th c.", rg: "Tibet, Bhutan", w: "Nyingma", note: "The oldest school, tracing itself to Padmasambhava, with a Dzogchen teaching of primordial awareness." },
+    { name: "Kagyü", yr: "11th c.", rg: "Tibet, the Himalayas", w: "Kagyu", note: "The oral lineage of Marpa, Milarepa and Gampopa, known for mahāmudrā and long mountain retreat." },
+    { name: "Sakya", yr: "11th c.", rg: "Tibet, Mongolia", w: "Sakya", note: "The school of the Khön family, whose leaders ruled Tibet under Mongol patronage in the 13th century." },
+    { name: "Gelug", yr: "1409", rg: "Tibet, Mongolia, the Himalayas", w: "Gelug", note: "Tsongkhapa's reformed school, stressing monastic discipline and Madhyamaka study; the Dalai Lama is its head." },
+    { name: "Bön", yr: "c. 11th c. – present", rg: "Tibet", syn: true, w: "Bön", note: "Tibet's pre-Buddhist religion, reorganised in Buddhist times with its own canon, monasteries and a nine-vehicle path." }
+  ],
+  "Vajrayāna": [
+    { name: "Shugendō", yr: "7th–8th c.", rg: "Japan", syn: true, w: "Shugendō", note: "Mountain asceticism of the yamabushi, fusing esoteric Buddhism with Shinto and Daoist practice into trials in the landscape itself." },
+    { name: "Newar Buddhism", yr: "c. 7th c. – present", rg: "Kathmandu valley", ad: "c. 200,000", w: "Newar_Buddhism", note: "The last Buddhism to keep a Sanskrit canon, run by hereditary priestly castes and centred on the great stupas rather than on monasteries." }
+  ],
+  "Hinduism": [
+    {
+      name: "Six darśanas",
+      yr: "c. 300 BCE – 500 CE",
+      rg: "India",
+      w: "Hindu_philosophy",
+      note: "Hinduism's six orthodox systems of philosophy — all accepting the Vedas, and disagreeing about almost everything else.",
+      kids: [
+        { name: "Sāṃkhya", yr: "c. 4th c. CE", rg: "India", w: "Samkhya", note: "The oldest dualism: puruṣa (consciousness) and prakṛti (nature), and liberation as the isolation of one from the other." },
+        { name: "Yoga school", yr: "c. 2nd c. CE", rg: "India", w: "Yoga_(philosophy)", note: "Patañjali's eight limbs, a practical discipline attached to Sāṃkhya metaphysics — the source of nearly all later yoga practice." },
+        { name: "Nyāya", yr: "c. 2nd c. CE", rg: "India", w: "Nyaya", note: "Logic and epistemology: valid means of knowledge and a realist universe, later fused with Vaiśeṣika." },
+        { name: "Vaiśeṣika", yr: "c. 2nd c. CE", rg: "India", w: "Vaisheshika", note: "Atomism and categories: the world built from eternal atoms and qualities, with dharma as what makes a life go well." },
+        { name: "Mīmāṃsā", yr: "c. 3rd c. BCE", rg: "India", w: "Mīmāṃsā", note: "Ritual exegesis that made the Vedic injunctions eternally authoritative and denied a creator god's role in them." },
+        {
+          name: "Vedānta",
+          yr: "c. 400 CE",
+          rg: "India",
+          w: "Vedanta",
+          note: "The end of the Vedas: the Upanishads systematised into schools, all asking how the self relates to ultimate reality.",
+          kids: [
+            { name: "Advaita Vedānta", yr: "8th c.", rg: "India", w: "Advaita_Vedanta", note: "Śaṅkara's non-dualism: the self is Brahman, and the world of difference is beginningless illusion." },
+            { name: "Viśiṣṭādvaita", yr: "11th c.", rg: "India", w: "Vishishtadvaita", note: "Rāmānuja's qualified non-dualism: selves and world are real, and are the body of God." },
+            { name: "Dvaita Vedānta", yr: "13th c.", rg: "India", w: "Dvaita_Vedanta", note: "Madhva's strict dualism of God and souls, with devotion as the way and difference as eternal." }
+          ]
+        }
+      ]
+    },
+    { name: "Arya Samaj", yr: "1875", rg: "India", syn: true, w: "Arya_Samaj", note: "Dayananda Saraswati's reforming movement: back to the Vedas, no images, no caste by birth, and a strong programme of schools." },
+    { name: "Brahmo Samaj", yr: "1828", rg: "Bengal", syn: true, w: "Brahmo_Samaj", note: "Rammohun Roy's rational theism and social reform — the first organised attempt to restate Hinduism for the colonial public sphere." },
+    { name: "Ramakrishna Mission", yr: "1897", rg: "India, global", syn: true, w: "Ramakrishna_Mission", note: "Vivekananda's monastic order teaching the harmony of religions through service, education and the first Hindu mission to the West." }
+  ],
+  "Vaishnavism": [
+    { name: "Sri Vaishnavism", yr: "c. 10th c.", rg: "South India", w: "Sri_Vaishnavism", note: "Rāmānuja's tradition, holding Viśiṣṭādvaita and the surrender (prapatti) taught by the Alvar hymn-singers; split later into Tenkalai and Vadakalai." },
+    { name: "Gaudiya Vaishnavism", yr: "16th c.", rg: "Bengal, Odisha", w: "Gaudiya_Vaishnavism", note: "Chaitanya's ecstatic devotion to Radha and Krishna, with the world understood as God's own energy.", kids: [ { name: "ISKCON", yr: "1966", rg: "Global", ad: "c. 1 million", w: "International_Society_for_Krishna_Consciousness", note: "A. C. Bhaktivedanta's international mission of kirtan and temple worship, which made Gaudiya Vaishnavism a global religion." } ] },
+    { name: "Pushtimarg", yr: "16th c.", rg: "Gujarat, Rajasthan", syn: true, w: "Pushtimarg", note: "Vallabha's path of grace, in which the devotee serves Krishna as a child in the household shrine." },
+    { name: "Swaminarayan Sampraday", yr: "1801", rg: "Gujarat, global", w: "Swaminarayan_Sampraday", note: "Sahajanand Swami's devotional and social reform tradition, now among the largest Hindu movements worldwide." }
+  ],
+  "Shaivism": [
+    { name: "Kashmir Shaivism", yr: "9th c.", rg: "Kashmir", w: "Kashmir_Shaivism", note: "A non-dual recognition teaching: the world is real and is Śiva's own self-display, and liberation is recognising it as such." },
+    { name: "Shaiva Siddhānta", yr: "c. 8th c.", rg: "Tamil Nadu", w: "Shaiva_Siddhanta", note: "The Tamil Śaiva canon of the Tevaram, with God, souls and bonds as three eternal realities, and ritual as its discipline." },
+    { name: "Lingayatism", yr: "12th c.", rg: "Karnataka", ad: "c. 3–10 million", syn: true, w: "Lingayatism", note: "Basava's Virashaiva movement: worship of the linga worn on the body, and a deliberate rejection of caste and Vedic priesthood." },
+    { name: "Nath tradition", yr: "c. 12th c.", rg: "North India, Nepal", w: "Nath", note: "Gorakhnath's yogis: hatha practice, alchemy and an immortal-sounding body, organised in monastic orders." }
+  ],
+  "Shaktism": [
+    { name: "Sri Vidya", yr: "medieval", rg: "South India, Kashmir", w: "Sri_Vidya", note: "Devotion to the Goddess as Tripurasundari, through mantra, the Sri Yantra and a discipline kept largely within families and lineages." }
+  ],
+  "Śvētāmbara": [
+    { name: "Sthānakavāsī", yr: "1653", rg: "Gujarat, Rajasthan, Punjab", w: "Sthanakvasi", note: "A reform movement that rejected temples and image worship, gathering in bare halls for confession and study." },
+    { name: "Terapanth", yr: "1760", rg: "Rajasthan, India", w: "Terapanth", note: "A further strict reform of the Sthānakavāsī: a single head, no images, and a strong travelling-monk discipline." }
+  ],
+  "Khalsa & Sikh sects": [
+    { name: "Nihang", yr: "1699", rg: "Punjab", w: "Nihang", note: "The martial order of the Khalsa, keepers of the war tradition and of battle-standard ritual." },
+    { name: "Namdhari", yr: "1857", rg: "Punjab", ad: "c. 1 million", w: "Namdhari", note: "Ram Singh's movement: strict code, white dress, kirtan, and an early campaign against caste and child marriage." },
+    { name: "Nirankari", yr: "1851", rg: "Punjab, global", syn: true, w: "Nirankari", note: "A reform tradition rejecting all intermediaries; its twentieth-century split, the Sant Nirankari Mission, is a distinct body." }
+  ],
+  "Sunni Islam": [
+    { name: "Ash'arism", yr: "10th c.", rg: "Middle East, South Asia", w: "Ash'ari", note: "The dominant Sunni theology: God's power is absolute, and human acts are acquired rather than created by us." },
+    { name: "Māturīdism", yr: "10th c.", rg: "Central Asia, Turkey, South Asia", w: "Maturidi", note: "The other great Sunni theological school, closer to Hanafi rationalism and to a place for human reason in ethics." },
+    { name: "Deobandi", yr: "1866", rg: "South Asia, diaspora", w: "Deobandi", note: "A revivalist seminary movement of strict Hanafi practice and Hadith study, with a vast network of madrasas and a strong quietist tilt." },
+    { name: "Barelvi", yr: "1880s", rg: "South Asia", w: "Barelvi", note: "The Ahl-e Sunnat movement of Ahmad Raza Khan: devotion to the Prophet, Sufi practice and the veneration of saints, against Deobandi reform." },
+    { name: "Ahl-i Hadith", yr: "19th c.", rg: "South Asia", w: "Ahl-i_Hadith", note: "A movement rejecting the four law schools for direct reading of Hadith — a South Asian cousin of Salafism." }
+  ],
+  "Sufism": [
+    { name: "Qadiriyya", yr: "12th c.", rg: "Baghdad, Africa, Asia", w: "Qadiriyya", note: "The order of Abd al-Qadir al-Jilani, the most widely spread tariqa in the Muslim world." },
+    { name: "Naqshbandiyya", yr: "14th c.", rg: "Central Asia, Turkey, South Asia", w: "Naqshbandi", note: "A silent-dhikr order with a strong tradition of political engagement, influential from Bukhara to the Indian Ocean." },
+    { name: "Chishtiyya", yr: "12th c.", rg: "Afghanistan, India, Pakistan", w: "Chishti_Order", note: "The Indian Sufi order of Moinuddin Chishti: music (qawwali), hospitality and the shrine as the centre of a town's religious life." },
+    { name: "Mevlevi", yr: "13th c.", rg: "Turkey", w: "Mevlevi_Order", note: "Rumi's order of the whirling sema, an art of remembrance that became Turkey's emblem of Sufism." },
+    { name: "Shādhiliyya", yr: "13th c.", rg: "North Africa, Egypt", w: "Shadhili", note: "A North African order of sober, socially embedded Sufism, strong among scholars and townsmen." },
+    { name: "Tijaniyya", yr: "1781", rg: "Algeria, West Africa", ad: "c. 50–100 million", w: "Tijaniyyah", note: "Ahmad al-Tijani's order, the largest in West Africa: a single daily litany, a doctrine of direct contact with the Prophet, and a brotherhood that crossed the Sahara and the Atlantic." }
+  ],
+  "Twelver Shi‘ism": [
+    { name: "Akhbari", yr: "17th c.", rg: "Iraq, Bahrain, India", w: "Akhbari", note: "A school insisting on the reports of the imams alone and rejecting the jurist's independent reasoning — the historic rival of Usuli Shia Islam." }
+  ],
+  "Ahmadiyya": [
+    { name: "Lahore Ahmadiyya Movement", yr: "1914", rg: "Lahore, global", w: "Lahore_Ahmadiyya_Movement", note: "The branch that treats Mirza Ghulam Ahmad as a reformer rather than a prophet, and emphasises mission and publishing." }
+  ],
+  "Nation of Islam": [
+    { name: "Five-Percent Nation", yr: "1964", rg: "US, Caribbean", syn: true, w: "Five-Percent_Nation", note: "A Harlem offshoot teaching that five per cent of people are gods on earth — its own language, numerology and hip-hop influence." }
+  ],
+  "Islam": [
+    { name: "Mu'tazilism", yr: "8th–13th c.", rg: "Basra, Baghdad", ext: true, w: "Mu'tazilism", note: "The rationalist theology of divine unity, justice and created scripture; defeated as a school but its logic shaped its rivals." },
+    { name: "Kharijites", yr: "657–8th c.", rg: "Iraq, Arabia, North Africa", ext: true, w: "Kharijites", note: "The first sectarian split in Islam: those who rejected arbitration between Ali and Mu‘awiya and held that a grave sinner forfeits the community. Only the moderate Ibadi line survived." }
+  ],
+  "Early Christianity": [
+    { name: "Arianism", yr: "4th c.", rg: "Roman empire, Goths", ext: true, w: "Arianism", note: "Arius's teaching that the Son is created and subordinate; condemned at Nicaea in 325 but for a while the faith of emperors and Goths." },
+    { name: "Marcionism", yr: "2nd c.", rg: "Rome, Mediterranean", ext: true, w: "Marcionism", note: "Marcion's radical split between the creator God of the Old Testament and the alien God of love, with its own canon of Paul and Luke." }
+  ],
+  "Eastern Orthodox": [
+    { name: "Russian Orthodox Church", yr: "988", rg: "Russia, diaspora", ad: "c. 150 million", w: "Russian_Orthodox_Church", note: "By far the largest Orthodox body, whose autocephaly in 1589 made Moscow its own patriarchate." },
+    { name: "Church of Greece", yr: "1833", rg: "Greece", ad: "c. 10 million", w: "Church_of_Greece", note: "The autocephalous church of the Greek state, heir to the Byzantine church of Constantinople." },
+    { name: "Serbian Orthodox Church", yr: "1219", rg: "Serbia, the Balkans", ad: "c. 8–11 million", w: "Serbian_Orthodox_Church", note: "A national church whose monasteries and Kosovo shrines carry the memory of Serbian statehood." },
+    { name: "Old Believers", yr: "1666", rg: "Russia, Baltics, the Americas", ad: "c. 1–2 million", syn: true, w: "Old_Believers", note: "Those who rejected Nikon's liturgical reforms: the seven-fingered blessing, icon traditions and a history of schism and persecution." }
+  ],
+  "Catholic Church": [
+    { name: "Latin Church", yr: "1054", rg: "Western Europe and its colonies", ad: "c. 1.3 billion", w: "Latin_Church", note: "The Western particular church — almost all Catholics — with the Roman rite, canon law and the papacy at its centre." },
+    { name: "Old Catholic Church", yr: "1870", rg: "Netherlands, Germany, Switzerland", syn: true, w: "Old_Catholic_Church", note: "Arose from those who rejected papal infallibility at Vatican I; now in communion with the Anglican and some Orthodox churches." }
+  ],
+  "Protestantism": [
+    { name: "Evangelicalism", yr: "18th–19th c.", rg: "Global", ad: "c. 300 million", syn: true, w: "Evangelicalism", note: "A trans-denominational movement built on conversion, the Bible and mission rather than a single confession — the major force in world Protestantism." },
+    { name: "Plymouth Brethren", yr: "1827", rg: "Britain, Ireland, global", w: "Plymouth_Brethren", note: "A movement of lay gathering around the Lord's supper, with no clergy and a strong dispensational reading of scripture." }
+  ],
+  "Methodism": [
+    { name: "Holiness movement", yr: "19th c.", rg: "US", w: "Holiness_movement", note: "Wesleyan teaching pressed into an crisis experience of entire sanctification — the immediate parent of Pentecostalism." },
+    { name: "Salvation Army", yr: "1865", rg: "Global", ad: "c. 1.5 million", w: "The_Salvation_Army", note: "William Booth's uniformed mission to the poor, organised as an army with ranks, and famous for its social work." }
+  ],
+  "Pentecostalism": [
+    { name: "Assemblies of God", yr: "1914", rg: "US, global", ad: "c. 50–80 million", w: "Assemblies_of_God", note: "The largest classical Pentecostal denomination, with a congregational structure and a global missionary network." }
+  ],
+  "Mennonite & Amish": [
+    { name: "Hutterites", yr: "1528", rg: "US, Canada", ad: "c. 50,000", w: "Hutterites", note: "Communal Anabaptists who hold all goods in common and live in colonies — the longest-running experiment in Christian communism." }
+  ],
+  "Restorationism": [
+    { name: "Churches of Christ", yr: "1830s", rg: "US", ad: "c. 1–2 million", w: "Churches_of_Christ", note: "The Campbellite stream of the Stone–Campbell movement: no creed, a cappella worship and a plea for Christian unity." },
+    { name: "Community of Christ", yr: "1844", rg: "US, Africa, Asia", ad: "c. 250,000", w: "Community_of_Christ", note: "The Reorganised Latter Day Saints: Joseph Smith's son's line, now an open, peace-minded church distinct from Utah Mormonism." }
+  ],
+  "Hasidism": [
+    { name: "Chabad-Lubavitch", yr: "1775", rg: "Global", w: "Chabad", note: "The intellectual Hasidism of the Schneersohn dynasty, with an outreach network and emissaries in most cities on earth." },
+    { name: "Breslov", yr: "1802", rg: "Ukraine, Israel", w: "Breslov_(Hasidic_dynasty)", note: "Nachman of Breslov's teaching of hitbodedut — spoken prayer in the fields — and joy even in despair." },
+    { name: "Satmar", yr: "1905", rg: "Hungary, US, Israel", w: "Satmar_(Hasidic_dynasty)", note: "A large, strictly observant Hungarian dynasty, strongly anti-Zionist on theological grounds." }
+  ],
+  "Orthodox Judaism": [
+    { name: "Misnagdim", yr: "18th c.", rg: "Lithuania, Israel, US", w: "Misnagdim", note: "The Lithuanian yeshiva tradition that opposed Hasidism, insisting on Talmud study and the authority of the rabbinic elite." },
+    { name: "Religious Zionism", yr: "1902", rg: "Israel", w: "Religious_Zionism", note: "The Mizrachi movement's synthesis of Torah and the Jewish state, later split over settlements and messianism." }
+  ],
+  "Rabbinic Judaism": [
+    { name: "Jewish Renewal", yr: "1962", rg: "US, Israel", syn: true, w: "Jewish_Renewal", note: "A movement blending Hasidic mysticism, egalitarianism and experimental liturgy — Judaism reworked through the counterculture." }
+  ],
+  "Taoism": [
+    { name: "Shangqing", yr: "4th c.", rg: "China", w: "Shangqing_School", note: "The Highest Clarity school: meditation and visualisation that interiorised the body as a landscape of gods." },
+    { name: "Lingbao", yr: "4th c.", rg: "China", w: "Lingbao_School", note: "The Numinous Treasure school, whose liturgies and universal salvation by ritual became the template for Daoist public worship." }
+  ],
+  "Neo-Confucianism": [
+    { name: "School of Mind", yr: "16th c.", rg: "China, Japan, Korea", w: "Wang_Yangming", note: "Wang Yangming's teaching that principle is in the mind and that knowing and acting are one — the rival of Zhu Xi's orthodoxy." }
+  ],
+  "Chinese folk religion": [
+    { name: "Mazu devotion", yr: "c. 11th c.", rg: "Fujian, Taiwan, Southeast Asia", ad: "c. 100 million+", w: "Mazu_(goddess)", note: "The cult of the sea goddess and her pilgrimages — the densest devotional network in the Chinese world." },
+    { name: "Xiantiandao", yr: "17th c.", rg: "China, Taiwan", syn: true, w: "Xiantiandao", note: "The Way of Former Heaven: a family of redemptive groups (including Yiguandao) promising salvation through a cosmic mother." }
+  ],
+  "Shinto": [
+    { name: "Ryōbu Shintō", yr: "8th–9th c.", rg: "Japan", ext: true, syn: true, w: "Shinbutsu-shūgō", note: "The medieval fusion in which kami were read as manifestations of Buddhas, until the state separated the two religions in 1868." },
+    { name: "Yoshida Shintō", yr: "15th c. – 1868", rg: "Japan", ext: true, w: "Yoshida_Shintō", note: "Yoshida Kanetomo's system, which gave Shinto its own theology and a nationwide clerical hierarchy; abolished as a separate school in 1868." }
+  ],
+  "Sect Shinto": [
+    { name: "Kurozumi-kyō", yr: "1814", rg: "Japan", w: "Kurozumikyō", note: "The first recognised Sect Shinto group, founded by a healer whose teaching of gratitude to the kami reached a wide popular audience." },
+    { name: "PL Kyōdan", yr: "1946", rg: "Japan, Brazil", w: "PL_Kyodan", note: "A post-war movement of 'perfect liberty' through expressive dance and self-expression, with its own vast headquarters park." },
+    { name: "Sūkyō Mahikari", yr: "1959", rg: "Japan, global", syn: true, w: "Mahikari", note: "A healing movement teaching purification by the 'true light' held in the palm of the hand." }
+  ],
+  "Korean religions": [
+    { name: "Unification Church", yr: "1954", rg: "Korea, global", syn: true, w: "Unification_Church", note: "Sun Myung Moon's teaching of a restored Adamic family and mass marriage blessings, with a large business and political presence abroad." }
+  ],
+  "Jeungsanism": [
+    { name: "Daesun Jinrihoe", yr: "1969", rg: "Korea", syn: true, w: "Daesun_Jinrihoe", note: "The largest of the Jeungsan orders, with elaborate ritual and a scripture of Kang Jeungsan's cosmic reordering." }
+  ],
+  "Ancient Greek religion": [
+    { name: "Orphism", yr: "6th c. BCE", rg: "Greece, southern Italy", syn: true, w: "Orphism_(religion)", note: "Initiation and a gold-tablet hope of escape from the cycle of rebirth, with Dionysus and the singer Orpheus at its centre." }
+  ],
+  "Hellenistic religion": [
+    { name: "Neoplatonism", yr: "3rd c. CE", rg: "Rome, Athens, Alexandria", syn: true, w: "Neoplatonism", note: "Plotinus's philosophy of the One and the ascent of the soul — a religious philosophy that shaped Christian, Jewish and Islamic mysticism." }
+  ],
+  "Ancient Near Eastern & Mediterranean religions": [
+    { name: "Hermeticism", yr: "2nd c. CE", rg: "Egypt, Mediterranean", syn: true, w: "Hermeticism", note: "Greek philosophy in Egyptian dress, attributed to Hermes Trismegistus: the cosmos as a living god, and the knower as divine — revived in the Renaissance." }
+  ],
+  "Native American religions": [
+    { name: "Pueblo religion", yr: "c. 700 CE – present", rg: "New Mexico, Arizona", w: "Pueblo_peoples", note: "Katsina spirits, kiva societies and maize ceremonialism, maintained by the Pueblos against centuries of mission pressure." },
+    { name: "Midewiwin", yr: "c. 1600 – present", rg: "Great Lakes", w: "Midewiwin", note: "The Anishinaabe Grand Medicine Society: degrees of initiation, birchbark scrolls and healing through the spirit world." }
+  ],
+  "Rastafari": [
+    { name: "Nyabinghi order", yr: "1930s", rg: "Jamaica", w: "Nyabinghi", note: "The oldest mansion of Rastafari: groundations, drumming and the binghi, with an ascetic code and a fierce anti-colonial memory." },
+    { name: "Twelve Tribes of Israel", yr: "1968", rg: "Jamaica, global", syn: true, w: "Twelve_Tribes_of_Israel_(Rastafari)", note: "The largest Rastafari mansion, organised around the twelve tribes, with a strongly biblical and repatriationist teaching." }
+  ],
+  "Wicca": [
+    { name: "Dianic Wicca", yr: "1971", rg: "US, Europe", w: "Dianic_Wicca", note: "A women-centred, often separatist tradition worshipping the Goddess alone — the clearest feminist current in modern Paganism." }
+  ],
+  "Modern Paganism": [
+    { name: "Thelema", yr: "1904", rg: "Global", syn: true, w: "Thelema", note: "Aleister Crowley's religion of the True Will, received in Cairo and organised in orders such as the OTO — a major source for later occult Paganism." }
+  ],
+  "UFO religions": [
+    { name: "Raëlism", yr: "1974", rg: "France, global", syn: true, w: "Raëlism", note: "Claude Vorilhon's claim that humanity was engineered by extraterrestrials, with a programme of cloning and sensual meditation." },
+    { name: "Heaven's Gate", yr: "1975–1997", rg: "United States", ext: true, syn: true, w: "Heaven%27s_Gate", note: "A millenarian group whose thirty-nine members died in 1997 in the belief that a spacecraft behind Comet Hale–Bopp would take them away." }
+  ]
+  ,
+  "Judaism": [
+    { name: "Beta Israel", yr: "c. 4th c. – present", rg: "Ethiopia, Israel", ad: "c. 150,000", w: "Beta_Israel", note: "Ethiopian Jews, with scripture in Ge‘ez, a monastic-style asceticism and festivals older than the rabbinic calendar they now largely follow." }
+  ],
+  "Zoroastrianism": [
+    { name: "Irani Zoroastrians", yr: "8th c. – present", rg: "Yazd, Kerman, Tehran", ad: "c. 15,000–25,000", w: "Zoroastrianism", note: "The community that stayed in Iran under Islamic rule, keeping the fire temples of Yazd and Kerman and a Persian-language liturgy." }
+  ],
+  "Modern & new religious movements": [
+    { name: "Brahma Kumaris", yr: "1936", rg: "India, global", ad: "c. 1 million", syn: true, w: "Brahma_Kumaris", note: "A women-led movement of meditation on the self as a soul, teaching a cyclical world history and a coming golden age." },
+    { name: "Transcendental Meditation", yr: "1955", rg: "Global", ad: "c. 5 million taught", syn: true, w: "Transcendental_Meditation", note: "Maharishi Mahesh Yogi's mantra practice, presented as a science of consciousness and spread through universities and clinics." },
+    { name: "Kōfuku no Kagaku", yr: "1986", rg: "Japan", syn: true, w: "Happy_Science", note: "Ryuho Okawa's ‘Happy Science’: a spirit-world cosmology, a publishing empire and a small political party." }
+  ],
+  "Korean Buddhism": [
+    { name: "Jogye Order", yr: "1935 (roots 12th c.)", rg: "Korea", ad: "c. 7 million", w: "Jogye_Order", note: "Korea's largest Buddhist order, heir to Jinul's Seon revival: monastic, celibate and married-priest-free, and the body that runs the temple-stay programme." }
+  ],
+  "Eastern Catholic Churches": [
+    { name: "Maronite Church", yr: "5th c. – present", rg: "Lebanon, Levant, diaspora", ad: "c. 3.5 million", w: "Maronite_Church", note: "A Syriac-rite church in communion with Rome since the Crusades, with its own patriarch, its own canon law and a hermit tradition around Qozhaya." }
+  ]
+};
+
+/* ==================================================================
+   DATE FIXES — every date below was checked against the standard
+   reference dates and overrides (or supplies) the one shown in the
+   card, the panel and the timeline. Where a tradition's conventional
+   founding date follows the split that defines its branch — the
+   Armenian church of 301, for instance — the earlier date is kept.
+   ================================================================== */
+const DATE_FIX = {
+  "World religious traditions": "c. 50,000 BCE – present",
+  "Indigenous & traditional religions": "c. 50,000 BCE – present",
+  "Inuit religion": "c. 1000 CE – present",
+  "Sámi shamanism": "c. 500 BCE – present",
+  "Mongolian shamanism": "c. 1200 – present",
+  "Ainu spirituality": "c. 1000 CE – present",
+  "Akan religion": "c. 1200 CE – present",
+  "Early Buddhist schools": "c. 340 BCE – 1st c. CE",
+  "Mahāyāna": "1st c. BCE – present",
+  "Theravāda": "3rd c. BCE – present",
+  "Vaishnavism": "c. 300 BCE – present",
+  "Shaivism": "c. 200 BCE – present",
+  "Shaktism": "c. 600 CE – present",
+  "Smartism": "8th c. – present",
+  "Sri Vidya": "c. 11th c. – present",
+  "Digambara": "c. 300 BCE – present",
+  "Śvētāmbara": "c. 300 BCE – present",
+  "Mandaeism": "c. 1st c. CE – present",
+  "Samaritanism": "c. 5th c. BCE – present",
+  "Orthodox Judaism": "18th c. – present",
+  "Haredi Judaism": "20th c. – present",
+  "Modern Orthodoxy": "19th c. – present",
+  "Coptic Orthodox": "451 – present",
+  "Ethiopian Tewahedo": "330s – present",
+  "Armenian Apostolic": "301 – present",
+  "Syriac Orthodox": "6th c. – present",
+  "Eastern Catholic Churches": "12th c. – present",
+  "Lutheranism": "1517 – present",
+  "Presbyterianism": "1560 – present",
+  "Mennonite & Amish": "1525 – present",
+  "Seventh-day Adventist": "1863 – present",
+  "Unitarianism": "1568 – present",
+  "Russian Orthodox Church": "1589 – present",
+  "Nichiren Shōshū": "1253 – present",
+  "Sunni Islam": "650 – present",
+  "Hanafi": "8th c. – present",
+  "Maliki": "8th c. – present",
+  "Shafi‘i": "9th c. – present",
+  "Hanbali": "9th c. – present",
+  "Shia Islam": "632 – present",
+  "Twelver Shi‘ism": "9th c. – present",
+  "Usuli": "18th c. – present",
+  "Ismailism": "8th c. – present",
+  "Nizari Ismailism": "11th c. – present",
+  "Musta‘li Ismailism": "11th c. – present",
+  "Zaydism": "8th c. – present",
+  "Alevism": "13th c. – present",
+  "Ibadi Islam": "c. 690 – present",
+  "Modern Paganism": "18th c. – present",
+  "Korean shamanism (Muism)": "c. 1000 BCE – present"
+};
+
+/* ==================================================================
+   SECOND INFLUENCES — traditions have more than one parent: a sect
+   that grew out of A but took its scripture, ritual or vocabulary
+   from B. Each name here adds a dotted influence line in the tree and
+   a dotted drop line in the timeline. The solid edge remains the
+   main line of descent.
+   ================================================================== */
+const INFLUENCES = {
+  "Early Christianity": ["Hellenistic religion"],
+  "Islam": ["Judaism", "Early Christianity"],
+  "Second Temple Judaism": ["Zoroastrianism"],
+  "Kabir Panth": ["Islam"],
+  "Sikhism": ["Islam", "Sant tradition"],
+  "Radha Soami": ["Sikhism"],
+  "Lingayatism": ["Bhakti movement"],
+  "Chan Buddhism": ["Taoism"],
+  "Zen": ["Taoism"],
+  "Chinese Buddhism": ["Taoism"],
+  "Neo-Confucianism": ["Buddhism", "Taoism"],
+  "Manichaeism": ["Zoroastrianism", "Early Christianity"],
+  "Mandaeism": ["Second Temple Judaism"],
+  "Yazidism": ["Sufism"],
+  "Yarsanism": ["Sufism"],
+  "Neoplatonism": ["Orphism"],
+  "Hermeticism": ["Ancient Egyptian religion", "Ancient Greek religion"],
+  "Bön": ["Buddhism"],
+  "Shugendō": ["Shinto"],
+  "Ryōbu Shintō": ["Buddhism"],
+  "Shinto": ["Buddhism"],
+  "Tenrikyo": ["Buddhism"],
+  "Sūkyō Mahikari": ["Buddhism"],
+  "Falun Gong": ["Buddhism"],
+  "Yiguandao": ["Buddhism", "Confucianism"],
+  "Cao Đài": ["Catholic Church", "Chinese folk religion"],
+  "Unification Church": ["Protestantism"],
+  "Won Buddhism": ["Confucianism"],
+  "Cheondoism": ["Confucianism"],
+  "Santería (Regla de Ocha)": ["Catholic Church"],
+  "Candomblé": ["Catholic Church"],
+  "Haitian Vodou": ["Catholic Church"],
+  "Umbanda": ["Spiritism", "Catholic Church"],
+  "Native American Church": ["Protestantism"],
+  "Longhouse religion": ["Religious Society of Friends"],
+  "Rastafari": ["Ethiopian Tewahedo"],
+  "Wicca": ["Thelema"],
+  "Thelema": ["Hermeticism"],
+  "Heathenry": ["Modern Paganism"],
+  "Kemetism": ["Modern Paganism"],
+  "Hellenism (modern)": ["Modern Paganism"],
+  "Ibadi Islam": ["Kharijites"]
+};
+
+/* ==================================================================
+   PREPARE — flatten, inherit branch colour, assign stable ids
+   ================================================================== */
+const ALL = [];
+function prep(node, parent, depth, fam) {
+  node.parent = parent || null;
+  node.depth = depth;
+  node.fam = node.fam || fam || "root";
+  node.uid = ALL.length;
+  node.open = typeof node.open === "boolean" ? node.open : depth < 1;
+  if (EXTRA[node.name]) node.kids = (node.kids || []).concat(EXTRA[node.name]);
+  if (DATE_FIX[node.name]) node.yr = DATE_FIX[node.name];
+  ALL.push(node);
+  (node.kids || []).forEach(function (k) { prep(k, node, depth + 1, node.fam); });
+}
+prep(TREE, null, 0, "root");
+
+/* ==================================================================
+   GROUPING CORRECTIONS — nine traditions the first pass hung on the
+   wrong parent. Each is moved after prep so EXTRA additions exist,
+   then its subtree's depth and branch colour are recomputed.
+   ================================================================== */
+const REPARENT = {
+  "Samaritanism": "Second Temple Judaism",
+  "Early Christianity": "Second Temple Judaism",
+  "Bahá’í Faith": "Bábism",
+  "Ibadi Islam": "Kharijites",
+  "Chinese Buddhism": "Mahāyāna",
+  "Roman religion": "Ancient Near Eastern & Mediterranean religions",
+  "Sant tradition": "Bhakti movement",
+  "Rastafari": "Protestantism",
+  "Seicho-no-Ie": "Sect Shinto"
+};
+
+function reparentMoves() {
+  const byName = new Map();
+  ALL.forEach(function (n) { byName.set(n.name, n); });
+  Object.keys(REPARENT).forEach(function (nm) {
+    const n = byName.get(nm), p = byName.get(REPARENT[nm]);
+    if (!n || !p || n === p) { console.warn("reparent skipped:", nm); return; }
+    for (let a = p; a; a = a.parent) {
+      if (a === n) { console.warn("reparent would loop:", nm); return; }
+    }
+    const old = n.parent;
+    if (old && old.kids) {
+      const i = old.kids.indexOf(n);
+      if (i > -1) old.kids.splice(i, 1);
+    }
+    p.kids = p.kids || [];
+    p.kids.push(n);
+    n.parent = p;
+    (function fix(x, d, fam) {
+      x.depth = d;
+      x.fam = fam;
+      (x.kids || []).forEach(function (k) { fix(k, d + 1, fam); });
+    })(n, p.depth + 1, p.fam);
+  });
+}
+reparentMoves();
+
+/* ==================================================================
+   DEEP TIME — the trunk. The branch heads are colours, not ancestors:
+   above them sit three periods of practice that all of them came out
+   of. Each period is a node in its own right and a bare string in
+   `kids` names an existing branch head to hang beneath it.
+   ================================================================== */
+const TRUNK = {
+  name: "Palaeolithic religion",
+  yr: "c. 50,000 – 10,000 BCE",
+  rg: "Africa, Eurasia, Australia",
+  ext: true,
+  syn: true,
+  era: true,
+  w: "Prehistoric_religion",
+  note: "What burials, ochre, cave paintings, carved figures and the oldest shrines let us infer: the dead handled with care, animals and ancestors treated as powers, and trance, drumming and dance used to reach them. Nobody practised a religion with this name — it is the common ground that forager traditions, and through them everything else here, grew out of.",
+  kids: [
+    "Indigenous & traditional religions",
+    {
+      name: "Neolithic religion",
+      yr: "c. 10,000 – 3,500 BCE",
+      rg: "Fertile Crescent, Anatolia, Iran, China, Europe, Mesoamerica",
+      ext: true,
+      syn: true,
+      era: true,
+      w: "Prehistoric_religion",
+      note: "Farming brought permanent shrines, plastered skulls and ancestor cults, earth and fertility figures, animal sacrifice, and the first temple complexes at Göbekli Tepe, Jericho and Çatalhöyük. Seasons, storage and inheritance gave religion a calendar, a priesthood and a god of the grain that dies and returns.",
+      kids: [
+        {
+          name: "Bronze Age religion",
+          yr: "c. 3,500 – 1,200 BCE",
+          rg: "Mesopotamia, Egypt, the Levant, Iran, the Indus, China, the Aegean",
+          ext: true,
+          syn: true,
+          era: true,
+          w: "Prehistoric_religion",
+          note: "Cities, kings and writing produced the first gods with names, temples, hymns and a professional priesthood: Enlil and Marduk, Amun-Ra, El and Baal, Indra and Varuna, the Shang high god and the royal ancestors. Divine kingship, temple sacrifice, sacred law and the idea of a people bound by covenant all take shape here, and every literate tradition on this chart descends from one of these cults.",
+          kids: [
+            "Ancient Near Eastern & Mediterranean religions",
+            "Iranian religions",
+            "Indian (Dharmic) religions",
+            "East Asian religions",
+            "Abrahamic religions"
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+function growTrunk() {
+  const byName = new Map();
+  ALL.forEach(function (n) { byName.set(n.name, n); });
+  (function mount(spec, parent) {
+    const isNew = typeof spec !== "string";
+    const node = isNew ? spec : byName.get(spec);
+    if (!node) { console.warn("trunk: unknown branch", spec); return; }
+    const old = node.parent;
+    if (old && old.kids) {
+      const i = old.kids.indexOf(node);
+      if (i > -1) old.kids.splice(i, 1);
+    }
+    node.parent = parent;
+    parent.kids = parent.kids || [];
+    parent.kids.push(node);
+    if (!isNew) return;
+    node.uid = ALL.length;
+    ALL.push(node);
+    const kids = node.kids || [];
+    node.kids = [];
+    kids.forEach(function (k) { mount(k, node); });
+  })(TRUNK, TREE);
+
+  // the tree is three generations deeper now: recompute depth and reopen the
+  // outline down to the branch heads so the first view still shows them
+  (function recount(n, d, fam) {
+    n.depth = d;
+    n.fam = n.fam || fam;
+    n.open = d <= 3 && n.fam === fam;   // stop where a new branch colour starts
+    (n.kids || []).forEach(function (k) { recount(k, d + 1, n.fam); });
+  })(TREE, 0, "root");
+  TREE.open = true;
+  TREE.kids = [TRUNK].concat(TREE.kids.filter(function (k) { return k !== TRUNK; }));
+}
+growTrunk();
+
+function linkInfluences() {
+  const byName = new Map();
+  ALL.forEach(function (n) { byName.set(n.name, n); });
+  ALL.forEach(function (n) {
+    const list = INFLUENCES[n.name];
+    if (!list) return;
+    n.from = [];
+    list.forEach(function (nm) {
+      const s = byName.get(nm);
+      if (!s || s === n || s === n.parent) return;
+      if (n.from.indexOf(s) === -1) n.from.push(s);
+    });
+  });
+}
+linkInfluences();
+
+function descCount(n) {
+  var c = 0;
+  (n.kids || []).forEach(function (k) { c += 1 + descCount(k); });
+  return c;
+}
+function visKids(n) { return n.open && n.kids ? n.kids : []; }
+
+/* ==================================================================
+   LAYOUT — a tidy tree: depth to the right, leaves down the y axis,
+   every parent centred on its visible children
+   ================================================================== */
+const CARD_W = 196, CARD_H = 50, DEPTH = 262, ROW = 62, PAD_X = 46, PAD_Y = 42;
+let leafSlot = 0;
+
+/* time-relative placement: one curved scale, so 40,000 years of prehistory
+   get room and the last century does not collapse into the right margin */
+const TIME_SPAN = 1800;   // px from the oldest node to today
+function timeFrac(t) {    // 0 at today, 1 at the oldest node
+  const age = Math.max(0, NOW - (t == null ? NOW : t));
+  const oldest = Math.max(1, NOW - TREE.t0);
+  return Math.pow(Math.min(1, age / oldest), 0.42);
+}
+
+function place(node, depth, parent) {
+  node.depth = depth;
+  node.parent = parent;
+  // on the time scale a card sits at its own start date
+  node.x = timeAlign
+    ? PAD_X + (1 - timeFrac(node.t0)) * TIME_SPAN
+    : PAD_X + depth * DEPTH;
+  node.bw = CARD_W;
+  node.bh = CARD_H;
+  const kids = visKids(node);
+  if (kids.length) {
+    kids.forEach(function (k) { place(k, depth + 1, node); });
+    node.y = (kids[0].y + kids[kids.length - 1].y) / 2;
+  } else {
+    node.y = PAD_Y + (leafSlot++) * ROW;
+  }
+}
+function visibleNodes() {
+  const out = [];
+  (function walk(n) { out.push(n); visKids(n).forEach(walk); })(TREE);
+  return out;
+}
+/* on the time scale a parent and one of its children can land on the same row
+   (a single-child chain, or the middle of an odd set) — push that child, and
+   everything under it, clear of the parent's card */
+function shiftSubtree(node, dx) {
+  node.x += dx;
+  (node.kids || []).forEach(function (k) { shiftSubtree(k, dx); });
+}
+function timeNudge(node) {
+  visKids(node).forEach(function (k) {
+    let need = -Infinity;
+    for (let a = node; a; a = a.parent) {
+      if (Math.abs(k.y - a.y) < CARD_H + 6) need = Math.max(need, a.x + CARD_W + 26);
+    }
+    if (k.x < need) shiftSubtree(k, need - k.x);
+    timeNudge(k);
+  });
+}
+function layout() {
+  leafSlot = 0;
+  place(TREE, 0, null);
+  if (timeAlign) timeNudge(TREE);
+}
+
+/* ==================================================================
+   RENDER
+   ================================================================== */
+const svg = document.getElementById("tree");
+const vp = document.getElementById("vp");
+const panel = document.getElementById("panel");
+const stage = document.getElementById("stage");
+const findbar = document.getElementById("findbar");
+const timeBtn = document.getElementById("time-align");
+
+let selected = null;
+let matchSet = null;      // Set of uids when searching
+let famFilter = null;     // family key when filtering
+let query = "";
+let viewMode = "tree";      // "tree" | "timeline"
+let timeAlign = false;      // place nodes by date instead of by branch depth
+
+const view = { x: 0, y: 0, k: 1 };
+const MIN_ZOOM = 0.02, MAX_ZOOM = 32;
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function wrap(name, max) {
+  if (name.length <= max) return [name];
+  const words = name.split(" ");
+  let a = "", b = "";
+  for (let i = 0; i < words.length; i++) {
+    const trial = (a ? a + " " : "") + words[i];
+    if (!b && trial.length <= max) a = trial;
+    else b = b ? b + " " + words[i] : words[i];
+  }
+  if (b.length > max) b = b.slice(0, max - 1).replace(/[\s,;:]$/, "") + "…";
+  return [a, b];
+}
+function clip(s, max) { return s.length > max ? s.slice(0, max - 1).replace(/[\s,;:·]$/, "") + "…" : s; }
+
+function meta(n) {
+  const bits = [];
+  if (n.yr) bits.push(n.yr);
+  if (n.rg) bits.push(n.rg);
+  return clip(bits.join(" · "), 36);
+}
+
+function cardSvg(n) {
+  const lines = wrap(n.name, 27);
+  const col = COL[n.fam] || COL.root;
+  const nameY = lines.length > 1 ? 15 : 21;
+  const metaY = lines.length > 1 ? 40 : 37;
+  const cls = ["card"];
+  if (n.ext) cls.push("ext");
+  if (selected === n) cls.push("sel");
+  if (matchSet && matchSet.has(n.uid)) cls.push("hit");
+  if (famFilter && n.fam === famFilter) cls.push("famhit");
+  let s = '<g class="' + cls.join(" ") + '" data-uid="' + n.uid + '"><g class="pos" transform="translate(' + n.x + "," + n.y + ')">';
+  s += '<title>' + esc(n.name + (n.yr ? " · " + n.yr : "")) + "</title>";
+  s += '<rect class="bg" width="' + CARD_W + '" height="' + CARD_H + '" rx="5"/>';
+  s += '<rect x="0" y="7" width="3.5" height="36" rx="1.75" fill="' + col + '"/>';
+  s += '<text class="nm" x="14" y="' + nameY + '">' + esc(lines[0]) + "</text>";
+  if (lines[1]) s += '<text class="nm" x="14" y="28">' + esc(lines[1]) + "</text>";
+  s += '<text class="mt" x="14" y="' + metaY + '">' + esc(meta(n)) + "</text>";
+  if (n.kids && n.kids.length) {
+    const hidden = descCount(n);
+    const label = n.open ? "−" : hidden > 9 ? "9+" : "+" + hidden;
+    s += '<g class="tog"><title>' + (n.open ? "Collapse" : hidden + " further traditions") + "</title>";
+    s += '<rect x="' + (CARD_W - 34) + '" y="35" width="26" height="13" rx="6.5" fill="#fbf6ec" stroke="' + (n.open ? "#cbbb9f" : "#bfa275") + '"/>';
+    s += '<text x="' + (CARD_W - 21) + '" y="45" style="font-size:9px;fill:#7b6b57;text-anchor:middle">' + label + "</text>";
+    s += "</g>";
+  }
+  s += "</g></g>";
+  return s;
+}
+
+function render() {
+  if (viewMode === "timeline") renderTimeline();
+  else if (viewMode === "clado") renderClado();
+  else if (viewMode === "fan") renderRadial(false);
+  else if (viewMode === "radial") renderRadial(true);
+  else if (viewMode === "river") renderRiver();
+  else renderTree();
+  svg.classList.toggle("searching", !!matchSet && matchSet.size > 0);
+  svg.classList.toggle("filtering", !!famFilter);
+  applyView();
+  renderStats();
+  const chrono = viewMode === "timeline" || viewMode === "clado" || viewMode === "river";
+  timeBtn.disabled = chrono;
+  timeBtn.title = chrono
+    ? "This view already runs on a time scale"
+    : timeAlign ? "Back to branch depth instead of dates" : "Place every node at its date on a shared time scale";
+}
+
+function renderTree() {
+  extraBox = null;
+  layout();
+  let edges = "", cards = "";
+  const inSet = function (n) { return matchSet ? matchSet.has(n.uid) : false; };
+  (function walk(n) {
+    cards += cardSvg(n);
+    visKids(n).forEach(function (k) {
+      const dash = k.syn ? " dashed" : "";
+      const hit = inSet(k) ? " hit" : "";
+      const fam = famFilter && k.fam === famFilter ? " famhit" : "";
+      let d;
+      if (k.x < n.x + CARD_W + 8) {
+        // on the time scale a child can sit in the same column as its parent;
+        // join them top-to-bottom rather than looping the line backwards
+        const cxn = n.x + CARD_W / 2, cxk = k.x + CARD_W / 2;
+        const up = k.y < n.y;
+        const py = up ? n.y : n.y + CARD_H, ky = up ? k.y + CARD_H : k.y, my = (py + ky) / 2;
+        d = "M" + cxn + " " + py + " C" + cxn + " " + my + ", " + cxk + " " + my + ", " + cxk + " " + ky;
+      } else {
+        const x1 = n.x + CARD_W, y1 = n.y + CARD_H / 2, x2 = k.x, y2 = k.y + CARD_H / 2;
+        const mid = (x2 - x1) / 2;
+        d = "M" + x1 + " " + y1 + " C" + (x1 + mid) + " " + y1 + ", " + (x2 - mid) + " " + y2 + ", " + x2 + " " + y2;
+      }
+      edges += '<path class="edge' + dash + hit + fam + '" data-uid="' + k.uid + '" d="' + d + '"/>';
+      walk(k);
+    });
+  })(TREE);
+  const vis = new Set(visibleNodes().map(function (n) { return n.uid; }));
+  visibleNodes().forEach(function (n) {
+    (n.from || []).forEach(function (s) {
+      if (!vis.has(s.uid)) return;
+      const x1 = s.x < n.x ? s.x + s.bw : s.x;
+      const x2 = s.x < n.x ? n.x : n.x + n.bw;
+      const y1 = s.y + s.bh / 2, y2 = n.y + n.bh / 2;
+      const mid = (x2 - x1) / 2;
+      const fam = famFilter && n.fam === famFilter ? " famhit" : "";
+      edges += '<path class="edge influence' + fam + '" data-uid="' + n.uid + '" d="M' + x1 + " " + y1 +
+        " C" + (x1 + mid) + " " + y1 + ", " + (x2 - mid) + " " + y2 + ", " + x2 + " " + y2 + '"/>';
+    });
+  });
+  vp.innerHTML = edges + cards;
+}
+
+/* ==================================================================
+   TIMELINE VIEW — a plain gantt: one track per tradition, running
+   from its start to its end (or to the present), joined to its
+   parent by a right angle at its own start date.
+   ================================================================== */
+const NOW = 2026;
+const T_LEFT = 62, T_TOP = 78, T_ROW = 24, T_BAR = 12, T_SPAN = 720;
+
+function partIsBCE(s, era) {
+  if (/\bbce\b|\bbc\b/.test(s)) return true;
+  if (/\bce\b|\bad\b/.test(s)) return false;
+  return era === "bce";
+}
+function parsePart(raw, era) {
+  const s = String(raw).trim().toLowerCase();
+  if (!s) return null;
+  if (/present|today|now/.test(s)) return { y: NOW, cent: false };
+  let m = s.match(/(\d+)\s*(?:st|nd|rd|th)\b/);
+  if (m) {
+    const n = +m[1];
+    return { y: partIsBCE(s, era) ? -(n * 100) : (n - 1) * 100, cent: true };
+  }
+  m = s.match(/(\d[\d,]*)\s*s\b/);
+  if (m) return { y: +(m[1].replace(/,/g, "")), cent: false };
+  m = s.match(/(\d[\d,]*)/);
+  if (m) {
+    const y = +(m[1].replace(/,/g, ""));
+    return { y: partIsBCE(s, era) ? -y : y, cent: false };
+  }
+  return null;
+}
+function parseSpan(yr, ext) {
+  if (!yr) return { start: null, end: null };
+  const s0 = String(yr).split(";")[0].trim();
+  const era = /\bbce\b|\bbc\b/i.test(s0) ? "bce" : "";
+  const parts = s0.split(/\s*[–—]\s*|\s+-\s+/).filter(function (p) { return p.trim(); });
+  const first = parsePart(parts[0], era);
+  if (!first) return { start: null, end: null };
+  let last = parts.length > 1 ? parsePart(parts[parts.length - 1], era) : null;
+  const lastRaw = parts.length > 1 ? parts[parts.length - 1].trim() : "";
+  if (last && /^\d{2}s$/i.test(lastRaw)) {
+    const d = +lastRaw.match(/\d{2}/)[0];
+    const c = Math.floor(Math.abs(first.y) / 100) * 100;
+    last = { y: first.y < 0 ? -(c + d) : c + d, cent: false };
+  }
+  if (last) return { start: first.y, end: last.cent ? last.y + 99 : last.y };
+  if (ext && first.cent) return { start: first.y, end: first.y + 99 };
+  return { start: first.y, end: null };
+}
+function computeSpans() {
+  (function walk(n, p0, p1) {
+    const sp = parseSpan(n.yr, n.ext);
+    let t0 = sp.start;
+    if (t0 === null) t0 = p0 !== null ? p0 : 1900;
+    // a living tradition runs to the present; only an extinct one ends with
+    // the last year given in its date
+    let t1 = n.ext ? (sp.end !== null ? sp.end : t0 + 40) : NOW;
+    if (t1 <= t0) t1 = t0 + 40;
+    n.t0 = t0;
+    n.t1 = t1;
+    (n.kids || []).forEach(function (k) { walk(k, n.t0, n.t1); });
+  })(TREE, null, null);
+}
+function yearLabel(y) {
+  if (y < 0) return Math.abs(y) + " BCE";
+  return (y === 0 ? 1 : y) + " CE";
+}
+function niceStep(span) {
+  const opts = [10, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000];
+  for (let i = 0; i < opts.length; i++) if (span / opts[i] <= 9) return opts[i];
+  return 10000;
+}
+
+function renderTimeline() {
+  extraBox = null;
+  const nodes = visibleNodes();
+  let lo = Infinity;
+  nodes.forEach(function (n) { if (n.t0 < lo) lo = n.t0; });
+  lo = Math.max(isFinite(lo) ? lo : 1850, -6000);
+  const hi = NOW;
+  const span = Math.max(1, hi - lo);
+  const xOf = function (y) { return T_LEFT + ((y - lo) / span) * T_SPAN; };
+
+  nodes.forEach(function (n, i) {
+    const x0 = xOf(Math.max(n.t0, lo));
+    const x1 = xOf(Math.min(n.t1, hi));
+    n.x = x0;
+    n.y = T_TOP + i * T_ROW + (T_ROW - T_BAR) / 2;
+    n.bw = Math.max(6, x1 - x0);
+    n.bh = T_BAR;
+  });
+
+  const bottom = T_TOP + nodes.length * T_ROW;
+  const inSet = function (n) { return matchSet ? matchSet.has(n.uid) : false; };
+  let axis = "";
+  axis += '<text class="axis-caption" x="' + T_LEFT + '" y="' + (T_TOP - 46) + '">each track runs from a tradition’s start to its end — or to the present</text>';
+  axis += '<line class="axis-line" x1="' + T_LEFT + '" y1="' + (T_TOP - 28) + '" x2="' + (T_LEFT + T_SPAN) + '" y2="' + (T_TOP - 28) + '"/>';
+  const step = niceStep(span);
+  for (let yy = Math.ceil(lo / step) * step; yy <= hi; yy += step) {
+    const xx = xOf(yy);
+    const anchor = xx > T_LEFT + T_SPAN - 36 ? "end" : xx < T_LEFT + 36 ? "start" : "middle";
+    axis += '<line class="grid" x1="' + xx + '" y1="' + (T_TOP - 28) + '" x2="' + xx + '" y2="' + bottom + '"/>';
+    axis += '<line class="axis-tick" x1="' + xx + '" y1="' + (T_TOP - 28) + '" x2="' + xx + '" y2="' + (T_TOP - 22) + '"/>';
+    axis += '<text class="axis-label" x="' + xx + '" y="' + (T_TOP - 34) + '" text-anchor="' + anchor + '">' + yearLabel(yy) + "</text>";
+  }
+
+  let edges = "", bars = "";
+  nodes.forEach(function (n) {
+    visKids(n).forEach(function (k) {
+      const px = Math.min(Math.max(k.x, n.x), n.x + n.bw);
+      const py = n.y + T_BAR / 2, cy = k.y + T_BAR / 2;
+      const dash = k.syn ? " dashed" : "";
+      const hit = inSet(k) ? " hit" : "";
+      const fam = famFilter && k.fam === famFilter ? " famhit" : "";
+      edges += '<path class="edge drop' + dash + hit + fam + '" data-uid="' + k.uid + '" d="M' + px + " " + py + " L" + px + " " + cy + '"/>';
+    });
+  });
+
+  const visAll = new Set(nodes.map(function (n) { return n.uid; }));
+  nodes.forEach(function (n) {
+    (n.from || []).forEach(function (s) {
+      if (!visAll.has(s.uid)) return;
+      const cx = Math.min(Math.max(n.x, s.x), s.x + s.bw);
+      const fam = famFilter && n.fam === famFilter ? " famhit" : "";
+      edges += '<path class="edge drop influence' + fam + '" data-uid="' + n.uid + '" d="M' + cx + " " + (s.y + T_BAR / 2) +
+        " L" + cx + " " + (n.y + T_BAR / 2) + '"/>';
+    });
+  });
+
+  nodes.forEach(function (n) {
+    const cls = ["card"];
+    if (n.ext) cls.push("ext");
+    if (selected === n) cls.push("sel");
+    if (inSet(n)) cls.push("hit");
+    if (famFilter && n.fam === famFilter) cls.push("famhit");
+    const col = COL[n.fam] || COL.root;
+    const labelY = n.y + T_BAR - 3;
+    let s = '<g class="' + cls.join(" ") + '" data-uid="' + n.uid + '">';
+    s += "<title>" + esc(n.name + " · " + (n.yr || "date uncertain")) + "</title>";
+    s += '<rect x="' + T_LEFT + '" y="' + (n.y - (T_ROW - T_BAR) / 2) + '" width="' + T_SPAN + '" height="' + T_ROW + '" fill="transparent"/>';
+    s += '<rect class="bar" x="' + n.x + '" y="' + n.y + '" width="' + n.bw + '" height="' + T_BAR + '" rx="2.5" fill="' + col + '"/>';
+    if (n.bw >= n.name.length * 5.1 + 14) {
+      s += '<text class="bar-label" x="' + (n.x + 7) + '" y="' + labelY + '">' + esc(n.name) + "</text>";
+    } else if (n.x - 46 > Math.min(n.name.length, 24) * 5.2) {
+      s += '<text class="bar-label out" x="' + (n.x - 6) + '" y="' + labelY + '" text-anchor="end">' + esc(clip(n.name, 24)) + "</text>";
+    } else if (n.x + n.bw + 6 + Math.min(n.name.length, 24) * 5.2 < T_LEFT + T_SPAN) {
+      // a period that begins before the chart does still gets named
+      s += '<text class="bar-label out" x="' + (n.x + n.bw + 6) + '" y="' + labelY + '">' + esc(clip(n.name, 24)) + "</text>";
+    }
+    if (n.kids && n.kids.length) {
+      const hidden = descCount(n);
+      const lab = n.open ? "−" : hidden > 9 ? "9+" : "+" + hidden;
+      s += '<g class="tog"><title>' + (n.open ? "Collapse" : hidden + " further traditions") + "</title>";
+      s += '<rect x="12" y="' + (n.y - 1) + '" width="28" height="14" rx="7" fill="#fbf6ec" stroke="' + (n.open ? "#cbbb9f" : "#bfa275") + '"/>';
+      s += '<text x="26" y="' + (n.y + 9) + '" style="font-size:9px;fill:#7b6b57;text-anchor:middle">' + lab + "</text></g>";
+    }
+    s += "</g>";
+    bars += s;
+  });
+
+  vp.innerHTML = axis + edges + bars;
+}
+
+/* ==================================================================
+   CLADOGRAM VIEW — the Tree of Life layout: one column per lineage,
+   time running upward, right-angled branches, tips labelled at the top
+   ================================================================== */
+const CL_COL = 27, CL_H = 940;
+const SHORT_FAM = {
+  trad: "Indigenous", anci: "Ancient Near East", iran: "Iranian", ind: "Indian",
+  east: "East Asian", abr: "Abrahamic", new: "New movements"
+};
+let extraBox = null;
+
+/* deep history gets proportionally more room, the last few centuries stay
+   legible: y = height * (1 - (age/maxAge)^0.42) */
+function cladoScale(nodes) {
+  let dmax = 1;
+  nodes.forEach(function (n) { dmax = Math.max(dmax, NOW - n.t0); });
+  return function (t) {
+    const d = Math.min(dmax, Math.max(0, NOW - t));
+    return CL_H * Math.pow(d / dmax, 0.42);   // present at the top, deep time below
+  };
+}
+
+function renderClado() {
+  extraBox = null;
+  const nodes = visibleNodes();
+  const yOf = cladoScale(nodes);
+  let slot = 0;
+  (function placeC(n) {
+    const kids = visKids(n);
+    if (!kids.length) { n.cx = slot++ * CL_COL; return; }
+    kids.forEach(placeC);
+    n.cx = (kids[0].cx + kids[kids.length - 1].cx) / 2;
+  })(TREE);
+
+  const inSet = function (n) { return matchSet ? matchSet.has(n.uid) : false; };
+  let out = "", maxLab = 0;
+
+  (function draw(n, startY) {
+    const kids = visKids(n);
+    const col = COL[n.fam] || COL.root;
+    const base = startY === null ? yOf(n.t0) : startY;
+    const cls = ["card"];
+    if (n.ext) cls.push("ext");
+    if (selected === n) cls.push("sel");
+    if (inSet(n)) cls.push("hit");
+    if (famFilter && n.fam === famFilter) cls.push("famhit");
+    let s = '<g class="' + cls.join(" ") + '" data-uid="' + n.uid + '">';
+    s += "<title>" + esc(n.name + (n.yr ? " · " + n.yr : "")) + "</title>";
+    let barY = null;
+    if (kids.length) {
+      barY = Math.max.apply(null, kids.map(function (k) { return yOf(k.t0); }));
+      s += '<path class="stem" stroke="' + col + '" d="M' + n.cx + " " + base + " L" + n.cx +
+        " " + Math.min(barY, base) + '"/>';
+      s += '<path class="cbar" stroke="' + col + '" d="M' + kids[0].cx + " " + barY + " L" +
+        kids[kids.length - 1].cx + " " + barY + '"/>';
+      kids.forEach(function (k) {
+        s += '<circle cx="' + k.cx + '" cy="' + barY + '" r="1.7" fill="' + col + '"/>';
+      });
+      n.y = barY;
+    } else {
+      const endY = n.ext ? yOf(n.t1) : 0;
+      s += '<path class="stem' + (n.ext ? " gone" : "") + '" stroke="' + col + '" d="M' + n.cx +
+        " " + base + " L" + n.cx + " " + endY + '"/>';
+      maxLab = Math.max(maxLab, Math.min(26, n.name.length) * 5.6);
+      const ly = endY - 7;
+      s += '<text class="cl" x="' + n.cx + '" y="' + ly + '" transform="rotate(-90 ' + n.cx + " " + ly +
+        ')">' + esc(clip(n.name, 26)) + (n.ext ? " †" : "") + "</text>";
+      n.y = endY;
+    }
+    n.x = n.cx; n.bw = 6; n.bh = 6;
+    s += "</g>";
+    out += s;
+    if (kids.length) kids.forEach(function (k) { draw(k, barY); });
+  })(TREE, null);
+
+  const minT = Math.min.apply(null, nodes.map(function (n) { return n.t0; }));
+  let axis = '<g class="axis">';
+  axis += '<path class="axis-line" d="M-34 0 L-34 ' + (CL_H + 18) + '"/>';
+  axis += '<path class="axis-line" d="M-39 -9 L-34 0 L-29 -9"/>';
+  [-50000, -40000, -30000, -20000, -10000, -5000, -3000, -2000, -1000, -500, 1, 500, 1000, 1500, 1900].forEach(function (y) {
+    if (y < minT) return;
+    const yy = yOf(y);
+    if (yy > CL_H + 4) return;
+    axis += '<path class="axis-line" d="M-34 ' + yy + ' L-28 ' + yy + '"/>';
+    axis += '<text class="axis-text" x="-40" y="' + (yy + 3.5) + '" text-anchor="end">' + yearLabel(y) + "</text>";
+  });
+  axis += '<text class="axis-name" x="-62" y="' + (CL_H / 2) + '" transform="rotate(-90 -62 ' + (CL_H / 2) +
+    ')" text-anchor="middle">Time</text>';
+  axis += "</g>";
+
+  vp.innerHTML = axis + out;
+  extraBox = { x1: -110, y1: -(maxLab + 26), x2: Math.max(160, slot * CL_COL) + 30, y2: CL_H + 30 };
+}
+
+/* ==================================================================
+   RIVER VIEW — the fishtail timeline: every lineage fans out of its
+   parent in a curve, time runs left to right, today is the right edge
+   ================================================================== */
+const RIV_W = 1560, RIV_H = 1120, RIV_TOP = 110, RIV_RIGHT = 400;
+
+/* shades of one branch colour, so a cluster reads as a family of lines */
+const SHADES = [-0.16, 0.1, 0.3, 0.02, 0.44, -0.05, 0.2, 0.34];
+function tint(hex, k) {
+  const n = parseInt(hex.slice(1), 16);
+  let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  if (k >= 0) { r += (255 - r) * k; g += (255 - g) * k; b += (255 - b) * k; }
+  else { r *= 1 + k; g *= 1 + k; b *= 1 + k; }
+  return "rgb(" + Math.round(r) + "," + Math.round(g) + "," + Math.round(b) + ")";
+}
+function lineCol(n) { return tint(COL[n.fam] || COL.root, SHADES[n.uid % SHADES.length]); }
+
+function riverScale(nodes) {
+  let dmax = 1;
+  nodes.forEach(function (n) { dmax = Math.max(dmax, NOW - n.t0); });
+  // the 40,000-year root would flatten everything else: cap the horizon and
+  // let anything older sit at the left edge
+  dmax = Math.min(dmax, 14000);
+  return function (t) {
+    const d = Math.min(dmax, Math.max(0, NOW - t));
+    return RIV_W * (1 - Math.pow(d / dmax, 0.33));   // old at the left, now at the right
+  };
+}
+
+function renderRiver() {
+  extraBox = null;
+  const nodes = visibleNodes();
+  const xOf = riverScale(nodes);
+  let slot = 0;
+  (function placeR(n, d) {
+    n.dd = d;
+    const kids = visKids(n);
+    if (!kids.length) { n.ly = slot; n.li = slot++; return; }
+    kids.forEach(function (k) { placeR(k, d + 1); });
+    n.ly = (kids[0].ly + kids[kids.length - 1].ly) / 2;
+  })(TREE, 0);
+
+  const rowH = Math.min(92, Math.max(4.5, (RIV_H - RIV_TOP) / Math.max(1, slot - 1)));
+  const bot = RIV_TOP + Math.max(0, slot - 1) * rowH;   // where the last tip sits
+  nodes.forEach(function (n) {
+    n.x = xOf(n.t0);
+    n.y = RIV_TOP + n.ly * rowH;
+    n.bw = 4; n.bh = 4;
+  });
+
+  const inSet = function (n) { return matchSet ? matchSet.has(n.uid) : false; };
+  const step = Math.max(1, Math.ceil(11 / rowH));
+  const leaves = [];
+  let out = "";
+
+  nodes.forEach(function (n) {
+    const col = lineCol(n);
+    const kids = visKids(n);
+    const cls = ["card"];
+    if (n.ext) cls.push("ext");
+    if (selected === n) cls.push("sel");
+    if (inSet(n)) cls.push("hit");
+    if (famFilter && n.fam === famFilter) cls.push("famhit");
+    let s = '<g class="' + cls.join(" ") + '" data-uid="' + n.uid + '">';
+    s += "<title>" + esc(n.name + (n.yr ? " · " + n.yr : "")) + "</title>";
+    if (n.parent) {
+      const p = n.parent;
+      const dx = n.x - p.x;
+      s += '<path class="riv' + (n.syn ? " syn" : "") + '" stroke="' + col + '" d="M' + p.x + " " + p.y +
+        " C" + (p.x + dx * 0.55) + " " + p.y + ", " + (n.x - dx * 0.45) + " " + n.y + ", " + n.x + " " + n.y + '"/>';
+    }
+    if (!kids.length) {
+      const xEnd = n.ext ? xOf(n.t1) : RIV_W;
+      const dx2 = xEnd - n.x;
+      s += '<path class="riv tip' + (n.ext ? " gone" : "") + '" stroke="' + col + '" d="M' + n.x + " " + n.y +
+        " C" + (n.x + dx2 * 0.5) + " " + n.y + ", " + (xEnd - dx2 * 0.3) + " " + n.y + ", " + xEnd + " " + n.y + '"/>';
+      if (n.ext || n.dd <= 1 || n.li % step === 0) {
+        const lx = xEnd + 5, ly = n.y + 3;
+        s += '<text class="riv-label' + (n.ext ? " gone" : "") + '" x="' + lx + '" y="' + ly +
+          '" transform="rotate(-42 ' + lx + " " + ly + ')">' + esc(clip(n.name, 18)) + (n.ext ? " †" : "") + "</text>";
+      }
+    }
+    s += "</g>";
+    out += s;
+    if (!kids.length) leaves.push(n);
+  });
+
+  // branch names down the right margin, level with their cluster
+  const famYs = {};
+  leaves.forEach(function (n) {
+    const f = n.fam;
+    if (!famYs[f]) famYs[f] = { min: Infinity, max: -Infinity, n: 0 };
+    famYs[f].min = Math.min(famYs[f].min, n.y);
+    famYs[f].max = Math.max(famYs[f].max, n.y);
+    famYs[f].n++;
+  });
+  let legend = "";
+  Object.keys(famYs).forEach(function (f) {
+    const w = famYs[f];
+    legend += '<text class="riv-fam" x="' + (RIV_W + 150) + '" y="' + ((w.min + w.max) / 2) + '" fill="' +
+      (COL[f] || COL.root) + '">' + esc(SHORT_FAM[f] || FAM[f] || f) + "</text>";
+    legend += '<text class="riv-count" x="' + (RIV_W + 150) + '" y="' + ((w.min + w.max) / 2 + 15) + '">' +
+      w.n + (w.n === 1 ? " tradition" : " traditions") + "</text>";
+  });
+
+  // time axis along the bottom, plus faint gridlines
+  let axis = '<g class="axis">', grid = "", lastTickX = -999;
+  [-10000, -4000, -2000, -1000, -500, 1, 500, 1000, 1500, 1900].forEach(function (y) {
+    const xx = xOf(y);
+    if (xx - lastTickX < 64) return;
+    lastTickX = xx;
+    grid += '<path class="riv-grid" d="M' + xx + " " + (RIV_TOP - 60) + " L" + xx + " " + (bot + 30) + '"/>';
+    axis += '<path class="axis-line" d="M' + xx + " " + (bot + 34) + " L" + xx + " " + (bot + 46) + '"/>';
+    axis += '<text class="axis-text" x="' + xx + '" y="' + (bot + 62) + '" text-anchor="middle">' + yearLabel(y) + "</text>";
+  });
+  axis += '<path class="axis-line" d="M0 ' + (bot + 34) + " L" + (RIV_W + 30) + " " + (bot + 34) + '"/>';
+  axis += '<path class="axis-line" d="M' + (RIV_W + 22) + " " + (bot + 29) + " L" + (RIV_W + 32) + " " +
+    (bot + 34) + " L" + (RIV_W + 22) + " " + (bot + 39) + '"/>';
+  axis += '<text class="axis-name" x="0" y="' + (bot + 96) + '">Time \u2192</text>';
+  axis += '<text class="axis-text" x="' + (RIV_W + 14) + '" y="' + (bot + 62) + '" style="font-weight:700">today</text>';
+  axis += "</g>";
+
+  vp.innerHTML = grid + out + legend + axis;
+  extraBox = { x1: -50, y1: RIV_TOP - 70, x2: RIV_W + RIV_RIGHT, y2: bot + 118 };
+}
+
+/* ==================================================================
+   RADIAL VIEWS — the same tree folded around a centre: a half fan with
+   coloured group wedges, or a full circle. Radius = depth, angle = order.
+   ================================================================== */
+function renderRadial(full) {
+  extraBox = null;
+  const nodes = visibleNodes();
+  const R0 = 84, STEP = 76, R_SPAN = 684;
+  let outer = 0;
+  const leaves = [];
+  (function walk(n, d) {
+    n.dd = d;
+    n.rd = timeAlign ? R0 + (1 - timeFrac(n.t0)) * R_SPAN : R0 + d * STEP;
+    outer = Math.max(outer, n.rd);
+    const kids = visKids(n);
+    if (kids.length) kids.forEach(function (k) { walk(k, d + 1); });
+    else { n.li = leaves.length; leaves.push(n); }
+  })(TREE, 0);
+
+  const spanA = full ? 360 : 180;
+  const a0 = full ? -90 : 180;
+  const per = spanA / Math.max(1, leaves.length);
+  leaves.forEach(function (n, i) { n.ang = a0 + per * (i + 0.5); });
+  (function ang(n) {
+    const kids = visKids(n);
+    if (!kids.length) return n.ang;
+    kids.forEach(ang);
+    n.ang = (kids[0].ang + kids[kids.length - 1].ang) / 2;
+    return n.ang;
+  })(TREE);
+
+  // leave a band outside the tips for the labels
+  let longest = 0;
+  leaves.forEach(function (n) { longest = Math.max(longest, Math.min(24, n.name.length) * 5.3); });
+  const RM = outer + longest + 40;
+  const CX = RM, CY = RM;
+  const pt = function (r, a) {
+    const t = a * Math.PI / 180;
+    return { x: CX + Math.cos(t) * r, y: CY + Math.sin(t) * r };
+  };
+
+  /* wedges: one faint sector per branch, from the centre to the rim */
+  const fams = {};
+  leaves.forEach(function (n) {
+    const f = n.fam;
+    if (!fams[f]) fams[f] = { min: Infinity, max: -Infinity, n: 0 };
+    fams[f].min = Math.min(fams[f].min, n.ang);
+    fams[f].max = Math.max(fams[f].max, n.ang);
+    fams[f].n++;
+  });
+  let wedges = "";
+  Object.keys(fams).forEach(function (f) {
+    const w = fams[f];
+    const span = w.max - w.min + per * 0.9;
+    if (span > spanA * 0.92) return;          // wrapped past the seam: skip the fill
+    const a1 = w.min - per * 0.45, a2 = w.max + per * 0.45;
+    const p1 = pt(RM - 6, a1), p2 = pt(RM - 6, a2);
+    const large = a2 - a1 > 180 ? 1 : 0;
+    wedges += '<path class="wedge" fill="' + (COL[f] || COL.root) +
+      '" d="M' + CX + " " + CY + " L" + p1.x + " " + p1.y + " A" + (RM - 6) + " " + (RM - 6) + " 0 " +
+      large + " 1 " + p2.x + " " + p2.y + ' Z"/>';
+    const label = SHORT_FAM[f] || FAM[f] || f;
+    // branch names sit outside the label band, running along the arc, sized to
+    // the sector so a long name never spills into its neighbours
+    const arcLen = (RM + 20) * (a2 - a1) * Math.PI / 180;
+    const fs = Math.min(22, arcLen * 0.8 / (0.54 * Math.max(1, label.length)));
+    if (span > 12 && fs >= 9) {
+      const mid = (a1 + a2) / 2;
+      const lp = pt(RM + 20, mid);
+      let rot = (((mid + 90) % 360) + 540) % 360 - 180;
+      if (rot > 90) rot -= 180;
+      if (rot < -90) rot += 180;
+      wedges += '<text class="famname" style="font-size:' + fs.toFixed(1) + 'px" x="' + lp.x + '" y="' + lp.y +
+        '" text-anchor="middle" transform="rotate(' + rot + " " + lp.x + " " + lp.y + ')">' +
+        esc(label) + "</text>";
+    }
+  });
+
+  const inSet = function (n) { return matchSet ? matchSet.has(n.uid) : false; };
+  const labelEvery = Math.max(1, Math.ceil(2.2 / per));
+  let out = "";
+
+  nodes.forEach(function (n) {
+    const col = COL[n.fam] || COL.root;
+    const kids = visKids(n);
+    const cls = ["card"];
+    if (n.ext) cls.push("ext");
+    if (selected === n) cls.push("sel");
+    if (inSet(n)) cls.push("hit");
+    if (famFilter && n.fam === famFilter) cls.push("famhit");
+    let s = '<g class="' + cls.join(" ") + '" data-uid="' + n.uid + '">';
+    s += "<title>" + esc(n.name + (n.yr ? " · " + n.yr : "")) + "</title>";
+    if (n.parent) {
+      const p = pt(n.parent.rd, n.ang), q = pt(n.rd, n.ang);
+      s += '<path class="rad' + (n.ext ? " gone" : "") + '" stroke="' + col + '" d="M' + p.x + " " + p.y +
+        " L" + q.x + " " + q.y + '"/>';
+    }
+    if (kids.length) {
+      const a1 = kids[0].ang, a2 = kids[kids.length - 1].ang;
+      const p1 = pt(n.rd, a1), p2 = pt(n.rd, a2);
+      s += '<path class="arc" stroke="' + col + '" d="M' + p1.x + " " + p1.y + " A" + n.rd + " " + n.rd +
+        " 0 " + (a2 - a1 > 180 ? 1 : 0) + " 1 " + p2.x + " " + p2.y + '"/>';
+    } else {
+      const q = pt(n.rd, n.ang);
+      s += '<circle cx="' + q.x + '" cy="' + q.y + '" r="2.2" fill="' + col + '"/>';
+      const show = n.dd <= 1 || n.li % labelEvery === 0;
+      if (show) {
+        const lp = pt(n.rd + 7, n.ang);
+        const flip = Math.cos(n.ang * Math.PI / 180) < 0;
+        s += '<text class="cl" x="' + lp.x + '" y="' + lp.y + '" text-anchor="' + (flip ? "end" : "start") +
+          '" transform="rotate(' + (flip ? n.ang + 180 : n.ang) + " " + lp.x + " " + lp.y + ')">' +
+          esc(clip(n.name, 24)) + (n.ext ? " †" : "") + "</text>";
+      }
+    }
+    const anchor = pt(n.rd, n.ang);
+    n.x = anchor.x; n.y = anchor.y; n.bw = 6; n.bh = 6;
+    s += "</g>";
+    out += s;
+  });
+
+  vp.innerHTML = wedges + out;
+  extraBox = full
+    ? { x1: -70, y1: -70, x2: RM * 2 + 70, y2: RM * 2 + 70 }
+    : { x1: CX - RM - 46, y1: CY - RM - 60, x2: CX + RM + 46, y2: CY + 54 };
+}
+
+function renderStats() {
+  const total = ALL.length;
+  const fams = Object.keys(FAM).length;
+  document.getElementById("stats").textContent =
+    total + " traditions · " + fams + " branches · one contested diagram";
+}
+
+function applyView() {
+  vp.setAttribute("transform", "translate(" + view.x + "," + view.y + ") scale(" + view.k + ")");
+}
+
+/* ==================================================================
+   VIEW CONTROL
+   ================================================================== */
+function bbox() {
+  if (extraBox) return extraBox;
+  const nodes = visibleNodes();
+  let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+  nodes.forEach(function (n) {
+    x1 = Math.min(x1, n.x); y1 = Math.min(y1, n.y);
+    x2 = Math.max(x2, n.x + n.bw); y2 = Math.max(y2, n.y + n.bh);
+  });
+  return { x1: x1, y1: y1, x2: x2, y2: y2 };
+}
+function fit() {
+  const b = bbox();
+  const w = stage.clientWidth, h = stage.clientHeight;
+  const bw = Math.max(1, b.x2 - b.x1), bh = Math.max(1, b.y2 - b.y1);
+  // the cladogram is a tall poster: fit its width and anchor at the top so the
+  // labels stay legible, and let the reader pan down into deep time
+  const raw = viewMode === "clado"
+    ? Math.min(1, (w - 56) / bw)
+    : Math.min(1.05, (w - 56) / bw, (h - 56) / bh);
+  const k = Math.max(raw, 0.12);   // never shrink the whole diagram to a smudge
+  view.k = k;
+  if (k > raw || viewMode === "clado") {
+    view.x = 28 - b.x1 * k;
+    view.y = 28 - b.y1 * k;
+  } else {
+    view.x = (w - bw * k) / 2 - b.x1 * k;
+    view.y = (h - bh * k) / 2 - b.y1 * k;
+  }
+  applyView();
+}
+function centreOn(n) {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  view.x = w / 2 - (n.x + n.bw / 2) * view.k;
+  view.y = h / 2 - (n.y + n.bh / 2) * view.k;
+  applyView();
+}
+function zoomBy(f) {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  const k2 = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, view.k * f));
+  view.x = w / 2 - (w / 2 - view.x) * (k2 / view.k);
+  view.y = h / 2 - (h / 2 - view.y) * (k2 / view.k);
+  view.k = k2;
+  applyView();
+}
+
+/* ==================================================================
+   PAN / ZOOM / HOVER
+   ================================================================== */
+let drag = null, suppressClick = false;
+
+svg.addEventListener("pointerdown", function (e) {
+  if (e.button !== 0) return;
+  drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: false };
+  svg.setPointerCapture(e.pointerId);
+  svg.classList.add("dragging");
+});
+svg.addEventListener("pointermove", function (e) {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+  if (drag.moved) { view.x = drag.vx + dx; view.y = drag.vy + dy; applyView(); }
+});
+svg.addEventListener("pointerup", function (e) {
+  if (!drag) return;
+  const moved = drag.moved;
+  drag = null;
+  svg.classList.remove("dragging");
+  if (moved) { suppressClick = true; setTimeout(function () { suppressClick = false; }, 0); }
+});
+svg.addEventListener("pointercancel", function () { drag = null; svg.classList.remove("dragging"); });
+
+svg.addEventListener("wheel", function (e) {
+  e.preventDefault();
+  const r = svg.getBoundingClientRect();
+  const mx = e.clientX - r.left, my = e.clientY - r.top;
+  const f = Math.exp(-e.deltaY * 0.0016);
+  const k2 = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, view.k * f));
+  view.x = mx - (mx - view.x) * (k2 / view.k);
+  view.y = my - (my - view.y) * (k2 / view.k);
+  view.k = k2;
+  applyView();
+}, { passive: false });
+
+svg.addEventListener("pointerover", function (e) {
+  const g = e.target.closest ? e.target.closest(".card") : null;
+  if (!g) return;
+  const n = ALL[+g.getAttribute("data-uid")];
+  const path = new Set();
+  let c = n;
+  while (c) { path.add(c.uid); c = c.parent; }
+  vp.querySelectorAll(".card").forEach(function (el) {
+    el.classList.toggle("path", path.has(+el.getAttribute("data-uid")));
+  });
+  vp.querySelectorAll(".edge").forEach(function (el) {
+    el.classList.toggle("path", path.has(+el.getAttribute("data-uid")));
+  });
+  svg.classList.add("pathmode");
+});
+svg.addEventListener("pointerleave", function () { svg.classList.remove("pathmode"); });
+
+/* ==================================================================
+   SELECTION
+   ================================================================== */
+function openAncestors(n) {
+  let p = n.parent;
+  while (p) { p.open = true; p = p.parent; }
+}
+/* ---- accordion: snapshot the layout, re-render, then slide every row
+   from where it was to where it now is, and fade in what is new ---- */
+const ANIM_OK = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+const ACCORDION = "320ms cubic-bezier(.2,.7,.25,1)";
+
+function snapshot() {
+  const m = new Map();
+  visibleNodes().forEach(function (n) { m.set(n.uid, { x: n.x, y: n.y }); });
+  return m;
+}
+
+function animateFlip(before) {
+  if (!ANIM_OK) return;
+  const after = new Map();
+  visibleNodes().forEach(function (n) { after.set(n.uid, { x: n.x, y: n.y }); });
+  // Hand the element back to CSS once the animation is done: inline opacity and
+  // transform would otherwise beat .pathmode / search / filter styles forever.
+  // The timer is outside requestAnimationFrame so a throttled frame cannot leave
+  // a card or edge stuck at opacity 0.
+  function release(el, delay) {
+    setTimeout(function () {
+      el.style.transition = "";
+      el.style.opacity = "";
+      el.style.transform = "";
+    }, delay);
+  }
+  vp.querySelectorAll(".card").forEach(function (el) {
+    const uid = +el.getAttribute("data-uid");
+    const b = before.get(uid), a = after.get(uid);
+    if (!a) return;
+    if (!b) {
+      el.style.opacity = "0";
+      el.style.transform = "translate(0px, 10px)";
+      requestAnimationFrame(function () {
+        el.style.transition = "opacity 240ms ease, transform " + ACCORDION;
+        el.style.opacity = "1";
+        el.style.transform = "translate(0px, 0px)";
+      });
+      release(el, 420);
+      return;
+    }
+    const dx = b.x - a.x, dy = b.y - a.y;
+    if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+    el.style.transition = "none";
+    el.style.transform = "translate(" + dx + "px, " + dy + "px)";
+    requestAnimationFrame(function () {
+      el.style.transition = "transform " + ACCORDION;
+      el.style.transform = "translate(0px, 0px)";
+    });
+    release(el, 420);
+  });
+  vp.querySelectorAll(".edge").forEach(function (el) {
+    el.style.opacity = "0";
+    requestAnimationFrame(function () {
+      el.style.transition = "opacity 300ms ease";
+      el.style.opacity = "1";
+    });
+    release(el, 380);
+  });
+}
+
+function toggleOpen(n) {
+  const before = snapshot();
+  n.open = !n.open;
+  render();
+  animateFlip(before);
+  renderPanel();
+}
+
+function select(n, centre) {
+  const before = snapshot();
+  selected = n;
+  if (n) openAncestors(n);
+  render();
+  animateFlip(before);
+  renderPanel();
+  if (n && centre) centreOn(n);
+}
+
+svg.addEventListener("click", function (e) {
+  if (suppressClick) return;
+  const g = e.target.closest ? e.target.closest(".card") : null;
+  if (!g) return;
+  const n = ALL[+g.getAttribute("data-uid")];
+  if (n.kids && n.kids.length) {
+    selected = n;
+    toggleOpen(n);
+    return;
+  }
+  select(n, false);
+});
+
+/* ==================================================================
+   SEARCH
+   ================================================================== */
+function runSearch(q) {
+  query = q.trim().toLowerCase();
+  if (!query) {
+    matchSet = null;
+    findbar.classList.remove("on");
+    render();
+    return;
+  }
+  const hits = ALL.filter(function (n) {
+    return (n.name + " " + (n.yr || "") + " " + (n.rg || "") + " " + (n.ad || "") + " " + (n.note || ""))
+      .toLowerCase().indexOf(query) !== -1;
+  });
+  matchSet = new Set(hits.map(function (n) { return n.uid; }));
+  hits.forEach(openAncestors);
+  render();
+  if (hits.length) {
+    findbar.textContent = hits.length + (hits.length === 1 ? " tradition matches" : " traditions match") +
+      " “" + q.trim() + "” · press Enter to jump to " + hits[0].name;
+    findbar.classList.add("on");
+  } else {
+    findbar.textContent = "Nothing matches “" + q.trim() + "”";
+    findbar.classList.add("on");
+  }
+  return hits;
+}
+const searchInput = document.getElementById("search");
+let lastHits = [];
+searchInput.addEventListener("input", function () { lastHits = runSearch(searchInput.value) || []; });
+searchInput.addEventListener("keydown", function (e) {
+  if (e.key === "Enter" && lastHits.length) select(lastHits[0], true);
+  if (e.key === "Escape") { searchInput.value = ""; lastHits = []; runSearch(""); }
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && document.activeElement !== searchInput) {
+    if (selected) { selected = null; renderPanel(); render(); }
+    else if (famFilter) toggleFam(null);
+  }
+});
+
+/* ==================================================================
+   PANEL
+   ================================================================== */
+function famLegend() {
+  return Object.keys(FAM).map(function (k) {
+    const count = ALL.filter(function (n) { return n.fam === k; }).length;
+    return '<button data-act="fam" data-fam="' + k + '" class="' + (famFilter === k ? "on" : "") + '">' +
+      '<span class="swatch" style="background:' + COL[k] + '"></span>' + esc(FAM[k]) +
+      "<em>" + count + "</em></button>";
+  }).join("");
+}
+
+function renderPanel() {
+  if (!selected) {
+    const total = ALL.length;
+    panel.innerHTML =
+      '<div class="tagline">Prototype</div>' +
+      "<h2>A tree of world religions</h2>" +
+      '<p class="muted small">' + total + " traditions, drawn as a single lineage from the earliest recorded religious practice to movements founded in the last century.</p>" +
+      "<p>Every branch shows where a tradition came from and what came out of it. Nothing here ranks religions, and no edge means one tradition is truer than another: the tree records historical descent — teachers, scriptures, institutions and shared practice.</p>" +
+      "<h3>How to read it</h3>" +
+      '<div class="key">' +
+        '<div><span class="ln"></span><span>continuous descent: a tradition formed from the one it hangs below</span></div>' +
+        '<div><span class="ln dashed"></span><span>partial, contested or syncretic descent</span></div>' +
+        '<div><span class="ln influence"></span><span>secondary influence: borrowed scripture, rite or vocabulary — a second parent, not the main line</span></div>' +
+        '<div><span class="dagger">†</span><span>no longer practised, or absorbed into a successor</span></div>' +
+      "</div>" +
+      "<h3>Branches</h3>" +
+      '<div class="legend">' + famLegend() + "</div>" +
+      '<div class="note"><strong>Read with care.</strong> Religions are not species. Most traditions have several parents, their boundaries are argued over, and this diagram has to choose one line for each. “Hinduism”, “Shinto” and “Confucianism” are umbrella names, some of them modern. Adherent figures are rough, and count everyone from the devout to the census-observant; they come mainly from the Pew Research Center and the World Religion Database.</div>' +
+      '<div class="foot">Search or click any card to open its outline: dates, region, approximate adherents, what it grew out of, what it produced, and where to read more. Dashed cards mark traditions that are extinct or absorbed.</div>';
+    return;
+  }
+
+  const n = selected;
+  const famKey = n.fam;
+  let h = '<a class="back" data-act="back">&larr; The whole tree</a>';
+  h += '<div class="fam-chip" data-act="fam" data-fam="' + famKey + '" style="background:' + (COL[famKey] || COL.root) + '">' +
+    esc(FAM[famKey] || (n.era ? "Prehistoric common ground" : "Root of the tree")) + "</div>";
+  h += "<h2>" + esc(n.name) + (n.ext ? ' <span class="muted" style="font-size:14px">†</span>' : "") + "</h2>";
+  if (n.yr) h += '<p class="dates">' + esc(n.yr) + "</p>";
+  h += '<div class="facts">';
+  if (n.rg) h += '<div><span class="k">Region</span><span class="v">' + esc(n.rg) + "</span></div>";
+  if (n.ad) h += '<div><span class="k">Adherents</span><span class="v">' + esc(n.ad) + "</span></div>";
+  h += '<div><span class="k">Status</span><span class="v">' +
+    (n.ext ? (n.era ? "A period of practice, not a single tradition" : "Extinct, or absorbed into a successor") :
+      n.syn ? "Living; descent disputed or syncretic" : "Living tradition") +
+    "</span></div>";
+  if (n.parent) {
+    h += '<div><span class="k">Grew out of</span><span class="v"><a class="back" data-act="node" data-uid="' +
+      n.parent.uid + '">' + esc(n.parent.name) + "</a></span></div>";
+  }
+  if (n.from && n.from.length) {
+    h += '<div><span class="k">Also shaped by</span><span class="v">' + n.from.map(function (s) {
+      return '<a class="back" data-act="node" data-uid="' + s.uid + '">' + esc(s.name) + "</a>";
+    }).join(" · ") + "</span></div>";
+  }
+  h += "</div>";
+  if (n.note) h += "<h3>Outline</h3><p>" + esc(n.note) + "</p>";
+
+  if (n.kids && n.kids.length) {
+    const count = descCount(n);
+    h += "<h3>Branches into <span class=\"muted\" style=\"text-transform:none;letter-spacing:0\">(" +
+      n.kids.length + " direct, " + count + " in all)</span></h3><div class=\"chips\">";
+    n.kids.forEach(function (k) {
+      h += '<button class="chip" data-act="node" data-uid="' + k.uid + '">' + esc(k.name) +
+        "<span>" + esc(k.yr || (k.ext ? "extinct" : "")) + "</span></button>";
+    });
+    h += "</div>";
+  }
+
+  h += "<h3>Read more</h3><ul class=\"src-list\">";
+  if (n.w) h += '<li><a href="https://en.wikipedia.org/wiki/' + encodeURIComponent(n.w) +
+    '" target="_blank" rel="noopener">Wikipedia · ' + esc(n.name) + "</a></li>";
+  h += '<li><a href="https://www.britannica.com/search?query=' + encodeURIComponent(n.name) +
+    '" target="_blank" rel="noopener">Encyclopaedia Britannica · search “' + esc(n.name) + "”</a></li>";
+  h += '<li><a href="https://www.pewresearch.org/religion/" target="_blank" rel="noopener">Pew Research Center · Religion &amp; Public Life</a></li>';
+  h += "</ul>";
+  h += '<div class="foot">Dates are approximate and often disputed; a tradition’s age depends on whether you count its first teacher, its first scripture or its first institution.</div>';
+  panel.innerHTML = h;
+}
+
+panel.addEventListener("click", function (e) {
+  const el = e.target.closest("[data-act]");
+  if (!el) return;
+  e.preventDefault();
+  const act = el.getAttribute("data-act");
+  if (act === "back") { selected = null; renderPanel(); render(); }
+  if (act === "node") { const n = ALL[+el.getAttribute("data-uid")]; select(n, true); }
+  if (act === "fam") { toggleFam(el.getAttribute("data-fam") === famFilter ? null : el.getAttribute("data-fam")); }
+});
+
+function toggleFam(key) {
+  famFilter = key;
+  svg.classList.toggle("filtering", !!famFilter);
+  vp.querySelectorAll(".card").forEach(function (el) {
+    const n = ALL[+el.getAttribute("data-uid")];
+    el.classList.toggle("famhit", !!famFilter && n.fam === famFilter);
+  });
+  vp.querySelectorAll(".edge").forEach(function (el) {
+    const n = ALL[+el.getAttribute("data-uid")];
+    el.classList.toggle("famhit", !!famFilter && n.fam === famFilter);
+  });
+  renderPanel();
+}
+
+/* ==================================================================
+   HEADER CONTROLS
+   ================================================================== */
+function updateHint() {
+  const base = "click a branch to open or close it &middot; drag to pan, scroll to zoom";
+  document.querySelector(".hint").innerHTML = viewMode === "timeline"
+    ? "each track runs from a tradition’s start to its end or the present &middot; " + base
+    : viewMode === "clado"
+    ? "time runs upward; labelled tips are the traditions on screen now &middot; " + base
+    : viewMode === "river"
+    ? "time runs left to right and every lineage opens out of its parent &middot; " + base
+    : viewMode === "fan" || viewMode === "radial"
+    ? (timeAlign ? "radius is time, the arc is the order of branches" : "radius is depth of descent, the arc is the order of branches") + " &middot; " + base
+    : timeAlign
+    ? "each card sits at its start date on a shared time scale &middot; " + base
+    : "drag to pan &middot; scroll to zoom &middot; click a card to open or close its branch, and read its outline";
+}
+
+document.getElementById("view").addEventListener("change", function (e) {
+  viewMode = e.target.value;
+  svg.classList.remove("pathmode");
+  updateHint();
+  render();
+  fit();
+});
+
+document.getElementById("fit").addEventListener("click", fit);
+document.getElementById("time-align").addEventListener("click", function () {
+  timeAlign = !timeAlign;
+  this.setAttribute("aria-pressed", timeAlign ? "true" : "false");
+  updateHint();
+  render();
+  fit();
+});
+document.getElementById("zoom-in").addEventListener("click", function () { zoomBy(1.5); });
+document.getElementById("zoom-out").addEventListener("click", function () { zoomBy(1 / 1.5); });
+document.getElementById("expand").addEventListener("click", function () {
+  const before = snapshot();
+  ALL.forEach(function (n) { if (n.kids && n.kids.length) n.open = true; });
+  render();
+  animateFlip(before);
+  fit();
+});
+document.getElementById("collapse").addEventListener("click", function () {
+  const before = snapshot();
+  ALL.forEach(function (n) {
+    n.open = !!(n.kids && n.kids.length) && n.depth <= 3 && (!n.parent || n.parent.fam === n.fam);
+  });
+  TREE.open = true;
+  selected = null;
+  renderPanel();
+  render();
+  animateFlip(before);
+  fit();
+});
+window.addEventListener("resize", function () { applyView(); });
+
+/* ==================================================================
+   START
+   ================================================================== */
+computeSpans();
+layout();
+renderPanel();
+updateHint();
+render();
+fit();
+</script>
+</body>
+</html>

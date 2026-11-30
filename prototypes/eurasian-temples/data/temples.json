@@ -1,0 +1,911 @@
+{
+  "title": "Eurasian Temples",
+  "subtitle": "Six sanctuaries, one landmass",
+  "intro": "A working atlas of temples across Eurasia, from a hilltop enclosure built before farming to a mountain of stone raised for a Khmer god-king. Each entry carries an article, a plan, and a metadata record that will become the brief for a three-dimensional reconstruction.",
+  "templeLinkLabel": "Read the article",
+  "temples": [
+    {
+      "slug": "eleusis",
+      "name": "Eleusis",
+      "fullName": "Sanctuary of Demeter and Kore at Eleusis",
+      "plate": "plate-eleusis.jpg",
+      "plateCaption": "The Telesterion and its sanctuary, Periclean phase, c. 435 BC.",
+      "region": "Attica, Greece",
+      "country": "Greece",
+      "coordinates": [
+        38.041,
+        23.538
+      ],
+      "culture": "Greek",
+      "era": "c. 1500 BC – AD 392",
+      "typology": "Telesterion · hypostyle initiation hall",
+      "blurb": "The largest roofed hall in the Greek world, built to hold the initiates of the Mysteries in the dark.",
+      "summary": "A walled sanctuary on the Thriasian plain, twenty kilometres west of Athens, where the Eleusinian Mysteries were performed for close to two thousand years. Everything depended on a single room: a hall wide enough to seat several thousand people, with a forest of columns holding up its roof and almost no light admitted.",
+      "meta": [
+        [
+          "Region",
+          "Attica, Greece"
+        ],
+        [
+          "Coordinates",
+          "38.0410° N, 23.5380° E"
+        ],
+        [
+          "Culture",
+          "Greek, with Mycenaean origins"
+        ],
+        [
+          "Earliest cult",
+          "c. 1500 BC"
+        ],
+        [
+          "Principal phase",
+          "Telesterion rebuilt c. 435 BC"
+        ],
+        [
+          "Dedication",
+          "Demeter and Kore (Persephone)"
+        ],
+        [
+          "Ground plan",
+          "Telesterion c. 52 × 52 m inside a walled sanctuary"
+        ],
+        [
+          "Orientation",
+          "Hall entered from the south-east"
+        ],
+        [
+          "Present state",
+          "Foundations, rock-cut steps, later Roman gate"
+        ],
+        [
+          "Heritage",
+          "Greek archaeological site, in nomination"
+        ]
+      ],
+      "sections": [
+        {
+          "heading": "The hall and the secret",
+          "body": [
+            "The core of the sanctuary was not a temple in the ordinary sense. The Telesterion was an assembly hall, a covered square in which initiates — mystai — gathered to watch a performance that was never written down. Inside it stood the anaktoron, a small chamber said to house the sacred objects of Demeter, and it was around this room that everything else was arranged.",
+            "The hall was rebuilt at least five times. Peisistratos gave it a monumental form around 525 BC; the Persians burned it in 480 BC; Kimon enlarged it; and the version that survives in plan was begun under Pericles around 435 BC, attributed to Iktinos, the architect of the Parthenon. Its problem was structural: a room roughly fifty-two metres square could not be roofed without internal supports, so forty-two columns were packed into the interior. The result was more hypostyle hall than temple, closer to the halls of Egyptian sanctuaries than to a Greek peristyle.",
+            "Light came from above, through an opening in the roof over the anaktoron, and the ritual was staged in the gloom that produced. What happened inside is known only from hints: fasting, a procession from Athens along the Sacred Way, drink and silence, and the display of something shown to the initiates. The penalty for revealing it was death, and the secret was kept."
+          ]
+        },
+        {
+          "heading": "The sanctuary around it",
+          "body": [
+            "The hall sat inside an irregular walled precinct with its own small city of dependencies. Initiates arrived from Athens at the north-east, passing the Greater Propylaia, a second-century AD gateway modelled directly on the Propylaia of the Acropolis, then the Lesser Propylaia of the first century BC, and finally the Well of Kallichoron, where the women of Eleusis were said to have danced for the grieving Demeter.",
+            "Around the edges stood the Plutonion, a cave sanctuary of Plouton, and the Temple of Artemis Propylaia just outside the main gate. Long stoas and Roman shops lined the walls, and the whole complex was terraced into the slope with rock-cut steps — the sanctuary of the Two Goddesses doubled as a border fortress looking across the plain towards Megara."
+          ]
+        },
+        {
+          "heading": "After the Mysteries",
+          "body": [
+            "The cult outlasted the city that administered it. Theodosius banned the mysteries in 392, and the sanctuary was wrecked by Alaric's Goths four years later; a Christian basilica was later built into the ruins. Excavation began in 1882 under the Greek Archaeological Society and continued in campaigns through the twentieth century, which is why the plan is well understood even where the elevation is guesswork.",
+            "What a reconstruction has to confront is the roof. The interior colonnade, the galleries above it, and the geometry of the opening over the anaktoron are all argued from foundations and from the accounts of later writers, not from standing fabric. Any three-dimensional model of the Telesterion is a proposal about how fifty metres of span were made to stand."
+          ]
+        }
+      ],
+      "model": {
+        "status": "Surveyed in plan",
+        "footprint": "52 × 52 m hall within a c. 300 × 220 m precinct",
+        "module": "Column grid, c. 5.5 m axial spacing",
+        "axis": "Long axis north-east to south-west; entrance south-east",
+        "materials": [
+          "Limestone",
+          "Pentelic marble (Roman phase)",
+          "Terracotta roof tiles",
+          "Timber roof"
+        ],
+        "lod": [
+          "L0 plan massing",
+          "L1 colonnade and roof",
+          "L2 capitals, steps, gate detail"
+        ],
+        "openQuestions": [
+          "Roof structure over a 22 m clear span",
+          "Form of the opening above the anaktoron",
+          "Height of the Peisistratid hall against the Periclean rebuild"
+        ],
+        "plan": [
+          52,
+          52
+        ]
+      },
+      "key": [
+        {
+          "n": 1,
+          "label": "Telesterion",
+          "note": "Periclean hall, c. 52 m square, 42 interior columns"
+        },
+        {
+          "n": 2,
+          "label": "Anaktoron",
+          "note": "Inner chamber holding the sacred objects"
+        },
+        {
+          "n": 3,
+          "label": "Greater Propylaia",
+          "note": "2nd c. AD gateway modelled on the Acropolis"
+        },
+        {
+          "n": 4,
+          "label": "Lesser Propylaia",
+          "note": "1st c. BC entrance from the Sacred Way"
+        },
+        {
+          "n": 5,
+          "label": "Plutonion",
+          "note": "Cave sanctuary of Plouton"
+        },
+        {
+          "n": 6,
+          "label": "Temple of Artemis Propylaia",
+          "note": "Small temple beside the main gate"
+        },
+        {
+          "n": 7,
+          "label": "Well of Kallichoron",
+          "note": "Where the women of Eleusis danced for Demeter"
+        },
+        {
+          "n": 8,
+          "label": "Roman shops",
+          "note": "Late shops and bouleuterion along the wall"
+        }
+      ],
+      "blueprint": "blueprints/eleusis.svg"
+    },
+    {
+      "slug": "ephesus-artemis",
+      "name": "Ephesus",
+      "fullName": "Temple of Artemis at Ephesus",
+      "plate": "plate-ephesus.jpg",
+      "plateCaption": "The dipteral temple of the fourth century BC, looking east to the altar.",
+      "region": "Ionia, Anatolia",
+      "country": "Türkiye",
+      "coordinates": [
+        37.9497,
+        27.3639
+      ],
+      "culture": "Greek, Ionian",
+      "era": "c. 560 BC – AD 268",
+      "typology": "Dipteral Ionic temple",
+      "blurb": "One hundred and twenty-seven columns on a marshy meadow: the largest temple the Greeks ever built, and the wonder they kept rebuilding.",
+      "summary": "Four temples stood on the same waterlogged ground outside Ephesus, each larger than the last. The fourth was begun in the 330s BC and never quite finished; at 115 by 55 metres, with 127 columns eighteen metres tall, it was the biggest Greek temple ever attempted — and the only one of the Seven Wonders that was rebuilt after being destroyed.",
+      "meta": [
+        [
+          "Region",
+          "Ionia, western Anatolia"
+        ],
+        [
+          "Coordinates",
+          "37.9497° N, 27.3639° E"
+        ],
+        [
+          "Culture",
+          "Greek, Ionian"
+        ],
+        [
+          "Earliest altar",
+          "Bronze Age, 8th c. BC temple"
+        ],
+        [
+          "Principal phase",
+          "Rebuilt from c. 334 BC"
+        ],
+        [
+          "Dedication",
+          "Artemis Ephesia"
+        ],
+        [
+          "Ground plan",
+          "115.1 × 55.1 m stylobate; 127 columns"
+        ],
+        [
+          "Orientation",
+          "West-facing, altar to the east"
+        ],
+        [
+          "Present state",
+          "Foundations and one reassembled column"
+        ],
+        [
+          "Heritage",
+          "UNESCO World Heritage Site, Ephesus (2015)"
+        ]
+      ],
+      "sections": [
+        {
+          "heading": "Built on a marsh",
+          "body": [
+            "The site was a delta meadow where the Kaystros river met the sea, and building there required engineering before architecture. The sixth-century temple, paid for in part by Croesus of Lydia, was laid on a raft of charcoal and sheepskins over rammed layers of rubble, a foundation designed to absorb the settling of wet ground; fragments of that platform still lie under the later floor.",
+            "That Croesus-phase temple was the first great dipteral design, with a double row of columns around the cella — a forest rather than a porch. It burned in 356 BC, on the night, Plutarch says, that Alexander was born. The Ephesians rebuilt it on the same footprint and to a larger scale, and when Alexander offered to fund the work in exchange for the dedication, they declined, diplomatically, on the grounds that it was inappropriate for one god to dedicate a temple to another."
+          ]
+        },
+        {
+          "heading": "One hundred and twenty-seven columns",
+          "body": [
+            "The Hellenistic temple was 115 metres long and 55 wide, standing on a platform reached by a broad flight of steps. Around the cella ran two rows of Ionic columns, eight across the front and twenty-one down each flank, counting the corner columns once: 127 in all. Thirty-six of them carried sculpted drums at the base, figures carved nearly in the round, and some of those drums were later carried off to Constantinople and set into the fabric of Hagia Sophia, where they can still be seen.",
+            "The cella itself was a closed chamber, entered from the east, housing the much-copied image of Artemis Ephesia — a stiff, many-breasted figure in a decorated sheath. In front of the temple, to the east, stood a monumental altar, and a long sacred way ran in from the city. The building was never fully completed: some column drums are still rough, waiting for fluting that never came."
+          ]
+        },
+        {
+          "heading": "Rediscovery",
+          "body": [
+            "The temple was sacked by the Goths in 268 and its stone quarried away for centuries; by the nineteenth century a single column stood above the mud. In 1869 the engineer John Turtle Wood, working from an inscription that named the processional route, found the foundations under four metres of silt for the British Museum. The sculpture went to London; the site, a hole in a field near Selçuk, kept the plan.",
+            "For reconstruction this is an unusually well-documented plan with an unusually uncertain elevation. Column heights, capital forms and the sculptural programme are known from fragments and copies; the roof, the cella's upper order, and the appearance of the altar are inferences. The model will be confident at the level of the stylobate and increasingly speculative above the architrave."
+          ]
+        }
+      ],
+      "model": {
+        "status": "Surveyed in plan",
+        "footprint": "115.1 × 55.1 m stylobate, platform c. 2.7 m above ground",
+        "module": "Column bay c. 5.3 m; double peristyle two rows deep",
+        "axis": "East–west, west facade, altar east",
+        "materials": [
+          "Marble",
+          "Limestone foundation raft",
+          "Terracotta roof tiles",
+          "Timber roof"
+        ],
+        "lod": [
+          "L0 platform and stylobate",
+          "L1 127-column peristyle",
+          "L2 sculpted column bases and entablature"
+        ],
+        "openQuestions": [
+          "Roof pitch and ridge height",
+          "Cella elevation and door composition",
+          "Design of the altar precinct"
+        ],
+        "plan": [
+          115,
+          55
+        ]
+      },
+      "key": [
+        {
+          "n": 1,
+          "label": "Stepped platform",
+          "note": "115.1 × 55.1 m stylobate, c. 2.7 m high"
+        },
+        {
+          "n": 2,
+          "label": "Dipteral colonnade",
+          "note": "127 Ionic columns, two rows deep"
+        },
+        {
+          "n": 3,
+          "label": "Cella",
+          "note": "Closed chamber with the cult image of Artemis"
+        },
+        {
+          "n": 4,
+          "label": "East entrance",
+          "note": "Main doorway, facing the altar"
+        },
+        {
+          "n": 5,
+          "label": "Altar",
+          "note": "Monumental altar east of the temple"
+        },
+        {
+          "n": 6,
+          "label": "Earlier platform",
+          "note": "Croesus-phase foundations beneath"
+        },
+        {
+          "n": 7,
+          "label": "Sacred Way",
+          "note": "Processional approach from Ephesus"
+        }
+      ],
+      "blueprint": "blueprints/ephesus-artemis.svg"
+    },
+    {
+      "slug": "gobekli-tepe",
+      "name": "Göbekli Tepe",
+      "fullName": "Göbekli Tepe, Enclosure D",
+      "plate": "plate-gobekli.jpg",
+      "plateCaption": "Enclosure D with its two central pillars, c. 9000 BC.",
+      "region": "Şanlıurfa, Anatolia",
+      "country": "Türkiye",
+      "coordinates": [
+        37.2233,
+        38.9225
+      ],
+      "culture": "Pre-Pottery Neolithic",
+      "era": "c. 9500 – 8000 BC",
+      "typology": "Circular megalithic enclosure",
+      "blurb": "Eleven thousand years before the first cities, hunter-gatherers raised carved T-shaped pillars in rings and then buried them.",
+      "summary": "On a limestone ridge above the Harran plain, before pottery, farming or metal, people cut and raised T-shaped pillars weighing up to sixteen tonnes and arranged them in circles. Göbekli Tepe is the oldest monumental architecture known, and its function is still argued over.",
+      "meta": [
+        [
+          "Region",
+          "Şanlıurfa province, south-eastern Anatolia"
+        ],
+        [
+          "Coordinates",
+          "37.2233° N, 38.9225° E"
+        ],
+        [
+          "Culture",
+          "Pre-Pottery Neolithic A and B"
+        ],
+        [
+          "Earliest phase",
+          "c. 9500 BC"
+        ],
+        [
+          "Principal phase",
+          "Enclosure D, c. 9000 BC"
+        ],
+        [
+          "Dedication",
+          "Unknown; no written or figural deity identified"
+        ],
+        [
+          "Ground plan",
+          "Enclosure D c. 20 m across; central pillars 5.5 m"
+        ],
+        [
+          "Orientation",
+          "Enclosures roughly circular, entrances varied"
+        ],
+        [
+          "Present state",
+          "Excavated and backfilled; shelter over the main area"
+        ],
+        [
+          "Heritage",
+          "UNESCO World Heritage Site (2018)"
+        ]
+      ],
+      "sections": [
+        {
+          "heading": "A hilltop of rings",
+          "body": [
+            "Göbekli Tepe is not a temple in the sense that Eleusis or Ephesus is. It is a tell — an artificial mound built up over more than a millennium by people who were still hunters and gatherers — and what survives is a sequence of circular enclosures sunk into the bedrock. The largest excavated, Enclosure D, is about twenty metres across, with two T-shaped pillars at its centre standing five and a half metres high and a ring of smaller pillars set into a dry-stone wall, facing inward.",
+            "The pillars are limestone, quarried from the surrounding plateau and moved without wheels or draught animals. They are carved: foxes, boars, cranes, snakes, aurochs, scorpions, and on the central pillars of Enclosure D, arms, hands, a belt and a fox at the chest — the pillars are stylised bodies, though whether they represent gods, ancestors or something else is unresolved."
+          ]
+        },
+        {
+          "heading": "What the circles were for",
+          "body": [
+            "Klaus Schmidt, who directed excavations from 1995, read the site as a sanctuary built by mobile groups who came together for feasts, and argued that the ritual demand came before agriculture rather than after it. That reading has been challenged: Ted Banning and others point out that the enclosures look like large houses, with benches, floors and evidence of repeated domestic use.",
+            "What the evidence does support is feasting at scale. Faunal remains include enormous quantities of gazelle and aurochs, and the labour of quarrying, carving and raising the pillars implies gatherings of people who could be fed. The enclosures were deliberately filled with rubble and debris around 8000 BC, sealing them; whether that was abandonment, renewal, or burial of the dead, no one can yet say."
+          ]
+        },
+        {
+          "heading": "The problem of reconstruction",
+          "body": [
+            "Only a small fraction of the mound has been excavated, and much of what has been uncovered was backfilled to protect it. There is no evidence for roofs over the enclosures, though the pillars imply that something was expected to stand, and little agreement about how the circles were covered, if at all.",
+            "A three-dimensional model therefore has to be honest about its unknowns. The pillars, benches and walls can be placed with reasonable confidence from the excavated plan; everything above the top of the pillars is invention, and the brief is to make that invention legible as a hypothesis rather than a fact."
+          ]
+        }
+      ],
+      "model": {
+        "status": "Hypothesis only",
+        "footprint": "Enclosure D c. 20 m diameter; surrounding mound c. 300 m across",
+        "module": "Pillar unit: 5.5 m shaft with 3 m capstone",
+        "axis": "Radial; no fixed orientation",
+        "materials": [
+          "Limestone bedrock",
+          "Limestone pillars",
+          "Dry-stone walling",
+          "Packed earth floor"
+        ],
+        "lod": [
+          "L0 enclosure rings",
+          "L1 pillar array and benches",
+          "L2 relief surfaces on pillars"
+        ],
+        "openQuestions": [
+          "Whether any enclosure was roofed",
+          "Sequence and phasing between enclosures",
+          "Original ground level before the mound accumulated"
+        ],
+        "plan": [
+          20,
+          20
+        ]
+      },
+      "key": [
+        {
+          "n": 1,
+          "label": "Central pillars",
+          "note": "Two T-pillars, 5.5 m, carved as bodies"
+        },
+        {
+          "n": 2,
+          "label": "Ring of pillars",
+          "note": "Twelve T-pillars set into the wall"
+        },
+        {
+          "n": 3,
+          "label": "Bench",
+          "note": "Stone bench around the inner face"
+        },
+        {
+          "n": 4,
+          "label": "Reliefs",
+          "note": "Fox, boar, crane, snake, aurochs, scorpion"
+        },
+        {
+          "n": 5,
+          "label": "Enclosure C",
+          "note": "Adjacent enclosure, partly excavated"
+        },
+        {
+          "n": 6,
+          "label": "Enclosure B",
+          "note": "Smaller enclosure to the west"
+        },
+        {
+          "n": 7,
+          "label": "Quarry",
+          "note": "Bedrock cutting with unfinished pillar"
+        },
+        {
+          "n": 8,
+          "label": "Excavation limit",
+          "note": "Backfilled and unexcavated ground"
+        }
+      ],
+      "blueprint": "blueprints/gobekli-tepe.svg"
+    },
+    {
+      "slug": "angkor-wat",
+      "name": "Angkor Wat",
+      "fullName": "Prasat Angkor Wat",
+      "plate": "plate-angkor.jpg",
+      "plateCaption": "The quincunx of towers and the western causeway across the moat.",
+      "region": "Siem Reap, Cambodia",
+      "country": "Cambodia",
+      "coordinates": [
+        13.4125,
+        103.867
+      ],
+      "culture": "Khmer",
+      "era": "AD 1113 – 1150",
+      "typology": "Temple mountain · quincunx",
+      "blurb": "A model of Mount Meru in sandstone, wrapped in a moat 190 metres wide, and the largest religious monument ever built.",
+      "summary": "Suryavarman II's state temple is a diagram of the cosmos made in stone: five towers for the five peaks of Mount Meru, galleries for the ranges around them, and a moat for the ocean at the edge of the world. It is also the largest religious building on earth, and it has never been abandoned.",
+      "meta": [
+        [
+          "Region",
+          "Siem Reap plain, Cambodia"
+        ],
+        [
+          "Coordinates",
+          "13.4125° N, 103.8670° E"
+        ],
+        [
+          "Culture",
+          "Khmer Empire"
+        ],
+        [
+          "Founded",
+          "c. 1113, under Suryavarman II"
+        ],
+        [
+          "Principal phase",
+          "Completed c. 1150"
+        ],
+        [
+          "Dedication",
+          "Vishnu, later Theravada Buddhist"
+        ],
+        [
+          "Ground plan",
+          "1,500 × 1,300 m moat; central tower c. 65 m"
+        ],
+        [
+          "Orientation",
+          "Facing west — unusual among Khmer temples"
+        ],
+        [
+          "Present state",
+          "Standing, heavily restored"
+        ],
+        [
+          "Heritage",
+          "UNESCO World Heritage Site (1992)"
+        ]
+      ],
+      "sections": [
+        {
+          "heading": "A mountain in a square",
+          "body": [
+            "Angkor Wat compresses a cosmology into a walled rectangle. The outer moat, 190 metres wide and enclosing 1.5 by 1.3 kilometres, stands for the ocean; the long sandstone causeway on the west crosses it to a great gate; inside, three concentric galleries rise one above another, and at the centre five towers are arranged in a quincunx — four at the corners of the inner square and one at its middle, the summit of Mount Meru.",
+            "The central tower rises about sixty-five metres above the surrounding plain. Its interior is a small square chamber with four doorways, once holding a statue of Vishnu; the tower above it is corbelled, closed, and solid enough that the Khmer never built a true vault. The whole complex faces west, the direction of the dead, which is one reason scholars have argued it was built as a funerary temple for Suryavarman II."
+          ]
+        },
+        {
+          "heading": "Stone, water and relief",
+          "body": [
+            "The temple is sandstone facing over a laterite core, millions of blocks brought from the Kulen hills forty kilometres away and floated downriver and along canals. There is no mortar: the blocks are fitted, sometimes with nearly invisible joints, and held by their own weight and by iron cramps.",
+            "The third gallery carries the most famous narrative reliefs — nearly a kilometre of them, including the Churning of the Ocean of Milk and the Mahabharata — carved in a shallow, continuous register that was meant to be read in sequence as a pilgrim walked. Water was part of the architecture: moats, basins and reflecting pools framed the towers and stabilised the foundations in the wet season."
+          ]
+        },
+        {
+          "heading": "What is missing",
+          "body": [
+            "The stone is the skeleton. The palace and the wooden buildings inside the enclosure were timber, plastered and gilded, and they are gone; the towers themselves may once have carried gold or bronze finials. Later Buddhist use added statues and shrines, and the temple has been continuously maintained and restored — by the École française d'Extrême-Orient from 1907, and since the 1990s by a dozen national teams.",
+            "A model of Angkor Wat is thus relatively well-grounded in its massing and badly grounded in its surfaces. The geometry of the galleries and towers is documented by laser scanning; the colours, the gilding, the timber buildings and the daily life of the enclosure are interpretation."
+          ]
+        }
+      ],
+      "model": {
+        "status": "Surveyed, surfaces uncertain",
+        "footprint": "Moat 1,500 × 1,300 m; temple core c. 200 × 200 m",
+        "module": "Gallery bay c. 4.5 m; tower tiers at 12, 26 and 39 m",
+        "axis": "West–east, entrance west",
+        "materials": [
+          "Sandstone",
+          "Laterite core",
+          "Timber (lost)",
+          "Water"
+        ],
+        "lod": [
+          "L0 moat and enclosure massing",
+          "L1 galleries and quincunx",
+          "L2 relief registers and devata figures"
+        ],
+        "openQuestions": [
+          "Original roof covering and finials",
+          "Extent of timber buildings inside the enclosure",
+          "Colour scheme of plaster and gilding"
+        ],
+        "plan": [
+          200,
+          200
+        ]
+      },
+      "key": [
+        {
+          "n": 1,
+          "label": "Moat",
+          "note": "190 m wide, enclosing 1.5 × 1.3 km"
+        },
+        {
+          "n": 2,
+          "label": "West causeway",
+          "note": "250 m of sandstone across the moat"
+        },
+        {
+          "n": 3,
+          "label": "Outer gallery",
+          "note": "Gopuras on all four axes"
+        },
+        {
+          "n": 4,
+          "label": "Quincunx",
+          "note": "Four towers at the corners of the inner square"
+        },
+        {
+          "n": 5,
+          "label": "Central tower",
+          "note": "c. 65 m, the summit of Mount Meru"
+        },
+        {
+          "n": 6,
+          "label": "Relief galleries",
+          "note": "c. 1 km of narrative bas-relief"
+        },
+        {
+          "n": 7,
+          "label": "Libraries",
+          "note": "Two on the second enclosure"
+        },
+        {
+          "n": 8,
+          "label": "Reflecting pools",
+          "note": "Water basins flanking the causeway"
+        }
+      ],
+      "blueprint": "blueprints/angkor-wat.svg"
+    },
+    {
+      "slug": "borobudur",
+      "name": "Borobudur",
+      "fullName": "Borobudur Mahayana monument",
+      "plate": "plate-borobudur.jpg",
+      "plateCaption": "Six square terraces rising to three rings of perforated stupas.",
+      "region": "Central Java, Indonesia",
+      "country": "Indonesia",
+      "coordinates": [
+        -7.6079,
+        110.2038
+      ],
+      "culture": "Sailendra, Mahayana Buddhist",
+      "era": "c. AD 780 – 840",
+      "typology": "Stepped mandala · stupa",
+      "blurb": "No interior, no congregation: a stone mandala you walk around, carved with 2,672 panels and crowned by 504 Buddhas.",
+      "summary": "Borobudur is a monument without rooms. It is a stepped mountain of andesite, six square terraces and three circular ones, built so that a pilgrim ascends it clockwise while reading the life of the Buddha in relief. Its plan is a mandala and its function is a path.",
+      "meta": [
+        [
+          "Region",
+          "Kedu plain, central Java"
+        ],
+        [
+          "Coordinates",
+          "7.6079° S, 110.2038° E"
+        ],
+        [
+          "Culture",
+          "Sailendra dynasty, Mahayana Buddhist"
+        ],
+        [
+          "Founded",
+          "c. AD 780"
+        ],
+        [
+          "Principal phase",
+          "Completed c. AD 840"
+        ],
+        [
+          "Dedication",
+          "The Buddha; no single named deity"
+        ],
+        [
+          "Ground plan",
+          "123 × 123 m base; c. 35 m to the summit"
+        ],
+        [
+          "Orientation",
+          "Four axial staircases; pilgrim route clockwise"
+        ],
+        [
+          "Present state",
+          "Restored 1973–83, standing"
+        ],
+        [
+          "Heritage",
+          "UNESCO World Heritage Site (1991)"
+        ]
+      ],
+      "sections": [
+        {
+          "heading": "A mandala you can climb",
+          "body": [
+            "The monument is a stepped pyramid with a square base 123 metres on a side, built of andesite blocks around a packed earth core. Six square terraces carry relief galleries with balustrades; above them three circular platforms hold rings of bell-shaped stupas, thirty-two, twenty-four and sixteen, each perforated with diamond or lotus openings so that a Buddha inside is visible only in fragments. At the summit a single large stupa closes the sequence.",
+            "There is no interior space at all. The pilgrim's route is the architecture: four staircases at the cardinal points lead up, and the galleries force a clockwise circuit of increasing length, so that the ascent is also a long walk through narrative — the Lalitavistara and Jataka tales on the lower levels, the deeds of Sudhana on the upper ones. The full circuit is roughly five kilometres."
+          ]
+        },
+        {
+          "heading": "Two thousand six hundred panels",
+          "body": [
+            "The reliefs are the point. Some 2,672 panels are carved into the galleries and the base, which was covered by a later casing and rediscovered only in 1885 — the so-called hidden foot, showing scenes of hell and worldly desire that were concealed, perhaps to correct an error in the carving or to still the passions of pilgrims before the ascent.",
+            "The sculpture is shallow and repetitive by design: figures in profile, crowded into registers, with the same gestures repeated until they read as pattern at a distance and as story up close. Stucco and paint once covered the stone; almost nothing of either survives, and the grey andesite with its lichen is a modern impression rather than the original one."
+          ]
+        },
+        {
+          "heading": "Buried and rebuilt",
+          "body": [
+            "The monument was abandoned by the fifteenth century and buried under volcanic ash and jungle; Stamford Raffles brought it to notice in 1814, and a century of piecemeal clearance followed. By the 1960s it was collapsing — roots, rain and the weight of the terraces were pushing the structure apart — and between 1973 and 1983 UNESCO and Indonesia dismantled and rebuilt it terrace by terrace, adding a hidden concrete raft and drainage.",
+            "That restoration is the reason a model can be built at all: the monument was recorded block by block as it came apart. It also means the Borobudur we see is a reconstruction, and its original surface levels, colour and stupa finials are matters of argument."
+          ]
+        }
+      ],
+      "model": {
+        "status": "Surveyed, restoration-derived",
+        "footprint": "123 × 123 m base; 35 m to the summit",
+        "module": "Stupa ring: 32 / 24 / 16 units; gallery bay c. 2.5 m",
+        "axis": "Fourfold, staircases at the cardinal points",
+        "materials": [
+          "Andesite blocks",
+          "Packed earth core",
+          "Concrete raft (1983 restoration)"
+        ],
+        "lod": [
+          "L0 stepped massing",
+          "L1 galleries and stupa rings",
+          "L2 relief panels and Buddha figures"
+        ],
+        "openQuestions": [
+          "Original finish of the stupa finials",
+          "Whether the monument was ever painted",
+          "Function of the hidden foot casing"
+        ],
+        "plan": [
+          123,
+          123
+        ]
+      },
+      "key": [
+        {
+          "n": 1,
+          "label": "Base",
+          "note": "123 m square; hidden foot reliefs beneath a casing"
+        },
+        {
+          "n": 2,
+          "label": "Six square terraces",
+          "note": "2,672 relief panels in the galleries"
+        },
+        {
+          "n": 3,
+          "label": "Circular platforms",
+          "note": "72 perforated stupas in rings of 32, 24, 16"
+        },
+        {
+          "n": 4,
+          "label": "Central stupa",
+          "note": "Summit, c. 35 m above ground"
+        },
+        {
+          "n": 5,
+          "label": "Axial staircases",
+          "note": "Four, with guardian lions"
+        },
+        {
+          "n": 6,
+          "label": "Processional path",
+          "note": "c. 5 km clockwise circuit to the summit"
+        },
+        {
+          "n": 7,
+          "label": "Andesite construction",
+          "note": "Block-built over a packed earth core"
+        }
+      ],
+      "blueprint": "blueprints/borobudur.svg"
+    },
+    {
+      "slug": "horyuji",
+      "name": "Hōryū-ji",
+      "fullName": "Hōryū-ji, West Precinct",
+      "plate": "plate-horyuji.jpg",
+      "plateCaption": "The five-storey pagoda beside the kondō, within the cloister.",
+      "region": "Nara, Japan",
+      "country": "Japan",
+      "coordinates": [
+        34.6147,
+        135.7344
+      ],
+      "culture": "Japanese, Asuka period",
+      "era": "AD 607, rebuilt c. 670 – 711",
+      "typology": "Buddhist temple precinct",
+      "blurb": "The oldest timber buildings in the world: a pagoda and a golden hall that have stood, repaired, for thirteen centuries.",
+      "summary": "Thirty kilometres south-west of Nara, a small precinct holds the oldest surviving wooden architecture on earth. The pagoda and the kondō are not the temple Prince Shōtoku founded in 607 — they are its late seventh-century successors — and their survival is a record of Japanese repair as much as of Japanese building.",
+      "meta": [
+        [
+          "Region",
+          "Ikaruga, Nara Prefecture, Japan"
+        ],
+        [
+          "Coordinates",
+          "34.6147° N, 135.7344° E"
+        ],
+        [
+          "Culture",
+          "Japanese, Asuka and Hakuho periods"
+        ],
+        [
+          "Founded",
+          "AD 607, by Prince Shōtoku"
+        ],
+        [
+          "Principal phase",
+          "Rebuilt after c. 670, completed c. 711"
+        ],
+        [
+          "Dedication",
+          "Shakyamuni Buddha"
+        ],
+        [
+          "Ground plan",
+          "Precinct c. 220 × 190 m; pagoda c. 32.5 m"
+        ],
+        [
+          "Orientation",
+          "South-facing, gate and cloister on axis"
+        ],
+        [
+          "Present state",
+          "Standing, continuously repaired"
+        ],
+        [
+          "Heritage",
+          "UNESCO World Heritage Site (1993)"
+        ]
+      ],
+      "sections": [
+        {
+          "heading": "Wood, and how it survives",
+          "body": [
+            "The precinct is a lesson in material difference. Where Greek and Khmer temples are stone shells stripped of their finishes, Hōryū-ji is timber that has been continuously maintained: columns of hinoki cypress, bracket sets stacked like brackets of a tree, deep eaves, and roofs of cypress bark that are re-laid on a cycle of decades. Nothing here is a ruin, and almost nothing is untouched.",
+            "The five-storey pagoda and the kondō, or golden hall, stand side by side inside a covered cloister, an arrangement characteristic of the Asuka period and abandoned later. The pagoda is about 32.5 metres tall, its five roofs decreasing in size, its core a single massive pillar that is thought to hold a relic chamber — the building is a container for a relic, not a space for a congregation."
+          ]
+        },
+        {
+          "heading": "The fire and the rebuilding",
+          "body": [
+            "Hōryū-ji was founded in 607, and an inscription and archaeological evidence suggest the original complex burned around 670. The buildings that stand today — pagoda, kondō, and the middle gate — belong to the reconstruction completed in the early eighth century, which makes them the oldest wooden buildings in the world by roughly a century over their nearest rivals.",
+            "The kondō holds the Shaka triad, a bronze Buddha with two attendants attributed to the sculptor Tori Busshi and dated by inscription to 623, made for the earlier temple and installed in the rebuilt hall. The wall paintings inside, badly damaged by fire in 1949, were among the finest surviving examples of Asuka painting; their loss shaped modern Japanese attitudes to the protection of wooden heritage."
+          ]
+        },
+        {
+          "heading": "A reconstruction of a reconstruction",
+          "body": [
+            "Because the temple is intact, a model has to decide which moment it represents. The seventh-century foundation, the eighth-century rebuilding, the medieval repairs, and the modern restoration are all present in the same fabric, and the elegant, slightly irregular curves of the roofs are as much the product of centuries of adjustment as of a single design.",
+            "The geometry is nonetheless exceptionally well documented: measured drawings exist for every bay, bracket and roof tile, and the module is the ken, the bay between columns. A model can be built almost literally from the survey — the interesting question is not what it looked like, but what the accumulated repairs mean for the idea of an original."
+          ]
+        }
+      ],
+      "model": {
+        "status": "Surveyed, fabric composite",
+        "footprint": "Precinct c. 220 × 190 m; pagoda 5 × 5 bays, 32.5 m tall",
+        "module": "Ken bay c. 2.4 m on the pagoda ground floor",
+        "axis": "North–south, south-facing gate and cloister",
+        "materials": [
+          "Hinoki cypress",
+          "Cypress bark roof",
+          "Andesite platform",
+          "White plaster",
+          "Vermilion pigment"
+        ],
+        "lod": [
+          "L0 precinct massing",
+          "L1 pagoda and kondō timber frames",
+          "L2 bracket sets, roof tiles, door hardware"
+        ],
+        "openQuestions": [
+          "Appearance of the 607 foundation",
+          "Colour history of columns and walls",
+          "Original roof profile before later repair"
+        ],
+        "plan": [
+          220,
+          190
+        ]
+      },
+      "key": [
+        {
+          "n": 1,
+          "label": "Five-storey pagoda",
+          "note": "c. 32.5 m; relic chamber in the central shaft"
+        },
+        {
+          "n": 2,
+          "label": "Kondō",
+          "note": "Golden hall with the Shaka triad of 623"
+        },
+        {
+          "n": 3,
+          "label": "Kōdō",
+          "note": "Lecture hall, north of the cloister"
+        },
+        {
+          "n": 4,
+          "label": "Cloister corridor",
+          "note": "Covered gallery enclosing the precinct"
+        },
+        {
+          "n": 5,
+          "label": "Middle gate",
+          "note": "Chūmon, on the north–south axis"
+        },
+        {
+          "n": 6,
+          "label": "Great south gate",
+          "note": "Nandaimon, outside the compound"
+        },
+        {
+          "n": 7,
+          "label": "Bell tower",
+          "note": "Shōrō, east of the cloister"
+        },
+        {
+          "n": 8,
+          "label": "Compound wall",
+          "note": "Earth and tile wall around the precinct"
+        }
+      ],
+      "blueprint": "blueprints/horyuji.svg"
+    }
+  ]
+}

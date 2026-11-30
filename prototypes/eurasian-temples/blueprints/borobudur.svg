@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" role="img" aria-labelledby="bpTitle bpDesc">
+  <title id="bpTitle">Ground plan of Borobudur</title>
+  <desc id="bpDesc">Schematic plan showing six square terraces with relief galleries, three circular platforms carrying rings of thirty-two, twenty-four and sixteen perforated stupas, the central stupa and four axial staircases.</desc>
+  <defs>
+    <pattern id="grat" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0V30M0 30H30" fill="none" stroke="#cfc3aa" stroke-width=".5"/>
+    </pattern>
+    <style>
+      .terrace{fill:#efe5d0;stroke:#2f2820;stroke-width:1.1}
+      .terrace-alt{fill:#e6dac2;stroke:#2f2820;stroke-width:1.1}
+      .rim{fill:none;stroke:#5b5142;stroke-width:.8}
+      .dash{fill:none;stroke:#8a7a63;stroke-width:1;stroke-dasharray:7 5}
+      .stupa{fill:#e9ddc5;stroke:#2f2820;stroke-width:1}
+      .stupa-in{fill:none;stroke:#6a5f51;stroke-width:.7}
+      .stair{fill:#d9caae;stroke:#2f2820;stroke-width:1.1}
+      .mono{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;fill:#6a5f51;letter-spacing:.08em}
+      .sm{font-family:"Helvetica Neue",Arial,sans-serif;font-size:10px;fill:#6a5f51}
+      .tag circle{fill:#8e4227;stroke:#f6efe2;stroke-width:1.2}
+      .tag text{fill:#f6efe2;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;text-anchor:middle}
+      .hits{fill:none;stroke:#8e4227;stroke-width:.9;opacity:.85}
+    </style>
+  </defs>
+  <rect width="900" height="660" fill="#f6efe2"/>
+  <rect width="900" height="660" fill="url(#grat)"/>
+
+  <!-- ground -->
+  <path class="rim" d="M120 560 C180 600 720 600 780 560"/>
+
+  <!-- base -->
+  <rect class="terrace-alt" x="230" y="84" width="440" height="440"/>
+
+  <!-- six square terraces -->
+  <rect class="terrace" x="248" y="102" width="404" height="404"/>
+  <rect class="terrace-alt" x="266" y="120" width="368" height="368"/>
+  <rect class="terrace" x="284" y="138" width="332" height="332"/>
+  <rect class="terrace-alt" x="302" y="156" width="296" height="296"/>
+  <rect class="terrace" x="320" y="174" width="260" height="260"/>
+  <rect class="terrace-alt" x="338" y="192" width="224" height="224"/>
+
+  <!-- gallery hairlines -->
+  <g class="rim">
+    <rect x="256" y="110" width="388" height="388"/>
+    <rect x="274" y="128" width="352" height="352"/>
+    <rect x="292" y="146" width="316" height="316"/>
+    <rect x="310" y="164" width="280" height="280"/>
+    <rect x="328" y="182" width="244" height="244"/>
+    <rect x="346" y="200" width="208" height="208"/>
+  </g>
+
+  <!-- circular platforms -->
+  <circle class="terrace-alt" cx="450" cy="304" r="96"/>
+  <circle class="terrace" cx="450" cy="304" r="74"/>
+  <circle class="terrace-alt" cx="450" cy="304" r="52"/>
+
+  <!-- 32 stupas -->
+  <g class="stupa">
+    <circle cx="546" cy="304" r="7"/><circle cx="543" cy="322" r="7"/><circle cx="535" cy="338" r="7"/><circle cx="523" cy="352" r="7"/>
+    <circle cx="508" cy="363" r="7"/><circle cx="491" cy="371" r="7"/><circle cx="473" cy="375" r="7"/><circle cx="454" cy="376" r="7"/>
+    <circle cx="436" cy="373" r="7"/><circle cx="418" cy="367" r="7"/><circle cx="402" cy="358" r="7"/><circle cx="388" cy="346" r="7"/>
+    <circle cx="376" cy="332" r="7"/><circle cx="367" cy="316" r="7"/><circle cx="361" cy="298" r="7"/><circle cx="358" cy="280" r="7"/>
+    <circle cx="358" cy="262" r="7"/><circle cx="362" cy="244" r="7"/><circle cx="369" cy="227" r="7"/><circle cx="379" cy="212" r="7"/>
+    <circle cx="392" cy="199" r="7"/><circle cx="407" cy="189" r="7"/><circle cx="424" cy="182" r="7"/><circle cx="442" cy="178" r="7"/>
+    <circle cx="461" cy="178" r="7"/><circle cx="479" cy="182" r="7"/><circle cx="496" cy="189" r="7"/><circle cx="512" cy="199" r="7"/>
+    <circle cx="525" cy="212" r="7"/><circle cx="535" cy="227" r="7"/><circle cx="542" cy="244" r="7"/><circle cx="546" cy="262" r="7"/>
+  </g>
+
+  <!-- 24 stupas -->
+  <g class="stupa">
+    <circle cx="526" cy="304" r="6"/><circle cx="522" cy="324" r="6"/><circle cx="511" cy="342" r="6"/><circle cx="494" cy="356" r="6"/>
+    <circle cx="474" cy="364" r="6"/><circle cx="452" cy="367" r="6"/><circle cx="430" cy="364" r="6"/><circle cx="410" cy="356" r="6"/>
+    <circle cx="393" cy="342" r="6"/><circle cx="382" cy="324" r="6"/><circle cx="378" cy="304" r="6"/><circle cx="382" cy="284" r="6"/>
+    <circle cx="393" cy="266" r="6"/><circle cx="410" cy="252" r="6"/><circle cx="430" cy="244" r="6"/><circle cx="452" cy="241" r="6"/>
+    <circle cx="474" cy="244" r="6"/><circle cx="494" cy="252" r="6"/><circle cx="511" cy="266" r="6"/><circle cx="522" cy="284" r="6"/>
+    <circle cx="450" cy="232" r="6"/><circle cx="522" cy="304" r="6"/><circle cx="450" cy="376" r="6"/><circle cx="378" cy="304" r="6"/>
+  </g>
+
+  <!-- 16 stupas -->
+  <g class="stupa">
+    <circle cx="500" cy="304" r="6"/><circle cx="494" cy="318" r="6"/><circle cx="478" cy="326" r="6"/><circle cx="462" cy="328" r="6"/>
+    <circle cx="446" cy="326" r="6"/><circle cx="430" cy="318" r="6"/><circle cx="420" cy="304" r="6"/><circle cx="420" cy="288" r="6"/>
+    <circle cx="430" cy="274" r="6"/><circle cx="446" cy="266" r="6"/><circle cx="462" cy="264" r="6"/><circle cx="478" cy="266" r="6"/>
+    <circle cx="494" cy="274" r="6"/><circle cx="508" cy="288" r="6"/><circle cx="508" cy="318" r="6"/><circle cx="450" cy="252" r="6"/>
+  </g>
+
+  <!-- central stupa -->
+  <circle class="stupa" cx="452" cy="300" r="16"/>
+  <circle class="stupa-in" cx="452" cy="300" r="8"/>
+
+  <!-- staircases -->
+  <g class="stair">
+    <rect x="432" y="84" width="36" height="16"/>
+    <rect x="432" y="508" width="36" height="16"/>
+    <rect x="230" y="292" width="16" height="36"/>
+    <rect x="654" y="292" width="16" height="36"/>
+    <rect x="432" y="192" width="36" height="12"/>
+    <rect x="432" y="404" width="36" height="12"/>
+    <rect x="338" y="292" width="12" height="36"/>
+    <rect x="550" y="292" width="12" height="36"/>
+  </g>
+
+  <!-- processional path -->
+  <path class="dash" d="M470 512 H610 V120 H300 V500 H440"/>
+  <path class="dash" d="M470 512 L448 512" stroke-dasharray="0"/>
+
+  <text class="sm" x="452" y="330" text-anchor="middle">summit · c. 35 m</text>
+
+  <!-- tags -->
+  <g class="tag" id="tag-1"><line class="hits" x1="180" y1="120" x2="236" y2="140"/><circle cx="170" cy="110" r="11"/><text x="170" y="114">1</text></g>
+  <g class="tag" id="tag-2"><line class="hits" x1="190" y1="400" x2="280" y2="360"/><circle cx="180" cy="412" r="11"/><text x="180" y="416">2</text></g>
+  <g class="tag" id="tag-3"><line class="hits" x1="800" y1="200" x2="540" y2="248"/><circle cx="812" cy="196" r="11"/><text x="812" y="200">3</text></g>
+  <g class="tag" id="tag-4"><line class="hits" x1="690" y1="470" x2="468" y2="310"/><circle cx="700" cy="482" r="11"/><text x="700" y="486">4</text></g>
+  <g class="tag" id="tag-5"><line class="hits" x1="750" y1="560" x2="656" y2="330"/><circle cx="762" cy="572" r="11"/><text x="762" y="576">5</text></g>
+  <g class="tag" id="tag-6"><line class="hits" x1="360" y1="600" x2="400" y2="520"/><circle cx="350" cy="612" r="11"/><text x="350" y="616">6</text></g>
+  <g class="tag" id="tag-7"><line class="hits" x1="200" y1="600" x2="270" y2="520"/><circle cx="190" cy="612" r="11"/><text x="190" y="616">7</text></g>
+
+  <!-- north + scale -->
+  <g transform="translate(846 92)">
+    <path d="M0 -22 L8 8 L0 2 L-8 8 Z" fill="#2f2820"/>
+    <text y="26" text-anchor="middle" class="mono">N</text>
+  </g>
+  <g transform="translate(60 620)">
+    <path d="M0 0 H100" stroke="#2f2820" stroke-width="1.2"/>
+    <path d="M0 -4 V4 M50 -3 V3 M100 -4 V4" stroke="#2f2820" stroke-width="1.2"/>
+    <text x="0" y="14" class="mono">0</text>
+    <text x="88" y="14" class="mono">50 m</text>
+  </g>
+  <text x="850" y="636" text-anchor="end" class="mono">PLAN 05 · BOROBUDUR · SCHEMATIC</text>
+</svg>
