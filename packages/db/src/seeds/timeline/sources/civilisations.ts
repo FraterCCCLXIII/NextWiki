@@ -29,6 +29,7 @@ const source: TimelineSource = {
   id: "civilisations",
   label: LABEL,
   trustTier: "tertiary",
+  quality: { requireConfidence: false },
   async load({ root }) {
     const base = path.join(root, DIR);
     const records: TimelineRecord[] = [];

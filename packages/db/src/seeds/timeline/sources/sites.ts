@@ -41,7 +41,7 @@ const source: TimelineSource = {
         lane: `${r.religionFamily ?? "Unclassified"}: sites`,
         region: r.region,
         confidence: r.confidence,
-        sources: r.sources,
+        sources: r.sources?.filter((value): value is string => typeof value === "string" && value.trim().length > 0),
         rank: r.worldHeritage ? 0.5 : 0.25,
         data: {
           alternateNames: r.alternateNames, typeAat: r.typeAat ?? undefined, siteKind: r.siteKind, religion: r.religion, religionQid: r.religionQid ?? undefined,

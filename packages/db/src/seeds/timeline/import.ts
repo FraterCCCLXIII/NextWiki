@@ -127,7 +127,19 @@ export async function importBundle(db: Db, source: TimelineSource, bundle: Timel
         const a = idByRef.get(rel.from);
         const b = idByRef.get(rel.to);
         if (!a || !b || a === b) continue;
-        await addClaim(tx, { subjectId: a, predicate: `timeline:${rel.type}`, objectId: b, sourceId, method: "verbatim", qualifiers: { cat: rel.cat, weight: rel.weight } });
+        await addClaim(tx, {
+          subjectId: a,
+          predicate: `timeline:${rel.type}`,
+          objectId: b,
+          sourceId,
+          method: "verbatim",
+          note: rel.basis ?? null,
+          qualifiers: {
+            cat: rel.cat,
+            weight: rel.weight,
+            sources: rel.sources,
+          },
+        });
         relations++;
       }
     });
