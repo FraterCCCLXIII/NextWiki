@@ -160,7 +160,10 @@ function bardiya() {
     const rg = parseRange(r[0] ?? "", "BCE");
     if (!rg) return bump("skipped:bardiya");
     const ev = clean(r[2]);
-    add({ id: `bardiya-${i}`, k: rg.e != null && rg.e - rg.s > 60 ? "period" : "event", n: trunc(ev, 90), s: rg.s, e: rg.e, lane: clean(r[1]) || "Bardiya", grp: "Bardiya & Achaemenid", d: [ev, clean(r[3]) && "Significance: " + clean(r[3]), clean(r[4]) && "Key figures: " + clean(r[4]), clean(r[5]) && "Notes: " + clean(r[5])].filter(Boolean).join("\n\n"), approx: /^c\./i.test(r[0].trim()) || undefined, src: ["Messiah/docs/appendices/achaemenid-bardiya-timeline.csv"] });
+    const significance = clean(r[3]);
+    const keyFigures = clean(r[4]);
+    const researchNotes = clean(r[5]);
+    add({ id: `bardiya-${i}`, k: rg.e != null && rg.e - rg.s > 60 ? "period" : "event", n: trunc(ev, 90), s: rg.s, e: rg.e, lane: clean(r[1]) || "Bardiya", grp: "Bardiya & Achaemenid", d: [ev, significance && "Significance: " + significance, keyFigures && "Key figures: " + keyFigures].filter(Boolean).join("\n\n"), researchStatus: "under-research", sourceBasis: "tertiary source with uncited interpretive notes", researchNotes: researchNotes || undefined, approx: /^c\./i.test(r[0].trim()) || undefined, src: ["Messiah/docs/appendices/achaemenid-bardiya-timeline.csv"] });
   });
 }
 

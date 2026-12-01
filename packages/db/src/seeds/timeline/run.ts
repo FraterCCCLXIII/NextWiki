@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 import { sql } from "drizzle-orm";
 import { db } from "../../index.js";
 import { importBundle, purgeDataset, reassertExternalIds, validate, type DeclaredExternalId } from "./import.js";
+import { qualityIssues } from "./quality.js";
 import type { TimelineSource } from "./types.js";
 
 /**
@@ -15,6 +16,7 @@ import type { TimelineSource } from "./types.js";
  */
 const args = process.argv.slice(2);
 const check = args.includes("--check");
+const strict = args.includes("--strict");
 const only = args.includes("--only") ? args[args.indexOf("--only") + 1]!.split(",") : null;
 const root = args.includes("--root") ? args[args.indexOf("--root") + 1]! : path.join(os.homedir(), "Documents/github");
 
@@ -59,11 +61,25 @@ for (const f of files) {
       console.log(`\n  dedupe: dropped ${dropped} records already held by other datasets or repeated within this one`);
     }
     const report = validate(bundle);
+    const quality = qualityIssues(source, bundle, report);
     const reasons = new Map<string, number>();
     for (const p of report.problems) reasons.set(p.reason.replace(/\d+/g, "N"), (reasons.get(p.reason.replace(/\d+/g, "N")) ?? 0) + 1);
     console.log(`\n${source.id} — ${source.label}`);
     console.log(`  records ${report.valid.length}/${report.records}, relations ${bundle.relations?.length ?? 0}, years ${Number.isFinite(report.minYear) ? `${report.minYear}..${report.maxYear}` : "-"}, ${Date.now() - t0} ms`);
     if (reasons.size) console.log("  skipped:", Object.fromEntries([...reasons.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6)));
+    if (quality.length) {
+      const counts = quality.reduce<Record<string, number>>((acc, issue) => {
+        const key = `${issue.severity}: ${issue.reason}`;
+        acc[key] = (acc[key] ?? 0) + 1;
+        return acc;
+      }, {});
+      console.log("  quality:", Object.fromEntries(Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8)));
+      if (strict && quality.some((issue) => issue.severity === "error")) {
+        failed++;
+        console.error("  strict quality gate failed; no records written for this source");
+        continue;
+      }
+    }
     const datasets = new Set(report.valid.map((r) => r.dataset));
     if (!check) {
       for (const d of datasets) await purgeDataset(db, d);

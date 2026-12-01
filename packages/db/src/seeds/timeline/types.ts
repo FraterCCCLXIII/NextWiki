@@ -56,6 +56,9 @@ export interface TimelineRelation {
   /** Visual / semantic family. */
   cat: "transmission" | "genealogical" | "linguistic" | "parallel" | "influence" | "theological" | "other";
   weight?: number;
+  /** Human-readable basis and source references for an evidence-backed edge. */
+  basis?: string;
+  sources?: string[];
 }
 
 export interface TimelineBundle {
@@ -73,6 +76,11 @@ export interface TimelineSource {
   /** Drop records that another dataset already holds under the same name and a close date (see run.ts). */
   dedupe?: boolean;
   trustTier?: "primary" | "structured" | "tertiary" | "generated";
+  /** Quality requirements enforced by `run.ts --strict`. */
+  quality?: {
+    requireConfidence?: boolean;
+    requireSources?: boolean;
+  };
   /** Reads the raw files and returns normalised records. Must be deterministic and must not write to the database. */
   load(ctx: { root: string }): Promise<TimelineBundle>;
 }
