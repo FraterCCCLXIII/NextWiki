@@ -10,6 +10,9 @@ import { REVIEWED } from "./10-identity.js";
  * These nine layers were imported from spreadsheet exports with no type, mostly no region and a
  * blanket "low" confidence. The rules below are recomputed on every run from the rows themselves.
  *
+ * (The `temples` rows' free-text type is no longer handled here: the importer maps every dataset's
+ * type onto the controlled list, see `canonicalType` in vocabulary.ts.)
+ *
  * TYPE is set per source file, because each file is one kind of table. Several are comparison
  * tables whose NAME column holds a culture ("Greek") and whose summary holds the thing compared
  * ("Zeus & Hera"); the type says what the row is (a deity-group, a myth), and `data.subject` records
@@ -58,15 +61,6 @@ const FILES: Record<string, FileRule> = {
   bardiya: { type: "event", region: "Iran" },
 };
 
-/** The corridor's ten `temples` rows carry a free-text type; the original is kept in `data.typeRaw`. */
-const TEMPLE_TYPE: [RegExp, EntityType][] = [
-  [/^city/i, "settlement"],
-  [/rock edict/i, "inscription"],
-  [/monaster/i, "monastery"],
-  [/stupa/i, "stupa"],
-  [/buddhist/i, "monastery"],
-];
-
 const fileOf = (dataset: string, slug: string) => {
   if (dataset === "bardiya") return "bardiya";
   return slug.slice(`tl-${dataset}-`.length).replace(/-r\d+$/, "").replace(/-[0-9a-f]{6}$/, "");
@@ -81,12 +75,6 @@ const set: CurationSet = {
     const patches: CurationPatch[] = [];
 
     for (const e of ents) {
-      if (e.dataset === "temples") {
-        const raw = e.type ?? "";
-        const type = TEMPLE_TYPE.find(([re]) => re.test(raw))?.[1] ?? (/temple/i.test(e.name) ? "temple" : undefined);
-        if (type && type !== raw) patches.push({ slug: e.slug, basis: `free-text type "${raw}" mapped to the controlled vocabulary`, set: { type, data: { typeRaw: raw } } });
-        continue;
-      }
       if (!layers.has(e.dataset)) continue;
       const file = fileOf(e.dataset, e.slug);
       const rule = FILES[file];

@@ -113,6 +113,8 @@ function countryOf(modern) {
 
 const era = (y) => `${y < 0 ? -y : y} ${y < 0 ? "BCE" : "CE"}`;
 /** Readable label for the atlas occupation window, which is the only date text the layer carries. */
+/** The atlas gives round years. They are estimates of an occupation window, never an excavation date. */
+const ROUNDED_BASIS = "atlas estimate rounded to the half-century; an occupation window, not an excavation or foundation date";
 const rangeLabel = (from, to) => (to != null && to !== from ? `c. ${era(from)} – ${era(to)}` : `c. ${era(from)}`);
 
 /**
@@ -256,6 +258,7 @@ for (const p of atlas.PLACES) {
     country: countryOf(p.modern),
     form: FORM[p.kind] ?? p.kind,
     dateLabel: rangeLabel(p.from, p.to),
+    ...(p.from % 50 === 0 ? { dateBasis: ROUNDED_BASIS, datePrecision: "half-century" } : {}),
     polity: p.polity,
     summary: p.summary,
     wiki: title ?? null,
@@ -348,6 +351,7 @@ export interface GandharaSiteRow {
   wiki?: string | null;
   dateLabel?: string;
   dateBasis?: string;
+  datePrecision?: string;
   unesco?: boolean;
   buildings?: { name: string; kind: string; start: number }[];
   externalIds: { scheme: string; value: string; url?: string }[];

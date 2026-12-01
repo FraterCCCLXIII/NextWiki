@@ -39,6 +39,7 @@ function record(r: GandharaSiteRow, dataset: "sites" | "stupas"): TimelineRecord
       country: r.country,
       dateLabel: r.dateLabel,
       dateBasis: r.dateBasis,
+      datePrecision: r.datePrecision,
       buildings: r.buildings,
       wiki: r.wiki ?? undefined,
       idNote: r.idNote,

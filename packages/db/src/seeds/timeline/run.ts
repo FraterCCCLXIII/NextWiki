@@ -4,7 +4,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { sql } from "drizzle-orm";
 import { db } from "../../index.js";
-import { importBundle, purgeDataset, validate } from "./import.js";
+import { importBundle, purgeDataset, reassertExternalIds, validate, type DeclaredExternalId } from "./import.js";
 import type { TimelineSource } from "./types.js";
 
 /**
@@ -22,6 +22,7 @@ const dir = path.join(path.dirname(new URL(import.meta.url).pathname), "sources"
 const files = fs.readdirSync(dir).filter((f) => /\.(ts|js)$/.test(f) && !f.endsWith(".d.ts") && !f.startsWith("_") && !/-config\./.test(f)).sort();
 
 let failed = 0;
+const declaredIds: DeclaredExternalId[] = [];
 for (const f of files) {
   const mod = (await import(pathToFileURL(path.join(dir, f)).href)) as { default?: TimelineSource };
   const source = mod.default;
@@ -67,6 +68,7 @@ for (const f of files) {
     if (!check) {
       for (const d of datasets) await purgeDataset(db, d);
       const res = await importBundle(db, source, bundle, report);
+      declaredIds.push(...(res.declared ?? []));
       console.log(`  wrote ${res.entities} entities, ${res.relations} relations`);
     }
   } catch (e) {
@@ -76,6 +78,11 @@ for (const f of files) {
 }
 
 if (!check) {
+  // External ids skipped because an entity purged later in this run still held them (see import.ts).
+  const ext = await reassertExternalIds(db, declaredIds);
+  console.log(`\nExternal ids: registered ${ext.added} that an earlier holder had blocked; ${ext.held.length} are held by another entity.`);
+  for (const h of ext.held.slice(0, 8)) console.log(`  ${h.scheme}:${h.value} declared by ${h.slug}, held by ${h.holder}`);
+
   // tie timeline entities to wiki articles with the same title (exact, case-insensitive); never overwrites an existing link
   const linked = await db.execute(sql`
     update kosmo_entities e set page_id = p.id

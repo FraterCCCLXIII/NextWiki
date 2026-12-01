@@ -1293,6 +1293,18 @@ export const PLACES = [
     ],
   },
 
+  {
+    id: "old-kandahar", name: "Old Kandahar", also: ["Alexandria in Arachosia", "Kandahar", "Zor Shar"], group: "iran", kind: "city",
+    lat: 31.602, lon: 65.659, from: -330, to: 1738, polity: "Achaemenid · Mauryan · Indo-Greek", modern: "Kandahar, Afghanistan",
+    summary: "Chief city of Arachosia, where Ashoka had his edicts cut in Greek and Aramaic for the Greek and Iranian population of the Mauryan north-west.",
+    wiki: "Old Kandahar",
+    buildings: [
+      B("Citadel", "citadel", -330, "Old city mound, on what may be an Achaemenid fortress"),
+      B("Bilingual rock edict", "inscription", -260, "Ashoka's edict in Greek and Aramaic at Chehel Zina"),
+      B("Greek edicts", "inscription", -250, "Major Rock Edicts in Greek on a limestone slab"),
+    ],
+  },
+
   /* ---------------- the Tarim and the desert road ---------------- */
   {
     id: "khotan", name: "Khotan", group: "east-asia", kind: "city",

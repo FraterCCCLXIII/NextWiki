@@ -13,6 +13,7 @@ import {
 } from "../kosmo/util.js";
 import * as schema from "../../schema/index.js";
 import { slugifyKey } from "./dates.js";
+import { canonicalType } from "./curation/vocabulary.js";
 import { regionFor } from "./normalize.js";
 import type { TimelineBundle, TimelineRecord, TimelineSource } from "./types.js";
 
@@ -70,12 +71,13 @@ const precisionOf = (r: TimelineRecord, start: number) => {
 /** Writes one dataset: entities, date claims, lane taxa, external ids and relations. Idempotent. */
 export async function importBundle(db: Db, source: TimelineSource, bundle: TimelineBundle, report: ValidationReport) {
   const first = report.valid[0];
-  if (!first) return { entities: 0, relations: 0 };
+  if (!first) return { entities: 0, relations: 0, declared: [] as DeclaredExternalId[] };
   const sourceId = await upsertSource(db, { key: `timeline-${first.dataset}`, title: source.label });
   const rootTaxon = await ensureTaxon(db, { scheme: "history", slug: "timeline-lanes", name: "Timeline lanes" });
   const datasetTaxon = new Map<string, number>();
   const laneTaxon = new Map<string, number>();
   const idByRef = new Map<string, number>();
+  const declared: DeclaredExternalId[] = [];
 
   for (const batch of chunk(report.valid, 150)) {
     await inBatch(db, async (tx) => {
@@ -92,11 +94,13 @@ export async function importBundle(db: Db, source: TimelineSource, bundle: Timel
           laneTaxon.set(laneKey, lTax);
         }
         const precision = r.undated ? null : precisionOf(r, r.start!);
+        // The controlled vocabulary is enforced here, for every dataset; the source's word is kept.
+        const canon = canonicalType(r);
         const id = await upsertEntity(tx, {
           slug: entitySlug(r),
           kind: r.kind,
           name: r.name.slice(0, 400),
-          type: r.type ?? null,
+          type: canon.type,
           summary: r.summary ?? null,
           sourceId,
           timeStart: r.undated ? null : r.start!,
@@ -119,11 +123,15 @@ export async function importBundle(db: Db, source: TimelineSource, bundle: Timel
             rank: r.rank,
             sources: r.sources,
             ...(r.data ?? {}),
+            typeRaw: canon.raw,
           },
         });
         idByRef.set(`${r.dataset}:${r.key}`, id);
         await linkEntityTaxon(tx, id, lTax);
-        for (const ext of r.externalIds ?? []) await addExternalId(tx, { entityId: id, scheme: ext.scheme, value: ext.value, url: ext.url ?? null, sourceId });
+        for (const ext of r.externalIds ?? []) {
+          await addExternalId(tx, { entityId: id, scheme: ext.scheme, value: ext.value, url: ext.url ?? null, sourceId });
+          declared.push({ slug: entitySlug(r), scheme: ext.scheme, value: ext.value, url: ext.url ?? null, sourceId });
+        }
         if (r.undated) continue;
         const qualifiers = { earliest: r.startMin, latest: r.startMax, approx: r.approx || undefined, calendar: "astronomical" };
         await addClaim(tx, { subjectId: id, predicate: "time_start", valueText: "best", valueNum: r.start!, valueErr: precision, unit: "year", sourceId, method: "verbatim", qualifiers });
@@ -144,7 +152,43 @@ export async function importBundle(db: Db, source: TimelineSource, bundle: Timel
       }
     });
   }
-  return { entities: report.valid.length, relations };
+  return { entities: report.valid.length, relations, declared };
+}
+
+export interface DeclaredExternalId { slug: string; scheme: string; value: string; url: string | null; sourceId: number }
+
+/**
+ * Re-asserts every external id the sources of this run declared, after all of them are written.
+ *
+ * WHY. `(scheme, value)` is unique, so an id can sit on one entity only, and the insert skips on
+ * conflict. Two datasets may hand the same item over between runs: the `wikidata` layer leaves an
+ * item to `wars` once the wars dataset carries it. During the import the old holder still exists
+ * when the new one is written, so the new row's id is skipped, and the old holder is purged moments
+ * later, taking the id with it. 3,716 war Wikidata ids were lost that way. Re-asserting at the end,
+ * when every purge has happened, registers them. An id still held by another entity afterwards is a
+ * real overlap between two datasets and is returned, so the run can report it.
+ */
+export async function reassertExternalIds(db: Db, declared: DeclaredExternalId[]) {
+  let added = 0;
+  const held: { slug: string; scheme: string; value: string; holder: string }[] = [];
+  for (const batch of chunk(declared, 500)) {
+    const slugs = [...new Set(batch.map((d) => d.slug))];
+    const idRows = (await db.execute(sql`select id, slug from kosmo_entities where slug in (${sql.join(slugs.map((s) => sql`${s}`), sql`, `)})`)) as unknown;
+    const ids = new Map(((Array.isArray(idRows) ? idRows : ((idRows as { rows?: unknown[] }).rows ?? [])) as { id: number; slug: string }[]).map((r) => [r.slug, Number(r.id)]));
+    const values = batch.filter((d) => ids.has(d.slug)).map((d) => ({ entityId: ids.get(d.slug)!, scheme: d.scheme, value: d.value, url: d.url, sourceId: d.sourceId }));
+    if (!values.length) continue;
+    const inserted = await db.insert(schema.kosmoEntityExternalIds).values(values).onConflictDoNothing().returning();
+    added += inserted.length;
+    const holders = (await db.execute(sql`
+      select x.scheme, x.value, e.slug from kosmo_entity_external_ids x join kosmo_entities e on e.id = x.entity_id
+      where (x.scheme, x.value) in (${sql.join(values.map((v) => sql`(${v.scheme}, ${v.value})`), sql`, `)})`)) as unknown;
+    const holderOf = new Map(((Array.isArray(holders) ? holders : ((holders as { rows?: unknown[] }).rows ?? [])) as { scheme: string; value: string; slug: string }[]).map((r) => [`${r.scheme}|${r.value}`, r.slug]));
+    for (const d of batch) {
+      const h = holderOf.get(`${d.scheme}|${d.value}`);
+      if (h && h !== d.slug) held.push({ slug: d.slug, scheme: d.scheme, value: d.value, holder: h });
+    }
+  }
+  return { added, held };
 }
 
 /** Removes everything a dataset previously wrote, so a changed source does not leave stale rows. */

@@ -333,6 +333,33 @@ Of 171 corridor entities, the 116 dated ones are `kind in ('event','period')` wi
 they pass into the timeline view's query; the 55 pantheon entities are undated by decision and stay
 off it. All five phases are now built, imported and checked.
 
+## Evidence layer, added 2026-11-29
+
+Two datasets and one curation set carry what the corpus itself did not: the dated objects that tie a
+named donor to a Buddhist act, and the nodes of the transmission argument.
+
+| What | Where | Size |
+|---|---|---|
+| `inscriptions` | `sources/inscriptions.ts` | 17 inscriptions and inscribed reliquaries, 260 BCE – 178 CE; 6 more listed as skipped with the reason |
+| `manuscripts` | `sources/manuscripts.ts` | 11 manuscript deposits (with the A–D provenance grade of the reference page), 3 texts, 2 translators, 3 places |
+| edges | `curation/sets/60-corridor-evidence.ts` | 62 links: `patron_of` 9, `named_in` 15, `dated_in_reign` 8, `names_school` 7, `found_at` 11, `translated` 3, `witness_of` 2, `issuer_of` 2, `active_at` 2, `previous_owner` 1, `same_as` 2 |
+
+- Every inscription fact was read from a fetched Wikipedia article (named on the row), which cites
+  Baums 2012 for the readings. Nothing was entered from memory; what could not be confirmed is in the
+  module's `SKIPPED`. The gandhari.org catalogue was not scraped (no licence stated); the six skipped
+  inscriptions need its entries.
+- Azes-era dates use the epoch 47/46 BCE, with the older 57 BCE equation as `startMin`. That is why
+  these rows sit ten years later than the dates several articles still quote.
+- **Butkara is resolved.** 250 BCE and 130 BCE are two strata of one monument (GSt 1 with a coin of
+  Chandragupta Maurya, GSt 2 with a coin of Menander I), not two opinions. The stupa row keeps its
+  start, gains bounds of 268–150 BCE, and carries the four strata in `data.strata`.
+- **Rounded dates are labelled, not fixed.** 32 of the 34 atlas-derived site rows start on a
+  half-century; they now carry `datePrecision: "half-century"` and a `dateBasis` saying the year is an
+  occupation estimate. The dated inscriptions are the corridor's only non-rounded anchors.
+- Old Kandahar was added to the world map layer (`cities-asia-europe.js`) and as a place entity.
+  Mathura, Merv, Luoyang and Khotan were already on the map. Mian Kili has no published coordinate
+  and was not placed.
+
 ## Open questions
 
 - Should the 64 atlas places become `kosmo_entities`, or stay a map-only layer? If the timeline is to

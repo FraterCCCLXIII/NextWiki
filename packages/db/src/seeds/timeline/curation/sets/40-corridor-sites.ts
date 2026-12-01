@@ -6,9 +6,8 @@ import type { CurationLink, CurationPatch, CurationSet } from "../types.js";
  * SITES AND STUPAS OF THE CORRIDOR: which tradition each belongs to, which site it is part of, which
  * polity held it and which ruler founded or inscribed it.
  *
- *   site_of_tradition   site -> tradition. Rule: from the row's own `religion` / `tradition` field,
- *                       or, where the row has neither, from its own description naming a stupa,
- *                       monastery or vihāra. A site with neither is left unlinked.
+ *   (site_of_tradition, site -> tradition, used to be here for the corridor only. It is now a
+ *   graph-wide rule: see 42-site-traditions.ts.)
  *   part_of             site -> the larger site that contains it. Reviewed list.
  *   within_polity       site -> ruling house. Rule: from the atlas `polity` field. This is political
  *                       control during the site's occupation, not patronage.
@@ -17,20 +16,6 @@ import type { CurationLink, CurationPatch, CurationSet } from "../types.js";
  *                       "traditionally" or "attributed".
  *   inscription_at      ruler -> site where an inscription or pillar of that ruler stands.
  */
-const P = "tl-pantheons-";
-const BUDDHISM = `${P}trad-buddhism`;
-const RELIGION: [RegExp, string][] = [
-  [/tibetan buddhism/i, `${P}trad-tibetan-buddhist`],
-  [/buddh/i, BUDDHISM],
-  [/hindu|vaishnav|shaiv/i, `${P}trad-hindu`],
-  [/zoroast/i, `${P}trad-iranian`],
-  [/indo-iranian/i, `${P}trad-indo-iranian`],
-  [/kushan religion/i, `${P}gandhara-bactria`],
-  [/jain/i, "tl-wikidata-q9232"],
-  [/islam/i, `${P}trad-islam`],
-];
-const BUDDHIST_WORDS = /\bstupas?\b|monaster|vih[aā]ra|buddh|chaitya|chorten|pagoda/i;
-
 const POLITY: [RegExp, string, string][] = [
   [/kushan/i, "tl-royals-realm-kushan-empire", "Kushan"],
   [/maurya/i, "tl-royals-maurya", "Mauryan"],
@@ -108,14 +93,6 @@ const set: CurationSet = {
     const rows = (Array.isArray(res) ? res : ((res as { rows?: unknown[] }).rows ?? [])) as Record<string, string | null>[];
     const links: CurationLink[] = [];
     for (const r of rows) {
-      const stated = [r.religion, r.tradition].filter(Boolean).join(" / ");
-      let target = RELIGION.find(([re]) => re.test(stated))?.[1];
-      let basis = `the row's own religion/tradition field: "${stated}"`;
-      if (!target && BUDDHIST_WORDS.test(`${r.name} ${r.type ?? ""} ${r.summary ?? ""}`)) {
-        target = BUDDHISM;
-        basis = "the row has no religion field; its own name or description names a stupa, monastery or vihāra";
-      }
-      if (target) links.push({ type: "site_of_tradition", cat: "theological", from: r.slug!, to: target, basis });
       for (const [re, house, label] of POLITY) {
         if (r.polity && re.test(r.polity)) links.push({ type: "within_polity", cat: "other", from: r.slug!, to: house, basis: `atlas polity field: "${r.polity}" (${label} control during occupation, not patronage)` });
       }

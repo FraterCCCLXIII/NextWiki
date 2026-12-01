@@ -1,7 +1,9 @@
 /**
- * CONTROLLED VOCABULARIES for curated rows. Applied to the corridor slice first; the rest of the
- * graph still carries 590-odd free-text `type` values and several spellings of each region, and is
- * to be brought onto these lists slice by slice.
+ * CONTROLLED VOCABULARIES for timeline entities.
+ *
+ * `type` is enforced at the door: the importer runs every record through `canonicalType` below, so no
+ * dataset can write a free-text type. The value the source gave is kept in `data.typeRaw` whenever it
+ * differs. `region` is still applied slice by slice (see sets/50-corridor-vocabulary.ts).
  */
 
 /** `kosmo_entities.type` for timeline entities. One word for what the row IS, not what it is about. */
@@ -39,8 +41,154 @@ export const ENTITY_TYPES = {
   event: "something that happened at a time",
   period: "a span of time: an era, phase or culture horizon",
   toponym: "a place-name recorded for its etymology",
+  // conflict
+  war: "a war",
+  "civil-war": "a war inside one polity",
+  campaign: "a campaign within a war",
+  conquest: "a war of conquest",
+  battle: "a battle on land",
+  "naval-battle": "a battle at sea",
+  siege: "a siege",
+  revolt: "a revolt or uprising",
+  revolution: "a revolution",
+  treaty: "a treaty or peace",
+  // polities and cultures
+  polity: "a state, empire, kingdom, city-state or other belligerent power",
+  culture: "an archaeological or historical culture or civilisation",
+  organisation: "an order, society, lodge or other organised body",
+  // more kinds of sacred place
+  church: "a church",
+  cathedral: "a cathedral",
+  mosque: "a mosque",
+  synagogue: "a synagogue",
+  gurdwara: "a gurdwara",
+  mithraeum: "a Mithraic cave-sanctuary",
+  "pyramid-temple": "a pyramid or pyramid temple",
+  ziggurat: "a ziggurat",
+  megalith: "a megalithic monument",
+  "stone-circle": "a stone circle",
+  necropolis: "a cemetery, catacomb or tomb complex",
+  oracle: "an oracular site",
+  "pilgrimage-site": "a place of pilgrimage",
+  "holy-mountain": "a sacred mountain",
+  "sacred-grove": "a sacred grove",
+  fortress: "a fortified sacred site",
+  "sacred-site": "a sacred place of no more specific kind",
+  // written things
+  text: "a composed work: a scripture, play, poem or treatise",
+  manuscript: "a physical manuscript or manuscript deposit",
+  reliquary: "an inscribed reliquary",
+  character: "a speaking part in a dramatic or epic work",
+  // science
+  discovery: "the discovery of an object or phenomenon",
 } as const;
 export type EntityType = keyof typeof ENTITY_TYPES;
+
+/** A source's own word for a type that the list spells differently. Keys are lower-case. */
+const ALIASES: Record<string, EntityType> = {
+  dynasty: "royal-house",
+  empire: "polity",
+  religion: "tradition",
+  civilisation: "culture",
+  civilization: "culture",
+  philosopher: "figure",
+  mythological: "figure",
+  translator: "figure",
+  era: "period",
+  place: "settlement",
+  city: "settlement",
+  other: "sacred-site",
+  catacomb: "necropolis",
+};
+
+/** Datasets whose type column is free text. First matching pattern wins; `fallback` when none does. */
+const FREE_TEXT: Record<string, { rules: [RegExp, EntityType][]; fallback?: EntityType; onName?: boolean }> = {
+  // The `temples` table's type column is misaligned in places (it holds a number, a citation or a
+  // dynasty), so the building's own name is read as well.
+  temples: {
+    onName: true,
+    fallback: "temple",
+    rules: [
+      [/mithrae/i, "mithraeum"], [/rock edict|inscription/i, "inscription"], [/stupa/i, "stupa"], [/synagogue/i, "synagogue"],
+      [/catacomb|necropolis|tomb|mausole/i, "necropolis"], [/cathedral/i, "cathedral"], [/church|basilica/i, "church"],
+      [/monaster|vih[aā]ra/i, "monastery"], [/cave/i, "cave-temple"], [/fire temple/i, "fire-temple"], [/^city|archaeological site/i, "settlement"],
+      [/sanctuary/i, "sanctuary"], [/shrine/i, "shrine"], [/buddhist/i, "monastery"],
+    ],
+  },
+  // The type column holds the group's leaders; every row is a religious group or system.
+  "early-religion": { rules: [], fallback: "tradition" },
+  // The type column holds a role description; every row is a dated appearance of a figure or cult.
+  "pantheon-extra": { rules: [], fallback: "attestation" },
+  "hellenic-judaism": { rules: [], fallback: "figure" },
+  "hekhalot-kundalini": { rules: [[/text/i, "text"], [/school/i, "school"]], fallback: "motif" },
+  "wb-christodex": { rules: [[/./, "text"]] },
+  "wb-kosmographica-indexes": { rules: [[/./, "organisation"]] },
+  "wb-kosmographica-vol2": { rules: [[/angel|demon|beast/i, "deity"], [/monaster/i, "monastery"], [/stupa/i, "stupa"], [/region/i, "settlement"]] },
+  // The type column holds the name of a period; the row itself is an event or a lifetime.
+  "judaism-christianity": { rules: [] },
+};
+
+/** Datasets that give no type but hold one kind of thing. */
+const DATASET_DEFAULT: Record<string, EntityType> = {
+  "roman-emperors": "monarch",
+  "wb-greek-philosophers": "figure",
+  "civilization-timeline": "culture",
+  "eurasian-cults": "cult",
+  "pie-cult-timeline": "cult",
+  "pan-timeline": "attestation",
+  "apollo-timeline": "attestation",
+  "mixed-timeline": "attestation",
+  "wb-daimonologia": "attestation",
+  "tantric-traditions": "school",
+};
+
+/**
+ * The controlled type for a record, and the source's own value when it was changed. Called by the
+ * importer for every record of every dataset. A record that nothing here recognises takes its `kind`
+ * (event or period), which is always true of it, rather than a guess.
+ */
+export function canonicalType(r: { dataset: string; type?: string | null; kind: string; name: string }): { type: EntityType; raw?: string } {
+  const given = r.type?.trim() || undefined;
+  const done = (type: EntityType) => ({ type, raw: given && given !== type ? given : undefined });
+  const free = FREE_TEXT[r.dataset];
+  if (free) {
+    const text = `${given ?? ""} ${free.onName ? r.name : ""}`;
+    if (given || free.onName) for (const [re, t] of free.rules) if (re.test(text)) return done(t);
+    if (free.fallback) return done(free.fallback);
+    return done(r.kind === "period" ? "period" : "event");
+  }
+  if (given) {
+    if (given in ENTITY_TYPES) return done(given as EntityType);
+    const lower = given.toLowerCase();
+    if (lower in ENTITY_TYPES) return done(lower as EntityType);
+    if (ALIASES[lower]) return done(ALIASES[lower]);
+  }
+  if (r.dataset === "roman-battles") return done(/^(first |second |third )?battle\b/i.test(r.name) ? "battle" : /^siege\b/i.test(r.name) ? "siege" : "event");
+  if (r.dataset === "civilisations") return done(r.kind === "period" ? "culture" : "event");
+  const byDataset = DATASET_DEFAULT[r.dataset];
+  if (byDataset) return done(byDataset);
+  return done(r.kind === "period" ? "period" : "event");
+}
+
+/**
+ * Broad class of a type, for rules that must not join unlike things (a battle and a king of the
+ * same name). `open` is an untyped event or period row, which may be about anything.
+ */
+export type TypeClass = "person" | "polity" | "religion" | "being" | "place" | "conflict" | "written" | "open" | "other";
+const CLASS: Partial<Record<EntityType, TypeClass>> = {
+  monarch: "person", "legendary-monarch": "person", figure: "person", "ruler-group": "person", character: "person",
+  "royal-house": "polity", "successor-state": "polity", province: "polity", "people-group": "polity", polity: "polity", culture: "polity", organisation: "polity",
+  tradition: "religion", school: "religion", cult: "religion", practice: "religion",
+  deity: "being", "deity-group": "being", attestation: "being", myth: "being", motif: "being",
+  war: "conflict", "civil-war": "conflict", campaign: "conflict", conquest: "conflict", battle: "conflict", "naval-battle": "conflict", siege: "conflict", revolt: "conflict", revolution: "conflict", treaty: "conflict",
+  text: "written", manuscript: "written", reliquary: "written", inscription: "written",
+  event: "open", period: "open",
+  discovery: "other", toponym: "other",
+};
+export function typeClass(type: string | null | undefined): TypeClass {
+  if (!type) return "open";
+  return CLASS[type as EntityType] ?? (type in ENTITY_TYPES ? "place" : "open");
+}
 
 /** `data.region`: the broad region used for filtering and maps. The precise place goes in `data.place`. */
 export const REGIONS = [
